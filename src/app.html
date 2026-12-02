@@ -10,6 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&display=swap" rel="stylesheet">
 <title>നബി ﷺ യുടെ അബൂബക്ർ (റ) — ക്വിസ്</title>
+<meta name="description" content="മുജാഹിദ് അൽ ഹികമിയുടെ 'നബി ﷺ യുടെ അബൂബക്ർ (റ)' ക്ലാസ് പരമ്പരയെ അടിസ്ഥാനമാക്കിയുള്ള സ്വയം പഠന ക്വിസ്.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="നബി ﷺ യുടെ അബൂബക്ർ (റ) — ക്വിസ്">
+<meta property="og:description" content="ക്ലാസുകൾ കേട്ട ശേഷം സ്വയം പരിശോധിക്കാം: ക്വിസ്, ഫ്ലാഷ് കാർഡ്, ദിവസവും ഒരു ചോദ്യം.">
+<meta property="og:image" content="https://arabexinternational.com/islamic-quiz/og.png">
+<meta property="og:url" content="https://arabexinternational.com/islamic-quiz/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /*
   Brief: study companion for a sirah class series, read by Malayali adult learners on phones.
@@ -127,6 +134,10 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:28px;line
 .timer i{display:block;height:100%;width:100%;background:var(--gold)}
 .qtext{font-family:var(--serif);font-size:1.22rem;font-weight:600;line-height:1.7;margin:20px 0 16px}
 .ctx{font-size:.8rem;color:var(--muted);margin-top:18px}
+.scene{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--lapis-tint);color:#2B3A58;font-size:.9rem;line-height:1.7}
+.scene .ic{color:var(--gold);margin-top:3px}
+.scene+.qtext{margin-top:14px}
+.flash .scene{margin:0 0 16px;text-align:left}
 .opts{display:grid;gap:10px}
 .opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:1rem;line-height:1.55;min-height:52px}
 .opt .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--muted);border:1.5px solid var(--line);margin-top:1px}
@@ -203,6 +214,10 @@ const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math
 function pop(t){ const p=$('#pop'); p.textContent=t; p.classList.add('show'); clearTimeout(window._pt); window._pt=setTimeout(()=>p.classList.remove('show'),900); }
 function clearPop(){ const p=$('#pop'); clearTimeout(window._pt); p.style.transition='none'; p.classList.remove('show'); void p.offsetWidth; p.style.transition=''; }
 const top0 = () => scrollTo(0,0);
+/* Android back button: every screen above home sits on one history entry; back returns home instead of leaving the site */
+function enter(){ try{ if(!(history.state&&history.state.inApp)) history.pushState({inApp:1},''); }catch(e){} }
+function goHome(){ try{ if(history.state&&history.state.inApp){ history.back(); return; } }catch(e){} home(); }
+addEventListener('popstate', ()=>home());
 
 /* ---------- icons ---------- */
 const I = {
@@ -230,6 +245,7 @@ const I = {
   list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.5M4.5 12h.5M4.5 18h.5"/>',
 };
 const ic = (n, s=20, fill=false) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const sceneHtml = q => q.ctx ? `<div class="scene">${ic('book',18)}<span><b>സന്ദർഭം:</b> ${esc(q.ctx)}</span></div>` : '';
 const starsHtml = (n, s=14) => `<span class="strs" aria-label="${n} / 3">${[0,1,2].map(i=>ic('star',s,i<n)).join('')}</span>`;
 
 /* ---------- data, progress, mistakes, daily ---------- */
@@ -268,7 +284,7 @@ try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.
 addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEvt=e; });
 function install(){
   if(installEvt){ installEvt.prompt(); installEvt.userChoice.finally(()=>{ installEvt=null; home(); }); return; }
-  clearPop(); top0();
+  clearPop(); top0(); enter();
   app.innerHTML = `${bar('ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യുക','')}
   <div class="panel help">
     <h2>ആപ്പ് പോലെ ഉപയോഗിക്കാം</h2>
@@ -278,7 +294,7 @@ function install(){
     <p class="ctx">ഇതിന് ശേഷം ഹോം സ്ക്രീനിലെ ഐക്കൺ തൊട്ട് നേരിട്ട് തുറക്കാം, ഇന്റർനെറ്റ് ഇല്ലാതെയും.</p>
   </div>
   <div class="stack"><button class="btn primary" id="bk">ശരി</button></div>`;
-  $('#quit').onclick=home; $('#bk').onclick=home;
+  $('#quit').onclick=goHome; $('#bk').onclick=goHome;
 }
 
 /* ---------- shared bits ---------- */
@@ -287,9 +303,10 @@ function bar(title, sub, right=''){
     <div class="bt"><b>${esc(title)}</b>${sub?`<small>${sub}</small>`:''}</div>${right}</header>`;
 }
 function help(){
-  clearInterval(window._t); clearPop(); top0();
+  clearInterval(window._t); clearPop(); top0(); if(store.get('seenHelp')) enter();
   const items = [
     ['quiz','ഒരു ദർസ് തിരഞ്ഞെടുത്ത് ഓരോ ചോദ്യത്തിനും ശരിയായ ഉത്തരം തൊടുക. ഉത്തരം നൽകിയ ശേഷം ക്ലാസിൽ നിന്നുള്ള വിശദീകരണം കാണാം.'],
+    ['book','ഒരു സംഭവത്തെക്കുറിച്ചുള്ള ചോദ്യങ്ങൾക്ക് മുകളിൽ "സന്ദർഭം" നൽകിയിട്ടുണ്ട്. അത് വായിച്ച ശേഷം ഉത്തരം നൽകുക.'],
     ['half','50:50 രണ്ട് തെറ്റായ ഉത്തരങ്ങൾ മാറ്റും. ഒഴിവാക്കുക ചോദ്യത്തെ അവസാനത്തേക്ക് മാറ്റും. ഓരോ റൗണ്ടിലും ഒരിക്കൽ വീതം.'],
     ['flame','തുടർച്ചയായി മൂന്ന് ശരിയായാൽ ബോണസ് പോയിന്റ്.'],
     ['cal','ദിവസവും ഒരു ചോദ്യം. എല്ലാ ദിവസവും ചെയ്താൽ ദിവസ സ്ട്രീക്ക് കൂടും.'],
@@ -301,7 +318,7 @@ function help(){
   app.innerHTML = `${bar('എങ്ങനെ കളിക്കാം','')}
   <div class="panel help">${items.map(([i,t])=>`<div class="hl">${ic(i)}<span>${t}</span></div>`).join('')}</div>
   <div class="stack"><button class="btn primary" id="ok">തുടങ്ങാം</button></div>`;
-  const done=()=>{ store.set('seenHelp',true); home(); };
+  const done=()=>{ const first=!store.get('seenHelp'); store.set('seenHelp',true); first?home():goHome(); };
   $('#ok').onclick=done; $('#quit').onclick=done;
 }
 
@@ -328,7 +345,7 @@ function home(){
     <div class="ph">${ic('cal')}<h2>ഇന്നത്തെ ചോദ്യം</h2></div>
     ${doneToday
       ? `<p class="done">ഇന്നത്തെ ചോദ്യം പൂർത്തിയായി. നാളെ പുതിയ ചോദ്യം വരും.</p><button class="btn secondary" id="dq">ഉത്തരം വീണ്ടും കാണുക</button>`
-      : `<p class="dq">${esc(dq.q)}</p><button class="btn primary" id="dq">ഉത്തരം നൽകുക</button>`}
+      : `${dq.ctx?`<p class="done" style="margin-bottom:0">${esc(dq.ctx)}</p>`:''}<p class="dq">${esc(dq.q)}</p><button class="btn primary" id="dq">ഉത്തരം നൽകുക</button>`}
   </section>
 
   <div class="sechead"><h2>ദർസുകൾ</h2>
@@ -387,14 +404,15 @@ function home(){
 
 /* ---------- daily ---------- */
 function daily(){
-  clearPop(); top0();
+  clearPop(); top0(); enter();
   const q = dailyQ(), ds = dayState(), doneToday = ds.last===dayKey();
   const order = shuffle(q.options.map((o,k)=>k));
   app.innerHTML = `${bar('ഇന്നത്തെ ചോദ്യം', esc(q.cls), `<span class="score" id="dst">${ic('flame',18)}${ds.streak}</span>`)}
+    ${sceneHtml(q)}
     <p class="qtext">${esc(q.q)}</p>
     <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
     <div id="after"></div>`;
-  $('#quit').onclick=home;
+  $('#quit').onclick=goHome;
   function show(k){
     app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; const bk=+b.dataset.k;
       if(bk===q.answer) b.classList.add('ok'); else if(bk===k) b.classList.add('bad'); });
@@ -403,7 +421,7 @@ function daily(){
       <div class="panel" style="text-align:center"><div class="sv" style="font-size:1.4rem">${ic('flame',22)}${s.streak}</div>
       <div class="sl" style="font-size:.85rem">ദിവസത്തെ സ്ട്രീക്ക്. നാളെ പുതിയ ചോദ്യം വരും.</div></div>
       <div class="stack"><button class="btn primary" id="hm">ഹോമിലേക്ക്</button></div>`;
-    $('#hm').onclick=home;
+    $('#hm').onclick=goHome;
   }
   if(doneToday){ show(ds.todayAns); return; }
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
@@ -420,6 +438,7 @@ function daily(){
 function quiz(qs, id, title){
   let i=0, score=0, correct=0, streak=0, bestStreak=0, used5050=false, usedSkip=false;
   const log=[];
+  enter();
   function show(){
     top0();
     const q = qs[i];
@@ -428,14 +447,15 @@ function quiz(qs, id, title){
       <div class="prog"><i style="width:${i/qs.length*100}%"></i></div>
       ${challenge?'<div class="timer"><i id="tm"></i></div>':''}
       ${id==='mis'||id==='all'?`<p class="ctx">${esc(q.cls)}</p>`:''}
+      ${sceneHtml(q)}
       <p class="qtext">${esc(q.q)}</p>
       <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
       <div class="tools">
         <button class="tool" id="h50" ${used5050?'disabled':''}>${ic('half',15)}50:50</button>
-        <button class="tool" id="hsk" ${usedSkip?'disabled':''}>${ic('skip',15)}ഒഴിവാക്കുക</button>
+        <button class="tool" id="hsk" ${usedSkip||i===qs.length-1?'disabled':''}>${ic('skip',15)}ഒഴിവാക്കുക</button>
       </div>
       <div id="after"></div>`;
-    $('#quit').onclick=home;
+    $('#quit').onclick=goHome;
     const t0 = Date.now(); const tm=$('#tm');
     clearInterval(window._t);
     if(challenge) window._t = setInterval(()=>{
@@ -494,7 +514,7 @@ function quiz(qs, id, title){
         <div class="bigstars">${starsHtml(stars(pct),26)}</div>
         <p class="msg">${msg}</p>
         ${isBest&&prev!=null?`<span class="record">${ic('award',16)}പുതിയ റെക്കോർഡ്</span>`:''}
-        <div class="facts"><div><b>${correct}/${qs.length}</b><small>ശരി</small></div><div><b>${score}</b><small>പോയിന്റ്</small></div><div><b>${bestStreak}</b><small>തുടർച്ച</small></div></div>
+        <div class="facts"><div><b>${correct}/${qs.length}</b><small>ശരി</small></div><div><b>${score}</b><small>പോയിന്റ്</small></div><div><b>${bestStreak}</b><small>മികച്ച തുടർച്ച</small></div></div>
         ${id==='mis'?`<p class="ctx">തെറ്റുകളുടെ ലിസ്റ്റിൽ ഇനി ${misLeft} ചോദ്യങ്ങൾ</p>`:''}
       </section>
       <div class="stack">
@@ -506,10 +526,10 @@ function quiz(qs, id, title){
         <div class="rev">${esc(l.q.q)}<br>
         <span class="y">${l.k>=0?'നിങ്ങളുടെ ഉത്തരം: '+esc(l.q.options[l.k]):'സമയം കഴിഞ്ഞു'}</span><br>
         <span class="a">ശരിയുത്തരം: ${esc(l.q.options[l.q.answer])}</span></div>`).join('')}</details>`:''}`;
-    $('#quit').onclick=home;
+    $('#quit').onclick=goHome;
     $('#ag').onclick=()=>quiz(shuffle(qs),id,title);
     if(wrong.length) $('#rw').onclick=()=>quiz(shuffle(wrong.map(l=>l.q)),id+':retry',title);
-    $('#hm').onclick=home;
+    $('#hm').onclick=goHome;
     $('#sh').onclick=()=>shareScore({title, pct, correct, total:qs.length, score});
   }
   show();
@@ -518,6 +538,7 @@ function quiz(qs, id, title){
 /* ---------- flashcards ---------- */
 function flash(qs, title){
   let i=0, flipped=false;
+  enter();
   function show(){
     top0();
     const q=qs[i];
@@ -525,7 +546,7 @@ function flash(qs, title){
       <div class="prog"><i style="width:${(i+1)/qs.length*100}%"></i></div>
       <div class="panel flash" id="fc" tabindex="0" role="button">${flipped
         ? `<p class="ans">${esc(q.options[q.answer])}</p>${q.explain?`<p style="margin-top:12px;font-size:.95rem;line-height:1.75;color:var(--muted)">${esc(q.explain)}</p>`:''}`
-        : `<p class="qtext">${esc(q.q)}</p><p class="hint">ഉത്തരം കാണാൻ തൊടുക</p>`}</div>
+        : `${sceneHtml(q)}<p class="qtext">${esc(q.q)}</p><p class="hint">ഉത്തരം കാണാൻ തൊടുക</p>`}</div>
       <div class="stack"><div class="row2">
         <button class="btn secondary" id="pv" ${i===0?'disabled style="opacity:.4"':''}>മുമ്പത്തേത്</button>
         <button class="btn primary" id="nx">${i+1<qs.length?'അടുത്തത്':'പൂർത്തിയായി'}</button>
@@ -533,8 +554,8 @@ function flash(qs, title){
     const flip=()=>{flipped=!flipped;show();};
     $('#fc').onclick=flip; $('#fc').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } };
     $('#pv').onclick=()=>{if(i>0){i--;flipped=false;show();}};
-    $('#nx').onclick=()=>{ if(i+1<qs.length){i++;flipped=false;show();} else home(); };
-    $('#quit').onclick=home;
+    $('#nx').onclick=()=>{ if(i+1<qs.length){i++;flipped=false;show();} else goHome(); };
+    $('#quit').onclick=goHome;
   }
   show();
 }

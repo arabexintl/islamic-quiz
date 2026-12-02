@@ -8,6 +8,8 @@ for f in sorted((root / "data").glob("class-*.json")):
     c = json.loads(f.read_text(encoding="utf-8"))
     for q in c["questions"]:
         assert 2 <= len(q["options"]) <= 4 and 0 <= q["answer"] < len(q["options"]), (f.name, q["q"])
+        assert len(set(q["options"])) == len(q["options"]), ("duplicate option", f.name, q["q"])
+        assert q.get("explain"), ("missing explanation", f.name, q["q"])
     classes.append(c)
 meta["classes"] = classes
 data_js = "window.QUIZ_DATA = " + json.dumps(meta, ensure_ascii=False) + ";"

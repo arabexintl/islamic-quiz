@@ -10,9 +10,11 @@ Self-quiz game for **നബി ﷺ യുടെ അബൂബക്ർ رضي ا�
 ## Adding a new class
 1. Add `data/class-NN.json` (copy an existing one). Each question:
    ```json
-   {"q": "ചോദ്യം", "options": ["A", "B", "C", "D"], "answer": 0, "explain": "വിശദീകരണം"}
+   {"ctx": "സന്ദർഭം (optional)", "q": "ചോദ്യം", "options": ["A", "B", "C", "D"], "answer": 0, "explain": "വിശദീകരണം"}
    ```
    `answer` is the index (0–3) of the correct option. Options are shuffled in the game.
+   `ctx` is shown above the question: use it for any question about a specific incident, so it can be answered without guessing which event is meant.
+   Keep options similar in length so the right answer is not obvious from its length.
 2. Run `python3 build.py` – it rebuilds `index.html`.
 3. Commit and push. GitHub Pages updates automatically.
 
