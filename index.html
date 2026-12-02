@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&display=swap" rel="stylesheet">
-<title>നബി ﷺ യുടെ അബൂബക്ർ (റ) — ക്വിസ്</title>
-<meta name="description" content="മുജാഹിദ് അൽ ഹികമിയുടെ 'നബി ﷺ യുടെ അബൂബക്ർ (റ)' ക്ലാസ് പരമ്പരയെ അടിസ്ഥാനമാക്കിയുള്ള സ്വയം പഠന ക്വിസ്.">
+<title>നബി ﷺ യുടെ അബൂബക്ർ (റ) — Quiz</title>
+<meta name="description" content="മുജാഹിദ് അൽ ഹികമിയുടെ 'നബി ﷺ യുടെ അബൂബക്ർ (റ)' ക്ലാസ് പരമ്പരയെ അടിസ്ഥാനമാക്കിയുള്ള സ്വയം പഠന Quiz.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="നബി ﷺ യുടെ അബൂബക്ർ (റ) — ക്വിസ്">
-<meta property="og:description" content="ക്ലാസുകൾ കേട്ട ശേഷം സ്വയം പരിശോധിക്കാം: ക്വിസ്, ഫ്ലാഷ് കാർഡ്, ദിവസവും ഒരു ചോദ്യം.">
+<meta property="og:title" content="നബി ﷺ യുടെ അബൂബക്ർ (റ) — Quiz">
+<meta property="og:description" content="ക്ലാസുകൾ കേട്ട ശേഷം സ്വയം പരിശോധിക്കാം: Quiz, Flashcards, ദിവസവും ഒരു ചോദ്യം.">
 <meta property="og:image" content="https://arabexinternational.com/islamic-quiz/og.png">
 <meta property="og:url" content="https://arabexinternational.com/islamic-quiz/">
 <meta name="twitter:card" content="summary_large_image">
@@ -219,9 +219,9 @@ function askLeave(onLeave){
   if($('#modal')) return;
   const m=document.createElement('div'); m.id='modal'; m.className='modal';
   m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">
-    <h2 id="mt">റൗണ്ട് പകുതിയിലാണ്</h2>
-    <p>ഇപ്പോൾ പുറത്തുപോയാൽ ഈ റൗണ്ടിലെ സ്കോർ നഷ്ടപ്പെടും. തെറ്റിയ ചോദ്യങ്ങൾ "എന്റെ തെറ്റുകൾ" എന്നതിൽ ഉണ്ടാകും.</p>
-    <div class="stack"><button class="btn primary" id="stay">ക്വിസ് തുടരുക</button><button class="btn secondary" id="leave">പുറത്തുപോവുക</button></div></div>`;
+    <h2 id="mt">Quiz പകുതിയിലാണ്</h2>
+    <p>ഇപ്പോൾ പുറത്തുപോയാൽ ഈ Quiz-ലെ Score നഷ്ടപ്പെടും. തെറ്റിയ ചോദ്യങ്ങൾ "എന്റെ തെറ്റുകൾ" എന്നതിൽ ഉണ്ടാകും.</p>
+    <div class="stack"><button class="btn primary" id="stay">Quiz തുടരുക</button><button class="btn secondary" id="leave">പുറത്തുപോവുക</button></div></div>`;
   document.body.appendChild(m);
   const close=()=>m.remove();
   m.querySelector('#stay').onclick=close; m.onclick=e=>{ if(e.target===m) close(); };
@@ -282,7 +282,7 @@ const starStr = n => '★'.repeat(n)+'☆'.repeat(3-n);
 const totalStars = () => D.classes.reduce((n,c)=>n+stars(store.get('best:'+c.id)),0);
 function level(){
   const r = totalStars()/(D.classes.length*3);
-  return r>=1?'സിദ്ദീഖ് ലെവൽ': r>=.6?'മികവ്': r>=.25?'പഠിതാവ്':'തുടക്കം';
+  return r>=1?'സിദ്ദീഖ്': r>=.6?'മികവ്': r>=.25?'പഠിതാവ്':'തുടക്കം';
 }
 const dayKey = (d=new Date()) => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const yesterdayKey = () => { const d=new Date(); d.setDate(d.getDate()-1); return dayKey(d); };
@@ -302,13 +302,13 @@ addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEvt=e; }
 function install(){
   if(installEvt){ installEvt.prompt(); installEvt.userChoice.finally(()=>{ installEvt=null; home(); }); return; }
   clearPop(); top0(); enter();
-  app.innerHTML = `${bar('ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യുക','')}
+  app.innerHTML = `${bar('ഫോണിൽ Install ചെയ്യുക','')}
   <div class="panel help">
-    <h2>ആപ്പ് പോലെ ഉപയോഗിക്കാം</h2>
-    ${(isIOS?['Safari-യിൽ താഴെയുള്ള Share ബട്ടൺ തൊടുക.','Add to Home Screen തിരഞ്ഞെടുക്കുക.','Add തൊടുക.']
-      :['Chrome-ൽ മുകളിലെ ⋮ മെനു തൊടുക.','Add to Home screen അല്ലെങ്കിൽ Install app തിരഞ്ഞെടുക്കുക.','Install തൊടുക.'])
+    <h2>App പോലെ ഉപയോഗിക്കാം</h2>
+    ${(isIOS?['Safari-യിൽ താഴെയുള്ള Share button തൊടുക.','Add to Home Screen തിരഞ്ഞെടുക്കുക.','Add തൊടുക.']
+      :['Chrome-ൽ മുകളിലെ ⋮ menu തൊടുക.','Add to Home screen അല്ലെങ്കിൽ Install app തിരഞ്ഞെടുക്കുക.','Install തൊടുക.'])
       .map((t,i)=>`<div class="hl"><b style="color:var(--accent)">${i+1}</b><span>${t}</span></div>`).join('')}
-    <p class="ctx">ഇതിന് ശേഷം ഹോം സ്ക്രീനിലെ ഐക്കൺ തൊട്ട് നേരിട്ട് തുറക്കാം, ഇന്റർനെറ്റ് ഇല്ലാതെയും.</p>
+    <p class="ctx">ഇതിന് ശേഷം Home screen-ലെ icon തൊട്ട് നേരിട്ട് തുറക്കാം, Internet ഇല്ലാതെയും.</p>
   </div>
   <div class="stack"><button class="btn primary" id="bk">ശരി</button></div>`;
   $('#quit').onclick=goHome; $('#bk').onclick=goHome;
@@ -319,7 +319,7 @@ const MARK = `<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="n
 const BRAND = D.brand || 'മുജാഹിദ് അൽ ഹികമി ക്ലാസുകൾ';
 const chev = () => ic('chev',18).replace('class="ic"','class="ic chev"');
 function bar(title, sub, right=''){
-  return `<header class="bar"><button class="iconbtn" id="quit" aria-label="ഹോമിലേക്ക്">${ic('x')}</button>
+  return `<header class="bar"><button class="iconbtn" id="quit" aria-label="Home">${ic('x')}</button>
     <div class="bt"><b>${esc(title)}</b>${sub?`<small>${sub}</small>`:''}</div>${right}</header>`;
 }
 function sheet(html, onMount){
@@ -337,27 +337,27 @@ function help(){
   clearInterval(window._t); clearPop(); top0(); if(store.get('seenHelp')) enter();
   const items = [
     ['quiz','ഒരു ദർസ് തിരഞ്ഞെടുത്ത് ഓരോ ചോദ്യത്തിനും ശരിയായ ഉത്തരം തൊടുക. ഉത്തരം നൽകിയ ശേഷം ക്ലാസിൽ നിന്നുള്ള വിശദീകരണം കാണാം.'],
-    ['cards','ഫ്ലാഷ് കാർഡ്: ചോദ്യം വായിച്ച് തൊട്ടാൽ ഉത്തരം കാണാം. പഠിക്കാനും ആവർത്തിക്കാനും.'],
-    ['half','50:50 രണ്ട് തെറ്റായ ഉത്തരങ്ങൾ മാറ്റും. ഒഴിവാക്കുക ചോദ്യത്തെ അവസാനത്തേക്ക് മാറ്റും. ഓരോ റൗണ്ടിലും ഒരിക്കൽ വീതം.'],
-    ['cal','ദിവസവും ഒരു ചോദ്യം. എല്ലാ ദിവസവും ചെയ്താൽ ദിവസ സ്ട്രീക്ക് കൂടും.'],
-    ['alert','തെറ്റിയ ചോദ്യങ്ങൾ "എന്റെ തെറ്റുകൾ" എന്നതിൽ ശേഖരിക്കും. ശരിയാക്കിയാൽ ലിസ്റ്റിൽ നിന്ന് മാറും.'],
-    ['star','50% ഒരു നക്ഷത്രം, 70% രണ്ട്, 90% മൂന്ന്. എല്ലാ ദർസിലും മൂന്ന് നക്ഷത്രം നേടിയാൽ സിദ്ദീഖ് ലെവൽ.'],
-    ['clock','ചലഞ്ച് മോഡിൽ (സെറ്റിംഗ്സ്) ഓരോ ചോദ്യത്തിനും 25 സെക്കൻഡ്, വേഗത്തിന് അധിക പോയിന്റ്.'],
-    ['chat','ഫലം കഴിഞ്ഞ് സ്കോർ കാർഡ് WhatsApp ഗ്രൂപ്പിൽ ഷെയർ ചെയ്യാം.'],
+    ['cards','Flashcards: ചോദ്യം വായിച്ച് തൊട്ടാൽ ഉത്തരം കാണാം. പഠിക്കാനും ആവർത്തിക്കാനും.'],
+    ['half','50:50 രണ്ട് തെറ്റായ ഉത്തരങ്ങൾ മാറ്റും. ഒഴിവാക്കുക ചോദ്യത്തെ അവസാനത്തേക്ക് മാറ്റും. ഓരോ Quiz-ലും ഒരിക്കൽ വീതം.'],
+    ['cal','ദിവസവും ഒരു ചോദ്യം. എല്ലാ ദിവസവും ചെയ്താൽ Day streak കൂടും.'],
+    ['alert','തെറ്റിയ ചോദ്യങ്ങൾ "എന്റെ തെറ്റുകൾ" എന്നതിൽ ശേഖരിക്കും. ശരിയാക്കിയാൽ List-ൽ നിന്ന് മാറും.'],
+    ['star','50% ഒരു നക്ഷത്രം, 70% രണ്ട്, 90% മൂന്ന്. എല്ലാ ദർസിലും മൂന്ന് നക്ഷത്രം നേടിയാൽ "സിദ്ദീഖ്" Level.'],
+    ['clock','Challenge mode-ൽ (Settings) ഓരോ ചോദ്യത്തിനും 25 seconds; വേഗത്തിന് അധിക Points.'],
+    ['chat','Quiz കഴിഞ്ഞ് Score card WhatsApp group-ൽ Share ചെയ്യാം.'],
   ];
   app.innerHTML = `${bar('എങ്ങനെ കളിക്കാം','')}
-  <div class="help"><h2>സ്വാഗതം</h2><p class="kick">ക്ലാസ് കേട്ട ശേഷം സ്വയം പരിശോധിക്കാനുള്ള ക്വിസ്.</p>
+  <div class="help"><h2>സ്വാഗതം</h2><p class="kick">ക്ലാസ് കേട്ട ശേഷം സ്വയം പരിശോധിക്കാനുള്ള Quiz.</p>
   ${items.map(([i,t])=>`<div class="hl">${ic(i)}<span>${t}</span></div>`).join('')}</div>
   <div class="stack"><button class="btn primary" id="ok">തുടങ്ങാം</button></div>`;
   const done=()=>{ const first=!store.get('seenHelp'); store.set('seenHelp',true); first?home():goHome(); };
   $('#ok').onclick=done; $('#quit').onclick=done;
 }
 function settings(){
-  const render=()=>`<h2>സെറ്റിംഗ്സ്</h2>
+  const render=()=>`<h2>Settings</h2>
     <button class="set ${challenge?'on':''}" id="ch" role="switch" aria-checked="${challenge}">${ic('clock')}
-      <span><b>ചലഞ്ച് മോഡ്</b><small>${challenge?'ഓരോ ചോദ്യത്തിനും 25 സെക്കൻഡ്, വേഗത്തിന് ബോണസ്':'ഓഫ്: സമയപരിധിയില്ലാതെ വായിക്കാം'}</small></span><span class="sw"></span></button>
+      <span><b>Challenge mode</b><small>${challenge?'ഓരോ ചോദ്യത്തിനും 25 seconds, വേഗത്തിന് bonus':'Off: സമയപരിധിയില്ലാതെ വായിക്കാം'}</small></span><span class="sw"></span></button>
     <button class="set" id="fs">${ic('type')}<span><b>അക്ഷര വലിപ്പം</b></span><span class="val">${SIZE_NAMES[sizeIdx]}</span></button>
-    ${isStandalone()?'':`<button class="set" id="inst">${ic('dl')}<span><b>ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യുക</b><small>ആപ്പ് പോലെ തുറക്കാം, ഓഫ്‌ലൈനിലും</small></span>${chev()}</button>`}
+    ${isStandalone()?'':`<button class="set" id="inst">${ic('dl')}<span><b>ഫോണിൽ Install ചെയ്യുക</b><small>App പോലെ തുറക്കാം, Offline-ലും</small></span>${chev()}</button>`}
     <button class="set" id="hp">${ic('help')}<span><b>എങ്ങനെ കളിക്കാം</b></span>${chev()}</button>`;
   sheet(render(), function mount(m, close){
     const wire=()=>{
@@ -372,9 +372,9 @@ function settings(){
 function classSheet(i){
   const c=D.classes[i], b=store.get('best:'+c.id), s=stars(b);
   sheet(`<p class="kick">${esc(c.kicker)}</p><h2>${esc(c.name)}</h2>
-    <div class="meta">${starsHtml(s,16)}<span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>മികച്ച സ്കോർ ${b}%</span>`:''}</div>
-    <div class="stack"><button class="btn primary" id="sq">${ic('quiz',18)}ക്വിസ് തുടങ്ങുക</button>
-    <button class="btn secondary" id="sf">${ic('cards',18)}ഫ്ലാഷ് കാർഡുകൾ</button></div>`, (m,close)=>{
+    <div class="meta">${starsHtml(s,16)}<span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>Best score ${b}%</span>`:''}</div>
+    <div class="stack"><button class="btn primary" id="sq">${ic('quiz',18)}Quiz തുടങ്ങുക</button>
+    <button class="btn secondary" id="sf">${ic('cards',18)}Flashcards</button></div>`, (m,close)=>{
     m.querySelector('#sq').onclick=()=>{ close(); quiz(shuffle(c.questions), c.id, c.title); };
     m.querySelector('#sf').onclick=()=>{ close(); flash(shuffle(c.questions), c.title); };
   });
@@ -391,8 +391,8 @@ function home(){
   const nc = D.classes[ni], nb = store.get('best:'+nc.id);
   app.innerHTML = `
   <header class="appbar"><span class="mark">${MARK}</span>
-    <div class="brand">${esc(BRAND)}<small>സ്വയം പഠന ക്വിസ്</small></div>
-    <button class="abtn" id="st" aria-label="സെറ്റിംഗ്സ്">${ic('gear',22)}</button>
+    <div class="brand">${esc(BRAND)}<small>സ്വയം പഠന Quiz</small></div>
+    <button class="abtn" id="st" aria-label="Settings">${ic('gear',22)}</button>
   </header>
 
   <section class="course">
@@ -405,8 +405,8 @@ function home(){
   <section class="hero">
     <p class="hk">${nb==null?'അടുത്തത്':'തുടരുക'} · ${esc(nc.kicker)}</p>
     <h2>${esc(nc.name)}</h2>
-    <p class="hm">${starsHtml(stars(nb),14)}<span>${nc.questions.length} ചോദ്യങ്ങൾ${nb!=null?', മികച്ച സ്കോർ '+nb+'%':''}</span></p>
-    <button class="go" id="cont">${nb==null?'ക്വിസ് തുടങ്ങുക':'വീണ്ടും ശ്രമിക്കുക'}</button>
+    <p class="hm">${starsHtml(stars(nb),14)}<span>${nc.questions.length} ചോദ്യങ്ങൾ${nb!=null?', Best score '+nb+'%':''}</span></p>
+    <button class="go" id="cont">${nb==null?'Quiz തുടങ്ങുക':'വീണ്ടും ശ്രമിക്കുക'}</button>
   </section>
 
   <section class="sec">
@@ -430,18 +430,18 @@ function home(){
 
   <section class="sec"><h3>പരിശീലനം</h3>
     <button class="row" data-p="all"><span class="lead">${ic('shuffle',20)}</span>
-      <span class="rb"><span class="rt">മിക്സ് ക്വിസ്</span><span class="rs">എല്ലാ ദർസുകളിൽ നിന്നും 20 ചോദ്യങ്ങൾ</span></span>${chev()}</button>
+      <span class="rb"><span class="rt">Mix Quiz</span><span class="rs">എല്ലാ ദർസുകളിൽ നിന്നും 20 ചോദ്യങ്ങൾ</span></span>${chev()}</button>
     <button class="row ${mis.length?'':'off'}" data-p="mis"><span class="lead">${ic('alert',20)}</span>
       <span class="rb"><span class="rt">എന്റെ തെറ്റുകൾ</span><span class="rs">${mis.length?'തെറ്റിയ ചോദ്യങ്ങൾ മാത്രം വീണ്ടും':'ഇപ്പോൾ ഒന്നുമില്ല'}</span></span>
       ${mis.length?`<span class="pill">${mis.length}</span>`:''}${chev()}</button>
   </section>
-  <footer>${esc(D.credit)}<br>ലെവൽ: ${level()}</footer>`;
+  <footer>${esc(D.credit)}<br>Level: ${level()}</footer>`;
 
   $('#st').onclick=settings; $('#dq').onclick=daily;
   $('#cont').onclick=()=>quiz(shuffle(nc.questions), nc.id, nc.title);
   app.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>classSheet(+el.dataset.c));
   app.querySelectorAll('[data-p]').forEach(el=>el.onclick=()=>{
-    if(el.dataset.p==='all') quiz(shuffle(ALLQ).slice(0,20),'all','മിക്സ് ക്വിസ്');
+    if(el.dataset.p==='all') quiz(shuffle(ALLQ).slice(0,20),'all','Mix Quiz');
     else if(mis.length) quiz(shuffle(mis.map(x=>QBYID[x])),'mis','എന്റെ തെറ്റുകൾ');
   });
 }
@@ -463,8 +463,8 @@ function daily(){
     const s = dayState(), ok = k===q.answer; $('#dst').innerHTML=ic('flame',18)+s.streak;
     $('#after').innerHTML = `<div class="exp ${ok?'ok':'bad'}"><b>${ic(ok?'check':'x',18)}${ok?'ശരിയാണ്':'ശരിയുത്തരം: '+esc(q.options[q.answer])}</b>${esc(q.explain||'')}</div>
       <div class="panel" style="text-align:center"><div class="sv" style="font-size:1.4rem">${ic('flame',22)}${s.streak}</div>
-      <div class="sl" style="font-size:.85rem">ദിവസത്തെ സ്ട്രീക്ക്. നാളെ പുതിയ ചോദ്യം വരും.</div></div>
-      <div class="stack"><button class="btn primary" id="hm">ഹോമിലേക്ക്</button></div>`;
+      <div class="sl" style="font-size:.85rem">Day streak. നാളെ പുതിയ ചോദ്യം വരും.</div></div>
+      <div class="stack"><button class="btn primary" id="hm">Home</button></div>`;
     $('#hm').onclick=goHome;
   }
   if(doneToday){ show(ds.todayAns); return; }
@@ -560,14 +560,14 @@ function quiz(qs, id, title){
           <circle cx="75" cy="75" r="62" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/></svg><span>${pct}%</span></div>
         <div class="bigstars">${starsHtml(stars(pct),26)}</div>
         <p class="msg">${msg}</p>
-        ${isBest&&prev!=null?`<span class="record">${ic('award',16)}പുതിയ റെക്കോർഡ്</span>`:''}
-        <div class="facts"><div><b>${correct}/${qs.length}</b><small>ശരി</small></div><div><b>${score}</b><small>പോയിന്റ്</small></div><div><b>${bestStreak}</b><small>മികച്ച തുടർച്ച</small></div></div>
+        ${isBest&&prev!=null?`<span class="record">${ic('award',16)}New record</span>`:''}
+        <div class="facts"><div><b>${correct}/${qs.length}</b><small>ശരി</small></div><div><b>${score}</b><small>Points</small></div><div><b>${bestStreak}</b><small>മികച്ച തുടർച്ച</small></div></div>
         ${id==='mis'?`<p class="ctx">തെറ്റുകളുടെ ലിസ്റ്റിൽ ഇനി ${misLeft} ചോദ്യങ്ങൾ</p>`:''}
       </section>
       <div class="stack">
         ${wrong.length?`<button class="btn primary" id="rw">${ic('redo',18)}തെറ്റിയ ${wrong.length} ചോദ്യങ്ങൾ വീണ്ടും</button>`:''}
-        <button class="btn wa" id="sh">${ic('chat',18)}WhatsApp-ൽ സ്കോർ ഷെയർ ചെയ്യുക</button>
-        <div class="row2"><button class="btn secondary" id="ag">വീണ്ടും കളിക്കുക</button><button class="btn secondary" id="hm">${ic('home',18)}ഹോം</button></div>
+        <button class="btn wa" id="sh">${ic('chat',18)}WhatsApp-ൽ Share ചെയ്യുക</button>
+        <div class="row2"><button class="btn secondary" id="ag">വീണ്ടും കളിക്കുക</button><button class="btn secondary" id="hm">${ic('home',18)}Home</button></div>
       </div>
       ${wrong.length?`<details class="panel"><summary>തെറ്റിയ ഉത്തരങ്ങൾ (${wrong.length})${ic('chev',18).replace('class="ic"','class="ic chev"')}</summary>${wrong.map(l=>`
         <div class="rev">${esc(l.q.q)}<br>
@@ -577,7 +577,8 @@ function quiz(qs, id, title){
     $('#ag').onclick=()=>quiz(shuffle(qs),id,title);
     if(wrong.length) $('#rw').onclick=()=>quiz(shuffle(wrong.map(l=>l.q)),id+':retry',title);
     $('#hm').onclick=goHome;
-    $('#sh').onclick=()=>shareScore({title, pct, correct, total:qs.length, score});
+    const cls = D.classes.find(c=>c.id===id.split(':')[0]);
+    $('#sh').onclick=()=>shareScore({title, kicker: cls?cls.kicker:'', name: cls?cls.name:title, pct, correct, total:qs.length, score, bestStreak, msg});
   }
   show();
 }
@@ -589,7 +590,7 @@ function flash(qs, title){
   function show(){
     top0();
     const q=qs[i];
-    app.innerHTML = `${bar(title, `കാർഡ് ${i+1} / ${qs.length}`)}
+    app.innerHTML = `${bar(title, `Card ${i+1} / ${qs.length}`)}
       <div class="prog"><i style="width:${(i+1)/qs.length*100}%"></i></div>
       <div class="panel flash" id="fc" tabindex="0" role="button">${flipped
         ? `<p class="ans">${esc(q.options[q.answer])}</p>${q.explain?`<p style="margin-top:12px;font-size:.95rem;line-height:1.75;color:var(--muted)">${esc(q.explain)}</p>`:''}`
@@ -607,47 +608,87 @@ function flash(qs, title){
   show();
 }
 
-/* ---------- WhatsApp score card ---------- */
-function wrapText(ctx, text, x, y, maxW, lh){
-  const words = text.split(' '); let line=''; const lines=[];
+/* ---------- WhatsApp score card (1080 × 1350, portrait) ---------- */
+function wrapLines(ctx, text, maxW, maxLines){
+  const words=text.split(' '); const lines=[]; let line='';
   for(const w of words){ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW && line){ lines.push(line); line=w; } else line=t; }
   if(line) lines.push(line);
-  lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lh)); return lines.length*lh;
+  if(lines.length>maxLines){ lines.length=maxLines; let l=lines[maxLines-1]; while(ctx.measureText(l+'…').width>maxW && l.length) l=l.slice(0,-1); lines[maxLines-1]=l+'…'; }
+  return lines;
 }
+function rrect(x,X,Y,w,h,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); }
 function drawStar(x,cx,cy,r,filled){
   x.beginPath();
-  for(let i=0;i<10;i++){ const a=Math.PI/5*i-Math.PI/2, rr=i%2?r*.45:r; x.lineTo(cx+rr*Math.cos(a), cy+rr*Math.sin(a)); }
-  x.closePath(); if(filled){ x.fill(); } else { x.lineWidth=4; x.stroke(); }
+  for(let i=0;i<10;i++){ const a=Math.PI/5*i-Math.PI/2, rr=i%2?r*.46:r; x.lineTo(cx+rr*Math.cos(a), cy+rr*Math.sin(a)); }
+  x.closePath(); if(filled) x.fill(); else { x.lineWidth=3.5; x.stroke(); }
+}
+function drawMark(x,cx,cy,s,color){
+  x.save(); x.translate(cx,cy); x.strokeStyle=color; x.lineWidth=s*.09;
+  x.strokeRect(-s/2,-s/2,s,s); x.rotate(Math.PI/4); x.strokeRect(-s/2,-s/2,s,s); x.restore();
+  x.fillStyle=color; x.beginPath(); x.arc(cx,cy,s*.16,0,Math.PI*2); x.fill();
 }
 async function scoreCard(r){
-  try{ await Promise.all(['700 40px "Noto Serif Malayalam"','400 40px "Noto Sans Malayalam"','400 40px Amiri'].map(f=>document.fonts.load(f))); }catch(e){}
-  const W=1080,H=1080, c=document.createElement('canvas'); c.width=W; c.height=H;
+  try{ await Promise.all(['700 40px "Noto Serif Malayalam"','600 40px "Noto Sans Malayalam"','400 40px "Noto Sans Malayalam"','400 40px Amiri'].map(f=>document.fonts.load(f))); }catch(e){}
+  const W=1080,H=1350, c=document.createElement('canvas'); c.width=W; c.height=H;
   const x=c.getContext('2d');
-  x.fillStyle='#1E3A6E'; x.fillRect(0,0,W,H);
-  // lattice
-  x.save(); x.globalAlpha=.12; x.strokeStyle='#E2C57F'; x.lineWidth=2;
-  for(let gy=0;gy<H;gy+=96) for(let gx=0;gx<W;gx+=96){ x.strokeRect(gx+24,gy+24,48,48);
-    x.save(); x.translate(gx+48,gy+48); x.rotate(Math.PI/4); x.strokeRect(-24,-24,48,48); x.restore(); }
+  const INK='#1A2030', MUTED='#667085', ACC='#1E3A6E', GOLD='#B08A3A', LEAF='#E4C886', SOFT='#F5F6F8';
+  const SANS='"Noto Sans Malayalam",Amiri,system-ui,sans-serif', SERIF='"Noto Serif Malayalam","Noto Sans Malayalam",Amiri,serif';
+  x.fillStyle='#FFFFFF'; x.fillRect(0,0,W,H);
+
+  // header band with lattice
+  x.fillStyle=ACC; x.fillRect(0,0,W,380);
+  x.save(); x.beginPath(); x.rect(0,0,W,380); x.clip(); x.globalAlpha=.10; x.strokeStyle=LEAF; x.lineWidth=2;
+  for(let gy=-40;gy<420;gy+=110) for(let gx=-40;gx<W+40;gx+=110){
+    x.save(); x.translate(gx+55,gy+55); x.strokeRect(-26,-26,52,52); x.rotate(Math.PI/4); x.strokeRect(-26,-26,52,52); x.restore(); }
   x.restore();
-  x.fillStyle='#1E3A6E'; x.fillRect(80,80,W-160,H-160);
-  x.strokeStyle='#E2C57F'; x.lineWidth=3; x.strokeRect(80,80,W-160,H-160);
-  x.lineWidth=1.5; x.globalAlpha=.6; x.strokeRect(96,96,W-192,H-192); x.globalAlpha=1;
-  const SANS='"Noto Sans Malayalam",system-ui,sans-serif', SERIF='"Noto Serif Malayalam","Noto Sans Malayalam",serif';
+  // brand row
+  x.fillStyle='rgba(255,255,255,.08)'; rrect(x,80,70,64,64,16); x.fill();
+  drawMark(x,112,102,26,LEAF);
+  x.textAlign='left'; x.textBaseline='alphabetic';
+  x.fillStyle='#FFFFFF'; x.font='600 32px '+SANS; x.fillText(BRAND,168,98);
+  x.fillStyle='#C9D4EA'; x.font='400 24px '+SANS; x.fillText('സ്വയം പഠന Quiz',168,132);
+  // course title + arabic
+  x.fillStyle='#FFFFFF'; x.font='700 58px '+SERIF; x.fillText(HERO_TITLE,80,252);
+  x.fillStyle=LEAF; x.font='44px Amiri,"Noto Naskh Arabic",serif'; x.fillText('أبو بكر الصديق رضي الله عنه',80,322);
   x.textAlign='center';
-  x.fillStyle='#C8D3E8'; x.font='600 30px '+SANS; x.fillText(BRAND, W/2, 165);
-  x.fillStyle='#E2C57F'; x.font='60px Amiri,"Noto Naskh Arabic",serif'; x.fillText('أبو بكر الصديق رضي الله عنه', W/2, 245);
-  x.fillStyle='#FFFFFF'; x.font='700 46px '+SERIF; x.fillText(HERO_TITLE, W/2, 315);
-  x.fillStyle='#C8D3E8'; x.font='34px '+SANS; wrapText(x, r.title, W/2, 375, W-300, 44);
-  x.fillStyle='#FFFFFF'; x.font='700 200px '+SANS; x.fillText(r.pct+'%', W/2, 640);
-  x.fillStyle='#E2C57F'; x.strokeStyle='#E2C57F'; const n=stars(r.pct);
-  [0,1,2].forEach(i=>drawStar(x, W/2+(i-1)*90, 720, 34, i<n));
-  x.fillStyle='#FFFFFF'; x.font='40px '+SANS; x.fillText(`${r.total}-ൽ ${r.correct} ശരി,  ${r.score} പോയിന്റ്`, W/2, 820);
-  const ds=dayState(); if(ds.streak>0){ x.fillStyle='#E2C57F'; x.font='34px '+SANS; x.fillText(`${ds.streak} ദിവസത്തെ സ്ട്രീക്ക്`, W/2, 875); }
-  x.fillStyle='#C8D3E8'; x.font='30px '+SANS; x.fillText(SITE.replace(/^https?:\/\//,''), W/2, 950);
+
+  // class name (1–2 lines), then everything below flows from it
+  x.fillStyle=INK; x.font='700 38px '+SERIF;
+  const nl=wrapLines(x,r.name||r.title,W-200,2), off=(2-nl.length)*26;   // keep the block balanced for 1 or 2 lines
+  x.fillStyle=MUTED; x.font='400 28px '+SANS; x.fillText(r.kicker||'',W/2,450+off);
+  x.fillStyle=INK; x.font='700 38px '+SERIF; nl.forEach((l,i)=>x.fillText(l,W/2,505+off+i*52));
+  const R=150, cy=505+off+(nl.length-1)*52+48+off+R;
+
+  // ring
+  x.lineCap='round'; x.lineWidth=24;
+  x.strokeStyle='#EEF2F8'; x.beginPath(); x.arc(W/2,cy,R,0,Math.PI*2); x.stroke();
+  if(r.pct>0){ x.strokeStyle=ACC; x.beginPath(); x.arc(W/2,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(r.pct,99.9)/100); x.stroke(); }
+  let fs=100; x.font='700 '+fs+'px '+SANS; while(x.measureText(r.pct+'%').width>2*R-70 && fs>60){ fs-=4; x.font='700 '+fs+'px '+SANS; }
+  x.fillStyle=ACC; x.textBaseline='middle'; x.fillText(r.pct+'%',W/2,cy+4); x.textBaseline='alphabetic';
+
+  // stars + message
+  x.fillStyle=GOLD; x.strokeStyle=GOLD; const n=stars(r.pct);
+  [0,1,2].forEach(i=>drawStar(x,W/2+(i-1)*72,cy+R+62,26,i<n));
+  x.fillStyle=INK; x.font='600 34px '+SERIF; x.fillText(r.msg||'',W/2,cy+R+132);
+
+  // facts
+  const fy=cy+R+168, fh=136, fx=80, fw=W-160;
+  x.fillStyle=SOFT; rrect(x,fx,fy,fw,fh,24); x.fill();
+  const ds=dayState();
+  const facts=[[`${r.correct}/${r.total}`,'ശരിയുത്തരങ്ങൾ'],[String(r.score),'Points'],[ds.streak>0?String(ds.streak):String(r.bestStreak||0), ds.streak>0?'Day streak':'മികച്ച തുടർച്ച']];
+  facts.forEach(([v,l],i)=>{ const cx=fx+fw/6*(2*i+1);
+    x.fillStyle=INK; x.font='700 46px '+SANS; x.fillText(v,cx,fy+66);
+    x.fillStyle=MUTED; x.font='400 24px '+SANS; x.fillText(l,cx,fy+106);
+    if(i){ x.fillStyle='#E4E7EC'; x.fillRect(fx+fw/3*i,fy+26,2,fh-52); } });
+
+  // footer
+  x.fillStyle='#EAECF0'; x.fillRect(80,H-96,W-160,2);
+  x.textAlign='left'; x.fillStyle=MUTED; x.font='400 26px '+SANS; x.fillText('നിങ്ങളും ശ്രമിക്കൂ',80,H-44);
+  x.textAlign='right'; x.fillStyle=ACC; x.font='600 28px '+SANS; x.fillText(SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),W-80,H-44);
   return c;
 }
 async function shareScore(r){
-  const text = `${D.title} — ക്വിസ്\n${r.title}\nഎന്റെ സ്കോർ: ${r.total}-ൽ ${r.correct} (${r.pct}%) ${starStr(stars(r.pct))}\n\nനിങ്ങളും ശ്രമിക്കൂ: ${SITE}`;
+  const text = `${HERO_TITLE} — Quiz\n${r.title}\nഎന്റെ Score: ${r.total}-ൽ ${r.correct} (${r.pct}%) ${starStr(stars(r.pct))}\n\nനിങ്ങളും ശ്രമിക്കൂ: ${SITE}`;
   try{
     const canvas = await scoreCard(r);
     const blob = await new Promise(res=>canvas.toBlob(res,'image/png'));
