@@ -4,103 +4,182 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f1a17">
+<meta name="theme-color" content="#1E3A6E">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>നബി ﷺ യുടെ അബൂബക്ർ رضي الله عنه — Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&display=swap" rel="stylesheet">
+<title>നബി ﷺ യുടെ അബൂബക്ർ (റ) — ക്വിസ്</title>
 <style>
+/*
+  Brief: study companion for a sirah class series, read by Malayali adult learners on phones.
+  Idea: an illuminated manuscript headpiece (lapis + gold leaf, 8-point star lattice) is the one bold element;
+        everything below is a quiet white page with hairline rules.
+  Colour: paper #F4F6F9, surface #FFF, ink #16213A, lapis #1E3A6E, gold #A9822F / leaf #E2C57F.
+  Type: Noto Serif Malayalam for titles and questions, Noto Sans Malayalam for UI, Amiri for Arabic.
+*/
 :root{
-  --bg:#0f1a17; --panel:#16241f; --panel2:#1d3029; --ink:#f3efe4; --muted:#a9b5ad;
-  --gold:#d9b45a; --gold2:#f0d48a; --green:#3fae7a; --red:#d9574f; --line:#2b443a;
+  --paper:#F4F6F9; --surface:#FFFFFF; --ink:#16213A; --muted:#5B6880; --line:#DEE3EB;
+  --lapis:#1E3A6E; --lapis-2:#2A4C8A; --lapis-tint:#EEF2F9; --gold:#A9822F; --leaf:#E2C57F;
+  --ok:#1E7A55; --ok-bg:#E7F3ED; --bad:#B03A34; --bad-bg:#FBEBE9;
+  --serif:"Noto Serif Malayalam","Noto Sans Malayalam",serif;
+  --sans:"Noto Sans Malayalam","Nirmala UI",system-ui,sans-serif;
+  --ar:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{font-size:calc(16px*var(--s,1))}
-html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Malayalam","Manjari","Nirmala UI",system-ui,sans-serif;min-height:100%}
-body{background:radial-gradient(1200px 600px at 50% -200px,#1f3a2f 0%,var(--bg) 60%) fixed}
-.ar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl}
-.wrap{max-width:620px;margin:0 auto;padding:20px 16px 48px}
-header{text-align:center;padding:18px 0 8px}
-header .ar{font-size:1.875rem;color:var(--gold2);line-height:1.6}
-header h1{font-size:1.3125rem;font-weight:700;margin-top:4px;line-height:1.5}
-header p{color:var(--muted);font-size:0.875rem;margin-top:4px}
-.orn{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-.cls{display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .1s}
-.cls:active{transform:scale(.98)}
-.cls .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--panel2);border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-weight:700;font-size:1.125rem}
-.cls .t{flex:1}
-.cls .t b{display:block;font-size:1rem;line-height:1.5}
-.cls .t small{color:var(--muted);font-size:0.8125rem}
-.cls .best{color:var(--gold2);font-size:0.8125rem;text-align:right;white-space:nowrap}
-.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-size:1rem;font-weight:700;cursor:pointer;background:var(--gold);color:#1a1407}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn + .btn{margin-top:10px}
-.row{display:flex;gap:10px}.row .btn{margin-top:0}
-.hud{display:flex;justify-content:space-between;align-items:center;font-size:0.875rem;color:var(--muted);margin-bottom:10px}
-.hud b{color:var(--ink)}
-.streak{color:var(--gold2)}
-.bar{height:6px;background:var(--panel2);border-radius:6px;overflow:hidden;margin-bottom:14px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
-.timer{height:4px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:12px 0 4px}
-.timer i{display:block;height:100%;background:var(--green);width:100%}
-.q{font-size:1.1875rem;line-height:1.7;font-weight:600}
-.opts{margin-top:14px;display:grid;gap:10px}
-.opt{text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:13px 14px;font:inherit;font-size:1rem;line-height:1.5;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
-.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--muted);display:grid;place-items:center;font-size:0.8125rem;color:var(--muted)}
-.opt.ok{border-color:var(--green);background:#1d4232}.opt.ok .k{background:var(--green);color:#fff;border-color:var(--green)}
-.opt.bad{border-color:var(--red);background:#45221f}.opt.bad .k{background:var(--red);color:#fff;border-color:var(--red)}
-.opt.gone{opacity:.25;pointer-events:none}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{font-size:calc(16px*var(--s,1));-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--leaf);outline-offset:2px;border-radius:10px}
+.ic{flex:none;display:block}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+[lang=ar]{font-family:var(--ar);direction:rtl}
+
+/* ---------- headpiece ---------- */
+.hero{margin:0 -16px;background:var(--lapis);color:#fff;padding:22px 16px 54px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23E2C57F' stroke-width='1'%3E%3Crect x='12' y='12' width='24' height='24'/%3E%3Crect x='12' y='12' width='24' height='24' transform='rotate(45 24 24)'/%3E%3Cpath d='M0 0l6 6M48 0l-6 6M0 48l6-6M48 48l-6-6'/%3E%3C/g%3E%3C/svg%3E")}
+.frame{position:relative;border:1px solid rgba(226,197,127,.75);outline:1px solid rgba(226,197,127,.35);outline-offset:4px;padding:22px 18px 20px;text-align:center;background:linear-gradient(180deg,rgba(30,58,110,.85),rgba(30,58,110,.95))}
+.hero .ar{font-size:clamp(1.4rem,7vw,2rem);white-space:nowrap;line-height:1.5;color:var(--leaf)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.35;margin-top:6px;text-wrap:balance}
+.hero .sub{font-size:.9rem;color:#C8D3E8;margin-top:6px}
+
+/* ---------- stats ---------- */
+.stats{position:relative;margin:-34px 4px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));box-shadow:0 8px 24px -16px rgba(22,33,58,.45)}
+.stats>div{padding:12px 6px;text-align:center}
+.stats>div+div{border-left:1px solid var(--line)}
+.sv{display:flex;align-items:center;justify-content:center;gap:5px;font-weight:700;font-size:1.15rem;color:var(--lapis)}
+.sv .ic{color:var(--gold)}
+.sl{display:block;font-size:.75rem;color:var(--muted);line-height:1.3;margin-top:2px}
+
+/* ---------- panels & headings ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.ph{display:flex;align-items:center;gap:8px;color:var(--lapis)}
+.ph h2,.sechead h2{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--ink)}
+.sechead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 10px}
+.daily{border-left:4px solid var(--gold)}
+.daily .dq{font-family:var(--serif);font-size:1rem;line-height:1.7;margin:10px 0 14px}
+.daily .done{color:var(--muted);font-size:.92rem;margin:8px 0 14px}
+
+/* ---------- buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:12px;padding:12px 16px;font-weight:600;font-size:1rem;line-height:1.3;text-align:center}
+.btn.primary{background:var(--lapis);color:#fff}
+.btn.primary:active{background:var(--lapis-2)}
+.btn.secondary{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn.wa{background:#1FA855;color:#fff}
+.stack{display:grid;gap:10px;margin-top:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ---------- segmented ---------- */
+.seg{display:flex;background:#E7EBF1;border-radius:10px;padding:3px;flex:none}
+.seg button{padding:6px 12px;border-radius:8px;font-size:.85rem;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+.seg button.on{background:var(--surface);color:var(--lapis);box-shadow:0 1px 3px rgba(22,33,58,.15)}
+
+/* ---------- journey ---------- */
+.journey{list-style:none;position:relative}
+.journey::before{content:"";position:absolute;left:21px;top:24px;bottom:24px;border-left:2px solid var(--line)}
+.node{position:relative;display:flex;align-items:center;gap:14px;padding:6px 0;cursor:pointer}
+.num{position:relative;z-index:1;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--surface);border:2px solid var(--line);color:var(--muted)}
+.node.played .num{border-color:var(--lapis);color:var(--lapis)}
+.node.master .num{background:var(--lapis);border-color:var(--lapis);color:var(--leaf)}
+.nbody{flex:1;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px}
+.nbody>div{flex:1}
+.nk{font-size:.78rem;color:var(--muted)}
+.nt{font-family:var(--serif);font-weight:600;font-size:1rem;line-height:1.45}
+.nm{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:.8rem;color:var(--muted);flex-wrap:wrap}
+.strs{display:inline-flex;gap:2px;color:var(--gold)}
+.chev{color:#9AA5B8}
+.node.soon{cursor:default}.node.soon .num{border-style:dashed}
+.node.soon p{color:var(--muted);font-size:.9rem}
+
+/* ---------- practice tiles ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.tile .ic{color:var(--lapis)}
+.tile b{font-family:var(--serif);font-weight:600;font-size:.98rem;line-height:1.4}
+.tile small{color:var(--muted);font-size:.8rem;line-height:1.45}
+.tile.off{opacity:.55;cursor:default}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--bad);color:#fff;font-size:.75rem;font-weight:700;margin-left:6px}
+
+/* ---------- settings list ---------- */
+.list{padding:4px 16px}
+.li{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;text-align:left}
+.li+.li{border-top:1px solid var(--line)}
+.li .ic{color:var(--lapis)}
+.li>span{flex:1}.li>.sw,.li>.val{flex:none}
+.li b{display:block;font-weight:600;font-size:.95rem}
+.li small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
+.val{color:var(--lapis);font-weight:600;font-size:.85rem;white-space:nowrap}
+.sw{flex:none;width:44px;height:26px;border-radius:13px;background:#CDD4DF;position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .2s}
+.on>.sw{background:var(--lapis)}.on>.sw::after{left:21px}
+footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:28px;line-height:1.7}
+
+/* ---------- play screens ---------- */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:0 -16px;padding:10px 16px;background:rgba(244,246,249,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.iconbtn{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--ink);border:1px solid var(--line);background:var(--surface)}
+.bt{flex:1}.bt b{display:block;font-size:.9rem;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt small{color:var(--muted);font-size:.78rem}
+.score{display:flex;align-items:center;gap:4px;font-weight:700;color:var(--lapis)}
+.score .ic{color:var(--gold)}
+.prog{height:4px;background:var(--line);border-radius:4px;margin:12px 0 0;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--lapis);transition:width .3s}
+.timer{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.timer i{display:block;height:100%;width:100%;background:var(--gold)}
+.qtext{font-family:var(--serif);font-size:1.22rem;font-weight:600;line-height:1.7;margin:20px 0 16px}
+.ctx{font-size:.8rem;color:var(--muted);margin-top:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:1rem;line-height:1.55;min-height:52px}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--muted);border:1.5px solid var(--line);margin-top:1px}
+.opt:not(:disabled):active{border-color:var(--lapis)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.gone{opacity:.3;pointer-events:none}
 .opt:disabled{cursor:default}
-.exp{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);background:#1a2a24;border-radius:8px;font-size:0.9375rem;line-height:1.7;color:#e6e0cf}
-.tools{display:flex;gap:8px;margin-top:12px}
-.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:20px;padding:6px 12px;font:inherit;font-size:0.8125rem;cursor:pointer}
-.chip:disabled{opacity:.35}
-.big{font-size:3.375rem;font-weight:800;color:var(--gold2);text-align:center;line-height:1.2}
-.center{text-align:center}
-.muted{color:var(--muted)}
-.rev{font-size:0.875rem;line-height:1.7;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
-.rev .a{color:var(--green)}.rev .y{color:var(--red)}
-.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;font-size:1.75rem;font-weight:800;color:var(--gold2);pointer-events:none;transition:all .35s}
-.pop.show{opacity:1;transform:translate(-50%,-60%) scale(1)}
-.flash{min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:1.125rem;line-height:1.7;perspective:800px}
-.seg{display:flex;background:var(--panel2);border-radius:12px;padding:4px;gap:4px;margin:12px 0}
-.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
-.seg button.on{background:var(--gold);color:#1a1407}
-footer{color:var(--muted);text-align:center;font-size:0.75rem;margin-top:24px;line-height:1.7}
-.topbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 4px}
-.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
-.toggle .sw{flex:none;width:46px;height:26px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);position:relative;transition:background .2s}
-.toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:all .2s}
-.toggle.on .sw{background:var(--gold)}.toggle.on .sw::after{left:22px;background:#1a1407}
-.help ol{padding-left:20px;line-height:1.9;font-size:0.95rem}
-.help li{margin:4px 0}
-details summary{cursor:pointer;font-weight:700;padding:4px 0;list-style:none}
-details summary::-webkit-details-marker{display:none}
-details summary::after{content:" ▾";color:var(--muted)}
-details[open] summary::after{content:" ▴"}
-.chip.gold{border-color:var(--gold);color:var(--gold2)}
-.btn.wa{background:#25d366;color:#08311a;margin-top:12px}
-.daily{cursor:pointer;border-color:var(--gold);background:linear-gradient(135deg,#22392f,#16241f)}
-.daily.done{border-color:var(--line);background:var(--panel)}
-.dtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-size:1.05rem}
-.fire{color:var(--gold2);font-weight:700;white-space:nowrap}
-.maphead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 2px}
-.lvl{border:1px solid var(--gold);color:var(--gold2);border-radius:20px;padding:4px 12px;font-size:.85rem;font-weight:700}
-.map{position:relative;padding-left:8px}
-.map::before{content:"";position:absolute;left:31px;top:30px;bottom:30px;border-left:3px dashed var(--line)}
-.node{position:relative;display:flex;align-items:center;gap:14px;cursor:pointer}
-.node .dot{position:relative;z-index:1;flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.1rem;background:var(--panel2);border:2px solid var(--line);color:var(--muted)}
-.node.played .dot{border-color:var(--gold);color:var(--gold2)}
-.node.gold .dot{background:var(--gold);border-color:var(--gold2);color:#1a1407}
-.node .t{flex:1;margin:8px 0}
-.node .t b{display:block;line-height:1.5}.node .t small{color:var(--muted);font-size:.8rem}
-.stars{display:block;color:var(--gold2);letter-spacing:2px;margin-top:2px}
-.node.next{cursor:default}.node.next .dot{border-style:dashed}
-.cls.empty{opacity:.6;cursor:default}
+.tools{display:flex;gap:8px;margin-top:14px}
+.tool{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 12px;font-size:.82rem;font-weight:600;color:var(--lapis)}
+.tool:disabled{opacity:.4;cursor:default}
+.exp{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--lapis-tint);border-left:4px solid var(--gold);font-size:.95rem;line-height:1.75}
+.exp b{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.exp.ok b{color:var(--ok)}.exp.bad b{color:var(--bad)}
+
+/* ---------- results ---------- */
+.result{text-align:center;padding:24px 16px}
+.ring{width:150px;height:150px;margin:6px auto 0;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem;font-weight:700;color:var(--lapis)}
+.bigstars{display:flex;justify-content:center;gap:6px;color:var(--gold);margin:12px 0 6px}
+.msg{font-family:var(--serif);font-size:1.1rem;font-weight:600;margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.facts div+div{border-left:1px solid var(--line)}
+.facts b{display:block;font-size:1.1rem;color:var(--ink)}.facts small{color:var(--muted);font-size:.75rem}
+.record{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:4px 12px;border-radius:20px;background:#F6EEDC;color:#7A5B17;font-size:.85rem;font-weight:600}
+details.panel summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel[open] summary .chev{transform:rotate(90deg)}
+.rev{font-size:.92rem;line-height:1.65;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.rev .y{color:var(--bad)}.rev .a{color:var(--ok)}
+
+/* ---------- flashcards ---------- */
+.flash{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:28px 20px;margin-top:18px;border-top:4px solid var(--lapis)}
+.flash .qtext{margin:0}
+.flash .ans{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--ok)}
+.flash .hint{color:var(--muted);font-size:.82rem;margin-top:14px}
+
+/* ---------- help ---------- */
+.help h2{font-family:var(--serif);font-size:1.25rem;margin-bottom:6px}
+.hl{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.93rem;line-height:1.6}
+.hl:first-of-type{border-top:0}
+.hl .ic{color:var(--lapis);margin-top:2px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-8px);opacity:0;background:var(--lapis);color:#fff;font-weight:700;font-size:.95rem;padding:6px 16px;border-radius:20px;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;box-shadow:0 6px 18px -8px rgba(22,33,58,.6)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<div class="pop" id="pop"></div>
+<div class="toast" id="pop" role="status" aria-live="polite"></div>
 <script>
 /*__DATA__*/
 </script>
@@ -113,177 +192,218 @@ const store = {
   set(k,v){ try{ localStorage.setItem('abq:'+k, JSON.stringify(v)); }catch(e){} }
 };
 const TIME = 25; // seconds per question (challenge mode only)
-const SIZES = [1, 1.15, 1.3];
+const SIZES = [1, 1.15, 1.3], SIZE_NAMES = ['സാധാരണ','വലുത്','കൂടുതൽ വലുത്'];
 let mode = 'quiz';
-let challenge = store.get('challenge') === true;   // default: relaxed (no timer)
+let challenge = store.get('challenge') === true;
 let sizeIdx = store.get('size') || 0;
 function applySize(){ document.documentElement.style.setProperty('--s', SIZES[sizeIdx]); }
 applySize();
-function clearPop(){ const p=$('#pop'); clearTimeout(window._pt); p.style.transition='none'; p.classList.remove('show'); void p.offsetWidth; p.style.transition=''; }
-
-function help(back){
-  clearInterval(window._t); clearPop();
-  app.innerHTML = `
-  <div class="card help">
-    <div style="font-size:1.25rem;font-weight:700;margin-bottom:8px">എങ്ങനെ കളിക്കാം?</div>
-    <ol>
-      <li>ഒരു <b>ദർസ്</b> തിരഞ്ഞെടുക്കുക. ഓരോ ചോദ്യത്തിനും ശരിയായ ഉത്തരം തൊടുക.</li>
-      <li>ഉത്തരം നൽകിയ ശേഷം ക്ലാസിൽ നിന്നുള്ള <b>വിശദീകരണം</b> കാണാം.</li>
-      <li><b>½ 50:50</b> — രണ്ട് തെറ്റായ ഉത്തരങ്ങൾ മാറ്റും (ഒരു റൗണ്ടിൽ ഒരിക്കൽ).</li>
-      <li><b>⏭ ഒഴിവാക്കുക</b> — ചോദ്യം അവസാനത്തേക്ക് മാറ്റും (ഒരിക്കൽ).</li>
-      <li><b>🔥 സ്ട്രീക്ക്</b> — തുടർച്ചയായി 3 ശരിയായാൽ ബോണസ് പോയിന്റ്.</li>
-      <li><b>⏱ ചലഞ്ച് മോഡ്</b> ഓൺ ആക്കിയാൽ ഓരോ ചോദ്യത്തിനും 25 സെക്കൻഡ്; വേഗത്തിന് അധിക പോയിന്റ്. ഓഫ് ആണെങ്കിൽ സമയപരിധിയില്ല.</li>
-      <li><b>A+</b> ബട്ടൺ കൊണ്ട് അക്ഷരം വലുതാക്കാം.</li>
-      <li>ഫ്ലാഷ് കാർഡ് — തൊട്ടാൽ ഉത്തരം കാണാം, പഠിക്കാൻ.</li>
-      <li><b>📅 ഇന്നത്തെ ചോദ്യം</b> — ദിവസവും ഒന്ന്. എല്ലാ ദിവസവും ചെയ്താൽ 🔥 സ്ട്രീക്ക് കൂടും.</li>
-      <li><b>📕 എന്റെ തെറ്റുകൾ</b> — തെറ്റിയ ചോദ്യങ്ങൾ ഇവിടെ ശേഖരിക്കും; ശരിയാക്കിയാൽ മാറും.</li>
-      <li><b>★ നക്ഷത്രങ്ങൾ</b> — 50% = ★, 70% = ★★, 90% = ★★★. എല്ലാ ദർസിലും ★★★ = 🏆 സിദ്ദീഖ് ലെവൽ.</li>
-      <li><b>📲 WhatsApp</b> — ഫലം കഴിഞ്ഞ് സ്കോർ കാർഡ് ഗ്രൂപ്പിൽ ഷെയർ ചെയ്യാം.</li>
-    </ol>
-  </div>
-  <button class="btn" id="ok">ശരി, തുടങ്ങാം</button>`;
-  $('#ok').onclick=()=>{ store.set('seenHelp',true); home(); };
-}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+function pop(t){ const p=$('#pop'); p.textContent=t; p.classList.add('show'); clearTimeout(window._pt); window._pt=setTimeout(()=>p.classList.remove('show'),900); }
+function clearPop(){ const p=$('#pop'); clearTimeout(window._pt); p.style.transition='none'; p.classList.remove('show'); void p.offsetWidth; p.style.transition=''; }
+const top0 = () => scrollTo(0,0);
 
-function pop(t){ const p=$('#pop'); p.textContent=t; p.classList.add('show'); clearTimeout(window._pt); window._pt=setTimeout(()=>p.classList.remove('show'),700); }
+/* ---------- icons ---------- */
+const I = {
+  flame:'<path d="M12 3c1 3 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2.2 1-3.5 2.2-4.5 0 2 .8 3 1.8 3 0-3-1.2-5 .5-8z"/>',
+  star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
+  award:'<circle cx="12" cy="9" r="6"/><path d="M8.6 13.9 7 21.5l5-2.8 5 2.8-1.6-7.6"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  book:'<path d="M4 4.5h5.5A2.5 2.5 0 0 1 12 7v13a2 2 0 0 0-2-2H4z"/><path d="M20 4.5h-5.5A2.5 2.5 0 0 0 12 7v13a2 2 0 0 1 2-2h6z"/>',
+  shuffle:'<path d="M16 4h4v4M4 20 20 4M20 16v4h-4M14.5 14.5 20 20M4 4l5 5"/>',
+  alert:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  type:'<path d="M4 7V5h10v2M9 5v14M7 19h4M14 13v-1.5h7V13M17.5 11.5V19M16 19h3"/>',
+  help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.3"/>',
+  dl:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>',
+  x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  check:'<path d="M5 12.5 10 17.5l9-10"/>',
+  redo:'<path d="M19.5 11.5a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v5h-5"/>',
+  home:'<path d="M4 11 12 4.5l8 6.5v9h-5.5v-6h-5v6H4z"/>',
+  chat:'<path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.5z"/>',
+  chev:'<path d="M9.5 6l6 6-6 6"/>',
+  skip:'<path d="M6 5.5 14.5 12 6 18.5zM18 5.5v13"/>',
+  half:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/>',
+  cards:'<rect x="3.5" y="7" width="13" height="13" rx="2"/><path d="M7.5 4h11a2 2 0 0 1 2 2v11"/>',
+  quiz:'<path d="M9 11.5l2.5 2.5L20 5.5"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.5M4.5 12h.5M4.5 18h.5"/>',
+};
+const ic = (n, s=20, fill=false) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const starsHtml = (n, s=14) => `<span class="strs" aria-label="${n} / 3">${[0,1,2].map(i=>ic('star',s,i<n)).join('')}</span>`;
 
-/* ---------- progress, mistakes, daily ---------- */
-D.classes.forEach(c=>c.questions.forEach((q,i)=>{ q.id=c.id+'#'+i; q.cls=c.title; }));
+/* ---------- data, progress, mistakes, daily ---------- */
+D.classes.forEach((c,ci)=>{
+  const m = c.title.match(/^(.*?):\s*(.*)$/); c.kicker = m?m[1]:'ദർസ് '+(ci+1); c.name = m?m[2]:c.title;
+  c.questions.forEach((q,i)=>{ q.id=c.id+'#'+i; q.cls=c.title; });
+});
 const ALLQ = D.classes.flatMap(c=>c.questions);
 const QBYID = Object.fromEntries(ALLQ.map(q=>[q.id,q]));
 const SITE = D.url || (location.origin+location.pathname);
+const HERO_TITLE = D.title.replace('رضي الله عنه','(റ)');
 const mistakes = { get(){ return (store.get('mistakes')||[]).filter(id=>QBYID[id]); },
   add(id){ const m=this.get(); if(!m.includes(id)){ m.push(id); store.set('mistakes',m); } },
   remove(id){ store.set('mistakes', this.get().filter(x=>x!==id)); } };
 const stars = p => p==null?0: p>=90?3: p>=70?2: p>=50?1:0;
 const starStr = n => '★'.repeat(n)+'☆'.repeat(3-n);
+const totalStars = () => D.classes.reduce((n,c)=>n+stars(store.get('best:'+c.id)),0);
 function level(){
-  const tot = D.classes.reduce((n,c)=>n+stars(store.get('best:'+c.id)),0), max = D.classes.length*3;
-  const r = tot/max;
-  return r>=1?['🏆','സിദ്ദീഖ് ലെവൽ']: r>=.6?['⭐','മികവ്']: r>=.25?['📖','പഠിതാവ്']:['🌱','തുടക്കം'];
+  const r = totalStars()/(D.classes.length*3);
+  return r>=1?'സിദ്ദീഖ് ലെവൽ': r>=.6?'മികവ്': r>=.25?'പഠിതാവ്':'തുടക്കം';
 }
 const dayKey = (d=new Date()) => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const yesterdayKey = () => { const d=new Date(); d.setDate(d.getDate()-1); return dayKey(d); };
 function dailyQ(){ let h=0; for(const ch of dayKey()) h=(h*31+ch.charCodeAt(0))>>>0; return ALLQ[h%ALLQ.length]; }
 function dayState(){
   const s = store.get('daily')||{last:null,streak:0,best:0};
-  if(s.last!==dayKey() && s.last!==yesterdayKey()) s.streak=0;   // streak broken
+  if(s.last!==dayKey() && s.last!==yesterdayKey()) s.streak=0;
   return s;
 }
 
-/* ---------- install on phone (PWA) ---------- */
+/* ---------- install on phone ---------- */
 let installEvt=null;
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
 try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
-addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEvt=e; const b=$('#inst'); if(b) b.hidden=false; });
+addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEvt=e; });
 function install(){
   if(installEvt){ installEvt.prompt(); installEvt.userChoice.finally(()=>{ installEvt=null; home(); }); return; }
-  app.innerHTML = `<div class="card help">
-    <div style="font-size:1.25rem;font-weight:700;margin-bottom:8px">📲 ഫോണിൽ ആപ്പ് പോലെ</div>
-    ${isIOS?`<ol><li>Safari-യിൽ താഴെയുള്ള <b>Share ⬆️</b> ബട്ടൺ തൊടുക.</li><li><b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.</li><li><b>Add</b> തൊടുക.</li></ol>`
-    :`<ol><li>Chrome-ൽ മുകളിലെ <b>⋮</b> മെനു തൊടുക.</li><li><b>Add to Home screen</b> / <b>Install app</b> തിരഞ്ഞെടുക്കുക.</li><li><b>Install</b> തൊടുക.</li></ol>`}
-    <p class="muted" style="margin-top:8px;font-size:.9rem">ഇതിന് ശേഷം ഹോം സ്ക്രീനിലെ ഐക്കൺ തൊട്ട് നേരിട്ട് തുറക്കാം — ഇന്റർനെറ്റ് ഇല്ലാതെയും.</p>
-  </div><button class="btn" id="bk">ശരി</button>`;
-  $('#bk').onclick=home;
+  clearPop(); top0();
+  app.innerHTML = `${bar('ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യുക','')}
+  <div class="panel help">
+    <h2>ആപ്പ് പോലെ ഉപയോഗിക്കാം</h2>
+    ${(isIOS?['Safari-യിൽ താഴെയുള്ള Share ബട്ടൺ തൊടുക.','Add to Home Screen തിരഞ്ഞെടുക്കുക.','Add തൊടുക.']
+      :['Chrome-ൽ മുകളിലെ ⋮ മെനു തൊടുക.','Add to Home screen അല്ലെങ്കിൽ Install app തിരഞ്ഞെടുക്കുക.','Install തൊടുക.'])
+      .map((t,i)=>`<div class="hl"><b style="color:var(--lapis)">${i+1}</b><span>${t}</span></div>`).join('')}
+    <p class="ctx">ഇതിന് ശേഷം ഹോം സ്ക്രീനിലെ ഐക്കൺ തൊട്ട് നേരിട്ട് തുറക്കാം, ഇന്റർനെറ്റ് ഇല്ലാതെയും.</p>
+  </div>
+  <div class="stack"><button class="btn primary" id="bk">ശരി</button></div>`;
+  $('#quit').onclick=home; $('#bk').onclick=home;
 }
 
+/* ---------- shared bits ---------- */
+function bar(title, sub, right=''){
+  return `<header class="bar"><button class="iconbtn" id="quit" aria-label="ഹോമിലേക്ക്">${ic('x')}</button>
+    <div class="bt"><b>${esc(title)}</b>${sub?`<small>${sub}</small>`:''}</div>${right}</header>`;
+}
+function help(){
+  clearInterval(window._t); clearPop(); top0();
+  const items = [
+    ['quiz','ഒരു ദർസ് തിരഞ്ഞെടുത്ത് ഓരോ ചോദ്യത്തിനും ശരിയായ ഉത്തരം തൊടുക. ഉത്തരം നൽകിയ ശേഷം ക്ലാസിൽ നിന്നുള്ള വിശദീകരണം കാണാം.'],
+    ['half','50:50 രണ്ട് തെറ്റായ ഉത്തരങ്ങൾ മാറ്റും. ഒഴിവാക്കുക ചോദ്യത്തെ അവസാനത്തേക്ക് മാറ്റും. ഓരോ റൗണ്ടിലും ഒരിക്കൽ വീതം.'],
+    ['flame','തുടർച്ചയായി മൂന്ന് ശരിയായാൽ ബോണസ് പോയിന്റ്.'],
+    ['cal','ദിവസവും ഒരു ചോദ്യം. എല്ലാ ദിവസവും ചെയ്താൽ ദിവസ സ്ട്രീക്ക് കൂടും.'],
+    ['alert','തെറ്റിയ ചോദ്യങ്ങൾ "എന്റെ തെറ്റുകൾ" എന്നതിൽ ശേഖരിക്കും. ശരിയാക്കിയാൽ ലിസ്റ്റിൽ നിന്ന് മാറും.'],
+    ['star','50% ഒരു നക്ഷത്രം, 70% രണ്ട്, 90% മൂന്ന്. എല്ലാ ദർസിലും മൂന്ന് നക്ഷത്രം നേടിയാൽ സിദ്ദീഖ് ലെവൽ.'],
+    ['clock','ചലഞ്ച് മോഡിൽ ഓരോ ചോദ്യത്തിനും 25 സെക്കൻഡ്, വേഗത്തിന് അധിക പോയിന്റ്. സാധാരണ മോഡിൽ സമയപരിധിയില്ല.'],
+    ['chat','ഫലം കഴിഞ്ഞ് സ്കോർ കാർഡ് WhatsApp ഗ്രൂപ്പിൽ ഷെയർ ചെയ്യാം.'],
+  ];
+  app.innerHTML = `${bar('എങ്ങനെ കളിക്കാം','')}
+  <div class="panel help">${items.map(([i,t])=>`<div class="hl">${ic(i)}<span>${t}</span></div>`).join('')}</div>
+  <div class="stack"><button class="btn primary" id="ok">തുടങ്ങാം</button></div>`;
+  const done=()=>{ store.set('seenHelp',true); home(); };
+  $('#ok').onclick=done; $('#quit').onclick=done;
+}
+
+/* ---------- home ---------- */
 function home(){
   clearInterval(window._t); clearPop();
   if(!store.get('seenHelp')) return help();
-  const ds = dayState(), doneToday = ds.last===dayKey();
+  const ds = dayState(), doneToday = ds.last===dayKey(), dq = dailyQ();
   const mis = mistakes.get();
-  const [lvIcon, lvName] = level();
   app.innerHTML = `
-  <header>
-    <div class="ar">أبو بكر الصديق رضي الله عنه</div>
-    <h1>${esc(D.title)}</h1>
-    <p>${esc(D.subtitle)}</p>
-  </header>
-  <div class="topbar">
-    <button class="chip" id="hp">? എങ്ങനെ കളിക്കാം</button>
-    <button class="chip" id="fs">A+ അക്ഷര വലിപ്പം ${sizeIdx+1}/3</button>
-    ${isStandalone()?'':`<button class="chip gold" id="inst" ${installEvt||isIOS?'':'hidden'}>📲 ഫോണിൽ ഇൻസ്റ്റാൾ</button>`}
-  </div>
-  <div class="orn"></div>
+  <section class="hero"><div class="frame">
+    <p class="ar" lang="ar">أبو بكر الصديق رضي الله عنه</p>
+    <h1>${esc(HERO_TITLE)}</h1>
+    <p class="sub">${esc(D.subtitle)}</p>
+  </div></section>
 
-  <div class="card daily ${doneToday?'done':''}" id="dq">
-    <div class="dtop"><b>📅 ഇന്നത്തെ ചോദ്യം</b><span class="fire">🔥 ${ds.streak} ദിവസം</span></div>
-    <small class="muted">${doneToday?'ഇന്നത്തേത് കഴിഞ്ഞു ✓ — നാളെ വീണ്ടും വരൂ. ഏറ്റവും കൂടിയ സ്ട്രീക്ക്: '+ds.best:'ദിവസവും ഒരു ചോദ്യം — സ്ട്രീക്ക് മുറിയാതെ നോക്കൂ!'}</small>
+  <div class="stats">
+    <div><span class="sv">${ic('flame',18)}${ds.streak}</span><span class="sl">ദിവസ സ്ട്രീക്ക്</span></div>
+    <div><span class="sv">${ic('star',18,true)}${totalStars()}/${D.classes.length*3}</span><span class="sl">നക്ഷത്രങ്ങൾ</span></div>
+    <div><span class="sv" style="font-size:.95rem">${level()}</span><span class="sl">ലെവൽ</span></div>
   </div>
 
-  <div class="maphead"><b>നിങ്ങളുടെ യാത്ര</b><span class="lvl">${lvIcon} ${lvName}</span></div>
-  <div class="seg">
-    <button data-m="quiz" class="${mode==='quiz'?'on':''}">ക്വിസ്</button>
-    <button data-m="flash" class="${mode==='flash'?'on':''}">ഫ്ലാഷ് കാർഡ്</button>
+  <section class="panel daily">
+    <div class="ph">${ic('cal')}<h2>ഇന്നത്തെ ചോദ്യം</h2></div>
+    ${doneToday
+      ? `<p class="done">ഇന്നത്തെ ചോദ്യം പൂർത്തിയായി. നാളെ പുതിയ ചോദ്യം വരും.</p><button class="btn secondary" id="dq">ഉത്തരം വീണ്ടും കാണുക</button>`
+      : `<p class="dq">${esc(dq.q)}</p><button class="btn primary" id="dq">ഉത്തരം നൽകുക</button>`}
+  </section>
+
+  <div class="sechead"><h2>ദർസുകൾ</h2>
+    <div class="seg" role="tablist">
+      <button data-m="quiz" class="${mode==='quiz'?'on':''}">${ic('quiz',15)}ക്വിസ്</button>
+      <button data-m="flash" class="${mode==='flash'?'on':''}">${ic('cards',15)}ഫ്ലാഷ് കാർഡ്</button>
+    </div>
   </div>
-  <div class="map">
+  <ol class="journey">
   ${D.classes.map((c,i)=>{
     const b = store.get('best:'+c.id), s = stars(b);
-    const st = b==null?'new': s===3?'gold':'played';
-    return `<div class="node ${st}" data-i="${i}">
-      <div class="dot">${s===3?'🏆':i+1}</div>
-      <div class="card t"><b>${esc(c.title)}</b>
-        <small>${c.questions.length} ചോദ്യങ്ങൾ · ${b==null?'തുടങ്ങിയിട്ടില്ല':'മികച്ചത് '+b+'%'}</small>
-        <span class="stars">${starStr(s)}</span></div>
-    </div>`;}).join('')}
-    <div class="node next"><div class="dot">…</div><div class="t muted" style="padding:14px 0">അടുത്ത ദർസുകൾ ഉടൻ വരുന്നു, ഇൻ ശാ അല്ലാഹ്</div></div>
+    return `<li class="node ${b==null?'':s===3?'master':'played'}" data-i="${i}" tabindex="0">
+      <span class="num">${s===3?ic('award',20):i+1}</span>
+      <div class="nbody"><div>
+        <div class="nk">${esc(c.kicker)}</div>
+        <div class="nt">${esc(c.name)}</div>
+        <div class="nm">${starsHtml(s)}<span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>മികച്ച സ്കോർ ${b}%</span>`:''}</div>
+      </div>${ic('chev',18).replace('class="ic"','class="ic chev"')}</div>
+    </li>`;}).join('')}
+    <li class="node soon"><span class="num">${ic('book',18)}</span><p>അടുത്ത ദർസുകൾ ഉടൻ ചേർക്കും, ഇൻ ശാ അല്ലാഹ്.</p></li>
+  </ol>
+
+  <div class="sechead"><h2>പരിശീലനം</h2></div>
+  <div class="duo">
+    <button class="tile" data-i="all">${ic('shuffle',22)}<b>മിക്സ് ക്വിസ്</b><small>എല്ലാ ദർസുകളിൽ നിന്നും 20 ചോദ്യങ്ങൾ</small></button>
+    <button class="tile ${mis.length?'':'off'}" data-i="mis">${ic('alert',22)}<b>എന്റെ തെറ്റുകൾ${mis.length?`<span class="badge">${mis.length}</span>`:''}</b><small>${mis.length?'തെറ്റിയ ചോദ്യങ്ങൾ മാത്രം വീണ്ടും':'ഇപ്പോൾ ഒന്നുമില്ല'}</small></button>
   </div>
 
-  ${D.classes.length>1?`<div class="card cls" data-i="all">
-      <div class="n">★</div>
-      <div class="t"><b>എല്ലാ ക്ലാസുകളും — മിക്സ്</b><small>${ALLQ.length} ചോദ്യങ്ങളിൽ നിന്ന് 20 എണ്ണം</small></div>
-      <div class="best">${store.get('best:all')!=null?store.get('best:all')+'%':''}</div>
-    </div>`:''}
-  <div class="card cls ${mis.length?'':'empty'}" data-i="mis">
-      <div class="n">📕</div>
-      <div class="t"><b>എന്റെ തെറ്റുകൾ</b><small>${mis.length?mis.length+' ചോദ്യങ്ങൾ — ശരിയാക്കിയാൽ ലിസ്റ്റിൽ നിന്ന് മാറും':'ഇപ്പോൾ ഒന്നുമില്ല — മാഷാ അല്ലാഹ്!'}</small></div>
-  </div>
-
-  <div class="card toggle ${challenge?'on':''}" id="ch" role="switch" aria-checked="${challenge}">
-    <div><b>⏱ ചലഞ്ച് മോഡ്</b><br><small class="muted">${challenge?'25 സെക്കൻഡ് ടൈമർ · വേഗത്തിന് ബോണസ്':'ഓഫ് — സമയപരിധിയില്ല, സാവധാനം വായിക്കാം'}</small></div>
-    <span class="sw"></span>
-  </div>
+  <section class="panel list">
+    <button class="li ${challenge?'on':''}" id="ch" role="switch" aria-checked="${challenge}">${ic('clock')}
+      <span><b>ചലഞ്ച് മോഡ്</b><small>${challenge?'ഓരോ ചോദ്യത്തിനും 25 സെക്കൻഡ്':'ഓഫ്: സമയപരിധിയില്ല'}</small></span><span class="sw"></span></button>
+    <button class="li" id="fs">${ic('type')}<span><b>അക്ഷര വലിപ്പം</b></span><span class="val">${SIZE_NAMES[sizeIdx]}</span></button>
+    <button class="li" id="hp">${ic('help')}<span><b>എങ്ങനെ കളിക്കാം</b></span>${ic('chev',18).replace('class="ic"','class="ic chev"')}</button>
+    ${isStandalone()?'':`<button class="li" id="inst">${ic('dl')}<span><b>ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യുക</b><small>ആപ്പ് പോലെ തുറക്കാം, ഓഫ്‌ലൈനിലും</small></span>${ic('chev',18).replace('class="ic"','class="ic chev"')}</button>`}
+  </section>
   <footer>${esc(D.credit)}</footer>`;
+
   app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home();});
-  $('#hp').onclick=()=>help();
+  $('#hp').onclick=help;
   $('#fs').onclick=()=>{ sizeIdx=(sizeIdx+1)%SIZES.length; store.set('size',sizeIdx); applySize(); home(); };
   $('#ch').onclick=()=>{ challenge=!challenge; store.set('challenge',challenge); home(); };
   $('#dq').onclick=daily;
   const ib=$('#inst'); if(ib) ib.onclick=install;
-  app.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{
-    const i = el.dataset.i;
-    let qs, id, title;
-    if(i==='all'){ qs = shuffle(ALLQ).slice(0,20); id='all'; title='മിക്സ് ക്വിസ്'; }
-    else if(i==='mis'){ if(!mis.length) return; qs = mis.map(x=>QBYID[x]); id='mis'; title='എന്റെ തെറ്റുകൾ'; }
-    else { const c=D.classes[+i]; qs=c.questions; id=c.id; title=c.title; }
-    mode==='quiz' || i==='mis' ? quiz(shuffle(qs), id, title) : flash(shuffle(qs), title);
+  app.querySelectorAll('[data-i]').forEach(el=>{
+    const go=()=>{
+      const i = el.dataset.i;
+      let qs, id, title;
+      if(i==='all'){ qs = shuffle(ALLQ).slice(0,20); id='all'; title='മിക്സ് ക്വിസ്'; }
+      else if(i==='mis'){ if(!mis.length) return; qs = mis.map(x=>QBYID[x]); id='mis'; title='എന്റെ തെറ്റുകൾ'; }
+      else { const c=D.classes[+i]; qs=c.questions; id=c.id; title=c.title; }
+      mode==='quiz' || i==='mis' ? quiz(shuffle(qs), id, title) : flash(shuffle(qs), title);
+    };
+    el.onclick=go; el.onkeydown=e=>{ if(e.key==='Enter') go(); };
   });
 }
 
+/* ---------- daily ---------- */
 function daily(){
-  clearPop();
+  clearPop(); top0();
   const q = dailyQ(), ds = dayState(), doneToday = ds.last===dayKey();
   const order = shuffle(q.options.map((o,k)=>k));
-  app.innerHTML = `
-    <div class="hud"><span>📅 ഇന്നത്തെ ചോദ്യം</span><span class="streak" id="dst">🔥 ${ds.streak}</span></div>
-    <div class="card">
-      <div class="muted" style="font-size:.8rem">${esc(q.cls)}</div>
-      <div class="q" style="margin-top:8px">${esc(q.q)}</div>
-      <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
-      <div id="after"></div>
-    </div>
-    <button class="btn ghost" id="hm">ഹോം</button>`;
-  $('#hm').onclick=home;
+  app.innerHTML = `${bar('ഇന്നത്തെ ചോദ്യം', esc(q.cls), `<span class="score" id="dst">${ic('flame',18)}${ds.streak}</span>`)}
+    <p class="qtext">${esc(q.q)}</p>
+    <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
+    <div id="after"></div>`;
+  $('#quit').onclick=home;
   function show(k){
     app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; const bk=+b.dataset.k;
       if(bk===q.answer) b.classList.add('ok'); else if(bk===k) b.classList.add('bad'); });
-    const s = dayState(); $('#dst').textContent='🔥 '+s.streak;
-    $('#after').innerHTML = `${q.explain?`<div class="exp">${esc(q.explain)}</div>`:''}
-      <div class="center" style="margin-top:14px;font-size:1.1rem">🔥 <b>${s.streak}</b> ദിവസത്തെ സ്ട്രീക്ക്</div>
-      <div class="center muted" style="font-size:.85rem;margin-top:4px">നാളെ പുതിയ ചോദ്യം വരും</div>`;
+    const s = dayState(), ok = k===q.answer; $('#dst').innerHTML=ic('flame',18)+s.streak;
+    $('#after').innerHTML = `<div class="exp ${ok?'ok':'bad'}"><b>${ic(ok?'check':'x',18)}${ok?'ശരിയാണ്':'ശരിയുത്തരം: '+esc(q.options[q.answer])}</b>${esc(q.explain||'')}</div>
+      <div class="panel" style="text-align:center"><div class="sv" style="font-size:1.4rem">${ic('flame',22)}${s.streak}</div>
+      <div class="sl" style="font-size:.85rem">ദിവസത്തെ സ്ട്രീക്ക്. നാളെ പുതിയ ചോദ്യം വരും.</div></div>
+      <div class="stack"><button class="btn primary" id="hm">ഹോമിലേക്ക്</button></div>`;
+    $('#hm').onclick=home;
   }
   if(doneToday){ show(ds.todayAns); return; }
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
@@ -291,82 +411,43 @@ function daily(){
     s.streak = s.last===yesterdayKey()||s.streak===0 ? s.streak+1 : 1;
     s.best = Math.max(s.best||0, s.streak); s.last = dayKey(); s.todayAns = k;
     store.set('daily', s);
-    if(k===q.answer){ mistakes.remove(q.id); pop('✓ ശരി! 🔥'+s.streak); } else mistakes.add(q.id);
+    if(k===q.answer) mistakes.remove(q.id); else mistakes.add(q.id);
     show(k);
   });
 }
 
-/* ---------- WhatsApp score card ---------- */
-function wrapText(ctx, text, x, y, maxW, lh){
-  const words = text.split(' '); let line=''; const lines=[];
-  for(const w of words){ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW && line){ lines.push(line); line=w; } else line=t; }
-  if(line) lines.push(line);
-  lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lh)); return lines.length*lh;
-}
-function scoreCard(r){
-  const W=1080,H=1080, c=document.createElement('canvas'); c.width=W; c.height=H;
-  const x=c.getContext('2d');
-  const g=x.createRadialGradient(W/2,-200,100,W/2,300,1100); g.addColorStop(0,'#24453a'); g.addColorStop(1,'#0f1a17');
-  x.fillStyle=g; x.fillRect(0,0,W,H);
-  x.strokeStyle='#d9b45a'; x.lineWidth=6; x.strokeRect(40,40,W-80,H-80);
-  x.lineWidth=2; x.strokeRect(58,58,W-116,H-116);
-  const F='"Noto Sans Malayalam","Manjari","Nirmala UI",system-ui,sans-serif';
-  x.textAlign='center'; x.fillStyle='#f0d48a';
-  x.font='64px "Amiri","Noto Naskh Arabic",serif'; x.fillText('أبو بكر الصديق رضي الله عنه', W/2, 175);
-  x.fillStyle='#f3efe4'; x.font='700 46px '+F; x.fillText(D.title, W/2, 260);
-  x.fillStyle='#a9b5ad'; x.font='36px '+F; wrapText(x, r.title, W/2, 335, W-220, 46);
-  x.fillStyle='#f0d48a'; x.font='800 220px '+F; x.fillText(r.pct+'%', W/2, 610);
-  x.font='90px '+F; x.fillText(starStr(stars(r.pct)), W/2, 730);
-  x.fillStyle='#f3efe4'; x.font='42px '+F; x.fillText(`${r.correct}/${r.total} ശരി  ·  ${r.score} പോയിന്റ്`, W/2, 815);
-  const ds=dayState(); if(ds.streak>0){ x.fillStyle='#f0d48a'; x.font='38px '+F; x.fillText(`🔥 ${ds.streak} ദിവസത്തെ സ്ട്രീക്ക്`, W/2, 875); }
-  x.fillStyle='#a9b5ad'; x.font='32px '+F; x.fillText('നിങ്ങളും ശ്രമിക്കൂ 👉 '+SITE.replace(/^https?:\/\//,''), W/2, 975);
-  return c;
-}
-async function shareScore(r){
-  const text = `🌟 ${D.title} — ക്വിസ്\n${r.title}\nഎന്റെ സ്കോർ: ${r.correct}/${r.total} (${r.pct}%) ${starStr(stars(r.pct))}\n\nനിങ്ങളും ശ്രമിക്കൂ 👉 ${SITE}`;
-  try{
-    const blob = await new Promise(res=>scoreCard(r).toBlob(res,'image/png'));
-    const file = new File([blob],'score.png',{type:'image/png'});
-    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], text}); return; }
-  }catch(e){ if(e && e.name==='AbortError') return; }
-  location.href = 'https://wa.me/?text='+encodeURIComponent(text);
-}
-
+/* ---------- quiz ---------- */
 function quiz(qs, id, title){
   let i=0, score=0, correct=0, streak=0, bestStreak=0, used5050=false, usedSkip=false;
   const log=[];
   function show(){
+    top0();
     const q = qs[i];
     const order = shuffle(q.options.map((o,k)=>k));
-    app.innerHTML = `
-      <div class="hud"><span>${esc(title)}</span><span><b>${score}</b> പോയിന്റ് ${streak>1?'<span class="streak">🔥'+streak+'</span>':''}</span></div>
-      <div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
-      <div class="card">
-        <div class="muted" style="font-size:13px">ചോദ്യം ${i+1} / ${qs.length}</div>
-        ${challenge?'<div class="timer"><i id="tm"></i></div>':'<div style="height:10px"></div>'}
-        <div class="q">${esc(q.q)}</div>
-        <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
-        <div class="tools">
-          <button class="chip" id="h50" ${used5050?'disabled':''}>½ 50:50</button>
-          <button class="chip" id="hsk" ${usedSkip?'disabled':''}>⏭ ഒഴിവാക്കുക</button>
-        </div>
-        <div id="after"></div>
+    app.innerHTML = `${bar(title, `ചോദ്യം ${i+1} / ${qs.length}`, `<span class="score">${streak>=2?ic('flame',16):''}${score}</span>`)}
+      <div class="prog"><i style="width:${i/qs.length*100}%"></i></div>
+      ${challenge?'<div class="timer"><i id="tm"></i></div>':''}
+      ${id==='mis'||id==='all'?`<p class="ctx">${esc(q.cls)}</p>`:''}
+      <p class="qtext">${esc(q.q)}</p>
+      <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
+      <div class="tools">
+        <button class="tool" id="h50" ${used5050?'disabled':''}>${ic('half',15)}50:50</button>
+        <button class="tool" id="hsk" ${usedSkip?'disabled':''}>${ic('skip',15)}ഒഴിവാക്കുക</button>
       </div>
-      <button class="btn ghost" id="quit">പുറത്തുകടക്കുക</button>`;
+      <div id="after"></div>`;
     $('#quit').onclick=home;
     const t0 = Date.now(); const tm=$('#tm');
     clearInterval(window._t);
     if(challenge) window._t = setInterval(()=>{
       const left = 1-(Date.now()-t0)/(TIME*1000);
       tm.style.width = Math.max(0,left*100)+'%';
-      tm.style.background = left<.3?'var(--red)':left<.6?'var(--gold)':'var(--green)';
-      if(left<=0){ answer(-1); }
+      tm.style.background = left<.3?'var(--bad)':'var(--gold)';
+      if(left<=0) answer(-1);
     },100);
     let done=false;
     function answer(k){
       if(done) return; done=true; clearInterval(window._t);
-      const secs=(Date.now()-t0)/1000;
-      const ok = k===q.answer;
+      const secs=(Date.now()-t0)/1000, ok = k===q.answer;
       app.querySelectorAll('.opt').forEach(b=>{
         b.disabled=true; const bk=+b.dataset.k;
         if(bk===q.answer) b.classList.add('ok'); else if(bk===k) b.classList.add('bad');
@@ -374,14 +455,15 @@ function quiz(qs, id, title){
       if(ok){
         correct++; streak++; bestStreak=Math.max(bestStreak,streak);
         const pts = 100 + (challenge?Math.round(Math.max(0,TIME-secs)/TIME*50):0) + (streak>=3?25:0);
-        score+=pts; pop('+'+pts+(streak>=3?' 🔥':''));
-      } else { streak=0; if(k===-1) pop('⏰ സമയം കഴിഞ്ഞു'); }
+        score+=pts; pop('+'+pts+(streak>=3?'  ·  തുടർച്ചയായി '+streak:''));
+      } else { streak=0; if(k===-1) pop('സമയം കഴിഞ്ഞു'); }
       log.push({q,k});
       if(ok) mistakes.remove(q.id); else mistakes.add(q.id);
       $('#h50').disabled=$('#hsk').disabled=true;
-      $('#after').innerHTML = (q.explain?`<div class="exp">${ok?'✅ ':'ℹ️ '}${esc(q.explain)}</div>`:'')+
-        `<button class="btn" style="margin-top:14px" id="nx">${i+1<qs.length?'അടുത്തത് →':'ഫലം കാണുക'}</button>`;
+      $('#after').innerHTML = `<div class="exp ${ok?'ok':'bad'}"><b>${ic(ok?'check':'x',18)}${ok?'ശരിയാണ്':(k===-1?'സമയം കഴിഞ്ഞു. ':'')+'ശരിയുത്തരം: '+esc(q.options[q.answer])}</b>${esc(q.explain||'')}</div>
+        <div class="stack"><button class="btn primary" id="nx">${i+1<qs.length?'അടുത്ത ചോദ്യം':'ഫലം കാണുക'}</button></div>`;
       $('#nx').onclick=()=>{ i++; i<qs.length?show():result(); };
+      $('#nx').scrollIntoView({block:'nearest',behavior:'smooth'});
     }
     app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
     $('#h50').onclick=()=>{
@@ -395,64 +477,117 @@ function quiz(qs, id, title){
     };
   }
   function result(){
-    clearPop();
+    clearPop(); top0();
     const pct = Math.round(correct/qs.length*100);
     const saves = !id.includes(':') && id!=='mis';
     const prev = saves ? store.get('best:'+id) : null;
     const isBest = saves && (prev==null || pct>prev);
     if(isBest) store.set('best:'+id,pct);
     const misLeft = mistakes.get().length;
-    const msg = pct>=90?'മാഷാ അല്ലാഹ്! മികച്ച പ്രകടനം 🌟':pct>=70?'ബാറകല്ലാഹു ഫീക! നല്ല പ്രകടനം 👏':pct>=50?'നന്നായി — ഒന്നുകൂടി ശ്രമിക്കൂ 💪':'ക്ലാസ് ഒന്നുകൂടി കേട്ട് വീണ്ടും ശ്രമിക്കൂ 📖';
+    const msg = pct>=90?'മാഷാ അല്ലാഹ്, മികച്ച പ്രകടനം':pct>=70?'ബാറകല്ലാഹു ഫീക, നല്ല പ്രകടനം':pct>=50?'നന്നായി, ഒന്നുകൂടി ശ്രമിക്കൂ':'ക്ലാസ് ഒന്നുകൂടി കേട്ട് വീണ്ടും ശ്രമിക്കൂ';
     const wrong = log.filter(l=>l.k!==l.q.answer);
-    app.innerHTML = `
-      <div class="card center">
-        <div class="muted">${esc(title)}</div>
-        <div class="big" style="margin-top:8px">${pct}%</div>
-        <div style="font-size:17px;margin-top:6px">${msg}</div>
-        <div class="muted" style="margin-top:10px">${correct}/${qs.length} ശരി · ${score} പോയിന്റ് · മികച്ച സ്ട്രീക്ക് 🔥${bestStreak}</div>
-        ${isBest&&prev!=null?'<div style="color:var(--gold2);margin-top:8px">🏆 പുതിയ റെക്കോർഡ്!</div>':''}
+    const C = 2*Math.PI*62;
+    app.innerHTML = `${bar(title,'ഫലം')}
+      <section class="panel result">
+        <div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="10"/>
+          <circle cx="75" cy="75" r="62" fill="none" stroke="var(--lapis)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/></svg><span>${pct}%</span></div>
+        <div class="bigstars">${starsHtml(stars(pct),26)}</div>
+        <p class="msg">${msg}</p>
+        ${isBest&&prev!=null?`<span class="record">${ic('award',16)}പുതിയ റെക്കോർഡ്</span>`:''}
+        <div class="facts"><div><b>${correct}/${qs.length}</b><small>ശരി</small></div><div><b>${score}</b><small>പോയിന്റ്</small></div><div><b>${bestStreak}</b><small>തുടർച്ച</small></div></div>
+        ${id==='mis'?`<p class="ctx">തെറ്റുകളുടെ ലിസ്റ്റിൽ ഇനി ${misLeft} ചോദ്യങ്ങൾ</p>`:''}
+      </section>
+      <div class="stack">
+        ${wrong.length?`<button class="btn primary" id="rw">${ic('redo',18)}തെറ്റിയ ${wrong.length} ചോദ്യങ്ങൾ വീണ്ടും</button>`:''}
+        <button class="btn wa" id="sh">${ic('chat',18)}WhatsApp-ൽ സ്കോർ ഷെയർ ചെയ്യുക</button>
+        <div class="row2"><button class="btn secondary" id="ag">വീണ്ടും കളിക്കുക</button><button class="btn secondary" id="hm">${ic('home',18)}ഹോം</button></div>
       </div>
-      <button class="btn wa" id="sh">📲 WhatsApp-ൽ സ്കോർ ഷെയർ ചെയ്യുക</button>
-      ${id==='mis'?`<div class="center muted" style="margin:10px 0">📕 തെറ്റുകളുടെ ലിസ്റ്റിൽ ഇനി ${misLeft} ചോദ്യങ്ങൾ</div>`:''}
-      ${wrong.length?`<button class="btn" id="rw" style="margin-top:10px">↻ തെറ്റിയ ${wrong.length} ചോദ്യങ്ങൾ വീണ്ടും</button>`:''}
-      <div class="row" style="margin-top:10px">
-        <button class="btn ${wrong.length?'ghost':''}" id="ag">വീണ്ടും കളിക്കുക</button>
-        <button class="btn ghost" id="hm">ഹോം</button>
-      </div>
-      ${wrong.length?`<details class="card"><summary>തെറ്റിയ ഉത്തരങ്ങൾ കാണുക (${wrong.length})</summary>${wrong.map(l=>`
+      ${wrong.length?`<details class="panel"><summary>തെറ്റിയ ഉത്തരങ്ങൾ (${wrong.length})${ic('chev',18).replace('class="ic"','class="ic chev"')}</summary>${wrong.map(l=>`
         <div class="rev">${esc(l.q.q)}<br>
-        ${l.k>=0?`<span class="y">✗ ${esc(l.q.options[l.k])}</span><br>`:'<span class="y">✗ സമയം കഴിഞ്ഞു</span><br>'}
-        <span class="a">✓ ${esc(l.q.options[l.q.answer])}</span></div>`).join('')}</details>`:''}`;
+        <span class="y">${l.k>=0?'നിങ്ങളുടെ ഉത്തരം: '+esc(l.q.options[l.k]):'സമയം കഴിഞ്ഞു'}</span><br>
+        <span class="a">ശരിയുത്തരം: ${esc(l.q.options[l.q.answer])}</span></div>`).join('')}</details>`:''}`;
+    $('#quit').onclick=home;
     $('#ag').onclick=()=>quiz(shuffle(qs),id,title);
-    if(wrong.length) $('#rw').onclick=()=>quiz(shuffle(wrong.map(l=>l.q)),id+':retry',title+' — തിരുത്ത്');
-    $('#sh').onclick=()=>shareScore({title, pct, correct, total:qs.length, score});
+    if(wrong.length) $('#rw').onclick=()=>quiz(shuffle(wrong.map(l=>l.q)),id+':retry',title);
     $('#hm').onclick=home;
+    $('#sh').onclick=()=>shareScore({title, pct, correct, total:qs.length, score});
   }
   show();
 }
 
+/* ---------- flashcards ---------- */
 function flash(qs, title){
   let i=0, flipped=false;
   function show(){
+    top0();
     const q=qs[i];
-    app.innerHTML = `
-      <div class="hud"><span>${esc(title)}</span><span>${i+1} / ${qs.length}</span></div>
-      <div class="bar"><i style="width:${(i+1)/qs.length*100}%"></i></div>
-      <div class="card flash" id="fc">${flipped
-        ? `<div><div style="color:var(--green);font-weight:700;font-size:20px">${esc(q.options[q.answer])}</div>${q.explain?`<div class="muted" style="margin-top:12px;font-size:15px">${esc(q.explain)}</div>`:''}</div>`
-        : `<div><div class="q">${esc(q.q)}</div><div class="muted" style="margin-top:14px;font-size:13px">ഉത്തരം കാണാൻ തൊടുക</div></div>`}</div>
-      <div class="row">
-        <button class="btn ghost" id="pv" ${i===0?'disabled':''}>← മുമ്പ്</button>
-        <button class="btn" id="nx">${i+1<qs.length?'അടുത്തത് →':'പൂർത്തിയായി'}</button>
-      </div>
-      <button class="btn ghost" id="hm" style="margin-top:10px">ഹോം</button>`;
-    $('#fc').onclick=()=>{flipped=!flipped;show();};
+    app.innerHTML = `${bar(title, `കാർഡ് ${i+1} / ${qs.length}`)}
+      <div class="prog"><i style="width:${(i+1)/qs.length*100}%"></i></div>
+      <div class="panel flash" id="fc" tabindex="0" role="button">${flipped
+        ? `<p class="ans">${esc(q.options[q.answer])}</p>${q.explain?`<p style="margin-top:12px;font-size:.95rem;line-height:1.75;color:var(--muted)">${esc(q.explain)}</p>`:''}`
+        : `<p class="qtext">${esc(q.q)}</p><p class="hint">ഉത്തരം കാണാൻ തൊടുക</p>`}</div>
+      <div class="stack"><div class="row2">
+        <button class="btn secondary" id="pv" ${i===0?'disabled style="opacity:.4"':''}>മുമ്പത്തേത്</button>
+        <button class="btn primary" id="nx">${i+1<qs.length?'അടുത്തത്':'പൂർത്തിയായി'}</button>
+      </div></div>`;
+    const flip=()=>{flipped=!flipped;show();};
+    $('#fc').onclick=flip; $('#fc').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } };
     $('#pv').onclick=()=>{if(i>0){i--;flipped=false;show();}};
     $('#nx').onclick=()=>{ if(i+1<qs.length){i++;flipped=false;show();} else home(); };
-    $('#hm').onclick=home;
+    $('#quit').onclick=home;
   }
   show();
 }
+
+/* ---------- WhatsApp score card ---------- */
+function wrapText(ctx, text, x, y, maxW, lh){
+  const words = text.split(' '); let line=''; const lines=[];
+  for(const w of words){ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW && line){ lines.push(line); line=w; } else line=t; }
+  if(line) lines.push(line);
+  lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lh)); return lines.length*lh;
+}
+function drawStar(x,cx,cy,r,filled){
+  x.beginPath();
+  for(let i=0;i<10;i++){ const a=Math.PI/5*i-Math.PI/2, rr=i%2?r*.45:r; x.lineTo(cx+rr*Math.cos(a), cy+rr*Math.sin(a)); }
+  x.closePath(); if(filled){ x.fill(); } else { x.lineWidth=4; x.stroke(); }
+}
+async function scoreCard(r){
+  try{ await Promise.all(['700 40px "Noto Serif Malayalam"','400 40px "Noto Sans Malayalam"','400 40px Amiri'].map(f=>document.fonts.load(f))); }catch(e){}
+  const W=1080,H=1080, c=document.createElement('canvas'); c.width=W; c.height=H;
+  const x=c.getContext('2d');
+  x.fillStyle='#1E3A6E'; x.fillRect(0,0,W,H);
+  // lattice
+  x.save(); x.globalAlpha=.12; x.strokeStyle='#E2C57F'; x.lineWidth=2;
+  for(let gy=0;gy<H;gy+=96) for(let gx=0;gx<W;gx+=96){ x.strokeRect(gx+24,gy+24,48,48);
+    x.save(); x.translate(gx+48,gy+48); x.rotate(Math.PI/4); x.strokeRect(-24,-24,48,48); x.restore(); }
+  x.restore();
+  x.fillStyle='#1E3A6E'; x.fillRect(80,80,W-160,H-160);
+  x.strokeStyle='#E2C57F'; x.lineWidth=3; x.strokeRect(80,80,W-160,H-160);
+  x.lineWidth=1.5; x.globalAlpha=.6; x.strokeRect(96,96,W-192,H-192); x.globalAlpha=1;
+  const SANS='"Noto Sans Malayalam",system-ui,sans-serif', SERIF='"Noto Serif Malayalam","Noto Sans Malayalam",serif';
+  x.textAlign='center';
+  x.fillStyle='#E2C57F'; x.font='64px Amiri,"Noto Naskh Arabic",serif'; x.fillText('أبو بكر الصديق رضي الله عنه', W/2, 205);
+  x.fillStyle='#FFFFFF'; x.font='700 46px '+SERIF; x.fillText(HERO_TITLE, W/2, 290);
+  x.fillStyle='#C8D3E8'; x.font='34px '+SANS; wrapText(x, r.title, W/2, 360, W-300, 46);
+  x.fillStyle='#FFFFFF'; x.font='700 200px '+SANS; x.fillText(r.pct+'%', W/2, 640);
+  x.fillStyle='#E2C57F'; x.strokeStyle='#E2C57F'; const n=stars(r.pct);
+  [0,1,2].forEach(i=>drawStar(x, W/2+(i-1)*90, 720, 34, i<n));
+  x.fillStyle='#FFFFFF'; x.font='40px '+SANS; x.fillText(`${r.total}-ൽ ${r.correct} ശരി,  ${r.score} പോയിന്റ്`, W/2, 820);
+  const ds=dayState(); if(ds.streak>0){ x.fillStyle='#E2C57F'; x.font='34px '+SANS; x.fillText(`${ds.streak} ദിവസത്തെ സ്ട്രീക്ക്`, W/2, 875); }
+  x.fillStyle='#C8D3E8'; x.font='30px '+SANS; x.fillText(SITE.replace(/^https?:\/\//,''), W/2, 950);
+  return c;
+}
+async function shareScore(r){
+  const text = `${D.title} — ക്വിസ്\n${r.title}\nഎന്റെ സ്കോർ: ${r.total}-ൽ ${r.correct} (${r.pct}%) ${starStr(stars(r.pct))}\n\nനിങ്ങളും ശ്രമിക്കൂ: ${SITE}`;
+  try{
+    const canvas = await scoreCard(r);
+    const blob = await new Promise(res=>canvas.toBlob(res,'image/png'));
+    const file = new File([blob],'score.png',{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], text}); return; }
+  }catch(e){ if(e && e.name==='AbortError') return; }
+  location.href = 'https://wa.me/?text='+encodeURIComponent(text);
+}
+
 home();
 </script>
 </body>
