@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1E3A6E">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,151 +19,145 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 /*
-  Brief: study companion for a sirah class series, read by Malayali adult learners on phones.
-  Idea: an illuminated manuscript headpiece (lapis + gold leaf, 8-point star lattice) is the one bold element;
-        everything below is a quiet white page with hairline rules.
-  Colour: paper #F4F6F9, surface #FFF, ink #16213A, lapis #1E3A6E, gold #A9822F / leaf #E2C57F.
+  Brief: study companion for Mujahid al Hikami's sirah class series; Malayali adult learners on phones.
+  Direction: calm and premium, like a well-made Quran app. White page, one lapis accent, a touch of gold.
+  Structure: app bar with the classes' mark; one "continue" card is the only bold block; everything else
+  is a quiet list with hairline dividers. Settings and class actions live in bottom sheets, not on the page.
   Type: Noto Serif Malayalam for titles and questions, Noto Sans Malayalam for UI, Amiri for Arabic.
 */
 :root{
-  --paper:#F4F6F9; --surface:#FFFFFF; --ink:#16213A; --muted:#5B6880; --line:#DEE3EB;
-  --lapis:#1E3A6E; --lapis-2:#2A4C8A; --lapis-tint:#EEF2F9; --gold:#A9822F; --leaf:#E2C57F;
-  --ok:#1E7A55; --ok-bg:#E7F3ED; --bad:#B03A34; --bad-bg:#FBEBE9;
+  --bg:#FFFFFF; --soft:#F5F6F8; --ink:#1A2030; --muted:#667085; --faint:#98A2B3; --line:#EAECF0;
+  --accent:#1E3A6E; --accent-2:#2A4C8A; --tint:#EEF2F8; --gold:#B08A3A; --leaf:#E4C886;
+  --ok:#157A52; --ok-bg:#ECF7F1; --bad:#B42318; --bad-bg:#FEF1F0;
   --serif:"Noto Serif Malayalam","Noto Sans Malayalam",serif;
   --sans:"Noto Sans Malayalam","Nirmala UI",system-ui,sans-serif;
   --ar:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{font-size:calc(16px*var(--s,1));-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;min-height:100vh}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--leaf);outline-offset:2px;border-radius:10px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9DB4DC;outline-offset:2px;border-radius:10px}
 .ic{flex:none;display:block}
-.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px 48px}
 [lang=ar]{font-family:var(--ar);direction:rtl}
 
-/* ---------- headpiece ---------- */
-.hero{margin:0 -16px;background:var(--lapis);color:#fff;padding:22px 16px 54px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23E2C57F' stroke-width='1'%3E%3Crect x='12' y='12' width='24' height='24'/%3E%3Crect x='12' y='12' width='24' height='24' transform='rotate(45 24 24)'/%3E%3Cpath d='M0 0l6 6M48 0l-6 6M0 48l6-6M48 48l-6-6'/%3E%3C/g%3E%3C/svg%3E")}
-.frame{position:relative;border:1px solid rgba(226,197,127,.75);outline:1px solid rgba(226,197,127,.35);outline-offset:4px;padding:22px 18px 20px;text-align:center;background:linear-gradient(180deg,rgba(30,58,110,.85),rgba(30,58,110,.95))}
-.hero .ar{font-size:clamp(1.4rem,7vw,2rem);white-space:nowrap;line-height:1.5;color:var(--leaf)}
-.hero h1{font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.35;margin-top:6px;text-wrap:balance}
-.hero .sub{font-size:.9rem;color:#C8D3E8;margin-top:6px}
+/* ---------- app bar ---------- */
+.appbar{display:flex;align-items:center;gap:10px;height:60px;margin:0 -20px;padding:0 12px 0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:5}
+.mark{flex:none;width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--leaf)}
+.brand{flex:1;font-weight:600;font-size:.9rem;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:400;font-size:.72rem;color:var(--muted)}
+.abtn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
+.abtn:active{background:var(--soft)}
 
-/* ---------- stats ---------- */
-.stats{position:relative;margin:-34px 4px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));box-shadow:0 8px 24px -16px rgba(22,33,58,.45)}
-.stats>div{padding:12px 6px;text-align:center}
-.stats>div+div{border-left:1px solid var(--line)}
-.sv{display:flex;align-items:center;justify-content:center;gap:5px;font-weight:700;font-size:1.15rem;color:var(--lapis)}
-.sv .ic{color:var(--gold)}
-.sl{display:block;font-size:.75rem;color:var(--muted);line-height:1.3;margin-top:2px}
+/* ---------- course header ---------- */
+.course{padding:28px 0 6px}
+.kick{font-size:.82rem;color:var(--muted)}
+.course h1{font-family:var(--serif);font-weight:700;font-size:1.75rem;line-height:1.3;margin-top:4px;text-wrap:balance}
+.course .ar{font-size:1.25rem;color:var(--gold);margin-top:4px;line-height:1.6}
+.overall{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:.82rem;color:var(--muted)}
+.overall .track{flex:1;height:6px;border-radius:6px;background:var(--soft);overflow:hidden}
+.overall .track i{display:block;height:100%;background:var(--gold);border-radius:6px}
 
-/* ---------- panels & headings ---------- */
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
-.ph{display:flex;align-items:center;gap:8px;color:var(--lapis)}
-.ph h2,.sechead h2{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--ink)}
-.sechead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 10px}
-.daily{border-left:4px solid var(--gold)}
-.daily .dq{font-family:var(--serif);font-size:1rem;line-height:1.7;margin:10px 0 14px}
-.daily .done{color:var(--muted);font-size:.92rem;margin:8px 0 14px}
+/* ---------- continue card (the one bold block) ---------- */
+.hero{margin-top:22px;border-radius:20px;background:var(--accent);color:#fff;padding:20px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23E4C886' stroke-width='3'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Crect x='22' y='22' width='56' height='56' transform='rotate(45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='12'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.hero .hk{font-size:.8rem;color:#C9D4EA}
+.hero h2{font-family:var(--serif);font-size:1.2rem;font-weight:700;line-height:1.45;margin-top:2px;position:relative}
+.hero .hm{font-size:.82rem;color:#C9D4EA;margin-top:6px;display:flex;align-items:center;gap:8px}
+.hero .strs{color:var(--leaf)}
+.hero .go{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:12px;background:#fff;color:var(--accent);font-weight:700;position:relative}
+
+/* ---------- lists ---------- */
+.sec{margin-top:30px}
+.sec h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row:last-child{border-bottom:0}
+.row:active{background:var(--soft)}
+.lead{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--tint);color:var(--accent);font-weight:700}
+.lead.done{background:var(--accent);color:var(--leaf)}
+.lead.gold{background:#FBF3E2;color:var(--gold)}
+.rb{flex:1}
+.rt{font-weight:600;font-size:.98rem;line-height:1.45}
+.rs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:2px}
+.strs{display:inline-flex;gap:2px;color:var(--gold)}
+.chev{color:#C0C6D1}
+.pill{flex:none;min-width:24px;height:24px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font-size:.78rem;font-weight:700;background:var(--bad-bg);color:var(--bad)}
+.pill.flame{background:#FBF3E2;color:var(--gold);display:flex;gap:3px;align-items:center}
+.row.off{cursor:default;opacity:.55}
+.soon{color:var(--faint);font-size:.85rem;padding:12px 0 0}
+footer{color:var(--faint);text-align:center;font-size:.78rem;margin-top:36px;line-height:1.7}
 
 /* ---------- buttons ---------- */
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:12px;padding:12px 16px;font-weight:600;font-size:1rem;line-height:1.3;text-align:center}
-.btn.primary{background:var(--lapis);color:#fff}
-.btn.primary:active{background:var(--lapis-2)}
-.btn.secondary{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
-.btn.wa{background:#1FA855;color:#fff}
-.stack{display:grid;gap:10px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:12px;padding:12px 16px;font-weight:600;font-size:1rem;line-height:1.3;text-align:center}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:active{background:var(--accent-2)}
+.btn.secondary{background:var(--soft);color:var(--ink)}
+.btn.wa{background:#1DA851;color:#fff}
+.stack{display:grid;gap:10px;margin-top:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-/* ---------- segmented ---------- */
-.seg{display:flex;background:#E7EBF1;border-radius:10px;padding:3px;flex:none}
-.seg button{padding:6px 12px;border-radius:8px;font-size:.85rem;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
-.seg button.on{background:var(--surface);color:var(--lapis);box-shadow:0 1px 3px rgba(22,33,58,.15)}
-
-/* ---------- journey ---------- */
-.journey{list-style:none;position:relative}
-.journey::before{content:"";position:absolute;left:21px;top:24px;bottom:24px;border-left:2px solid var(--line)}
-.node{position:relative;display:flex;align-items:center;gap:14px;padding:6px 0;cursor:pointer}
-.num{position:relative;z-index:1;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--surface);border:2px solid var(--line);color:var(--muted)}
-.node.played .num{border-color:var(--lapis);color:var(--lapis)}
-.node.master .num{background:var(--lapis);border-color:var(--lapis);color:var(--leaf)}
-.nbody{flex:1;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px}
-.nbody>div{flex:1}
-.nk{font-size:.78rem;color:var(--muted)}
-.nt{font-family:var(--serif);font-weight:600;font-size:1rem;line-height:1.45}
-.nm{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:.8rem;color:var(--muted);flex-wrap:wrap}
-.strs{display:inline-flex;gap:2px;color:var(--gold)}
-.chev{color:#9AA5B8}
-.node.soon{cursor:default}.node.soon .num{border-style:dashed}
-.node.soon p{color:var(--muted);font-size:.9rem}
-
-/* ---------- practice tiles ---------- */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px}
-.tile .ic{color:var(--lapis)}
-.tile b{font-family:var(--serif);font-weight:600;font-size:.98rem;line-height:1.4}
-.tile small{color:var(--muted);font-size:.8rem;line-height:1.45}
-.tile.off{opacity:.55;cursor:default}
-.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--bad);color:#fff;font-size:.75rem;font-weight:700;margin-left:6px}
-
-/* ---------- settings list ---------- */
-.list{padding:4px 16px}
-.li{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;text-align:left}
-.li+.li{border-top:1px solid var(--line)}
-.li .ic{color:var(--lapis)}
-.li>span{flex:1}.li>.sw,.li>.val{flex:none}
-.li b{display:block;font-weight:600;font-size:.95rem}
-.li small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
-.val{color:var(--lapis);font-weight:600;font-size:.85rem;white-space:nowrap}
-.sw{flex:none;width:44px;height:26px;border-radius:13px;background:#CDD4DF;position:relative;transition:background .2s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .2s}
-.on>.sw{background:var(--lapis)}.on>.sw::after{left:21px}
-footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:28px;line-height:1.7}
+/* ---------- bottom sheet ---------- */
+.modal{position:fixed;inset:0;z-index:30;background:rgba(16,24,40,.45);display:grid;place-items:end center;animation:fade .18s ease}
+.dlg{width:100%;max-width:560px;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease}
+.dlg::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#D0D5DD;margin:0 auto 14px}
+.dlg h2{font-family:var(--serif);font-size:1.15rem;line-height:1.45}
+.dlg p{color:var(--muted);font-size:.92rem;margin-top:6px;line-height:1.65}
+.dlg .meta{display:flex;gap:16px;margin-top:10px;font-size:.85rem;color:var(--muted);align-items:center}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@keyframes fade{from{opacity:0}}
+.set{display:flex;align-items:center;gap:14px;width:100%;padding:14px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+.set .ic{color:var(--accent)}
+.set>span{flex:1}
+.set b{display:block;font-weight:600;font-size:.95rem}
+.set small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
+.set>.sw{flex:none}
+.set .val{flex:none;color:var(--accent);font-weight:600;font-size:.85rem}
+.sw{flex:none;width:44px;height:26px;border-radius:13px;background:#D0D5DD;position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .2s}
+.on>.sw{background:var(--accent)}.on>.sw::after{left:21px}
 
 /* ---------- play screens ---------- */
-.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:0 -16px;padding:10px 16px;background:rgba(244,246,249,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.iconbtn{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--ink);border:1px solid var(--line);background:var(--surface)}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:0 -20px;padding:10px 20px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.iconbtn{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ink);background:var(--soft)}
 .bt{flex:1}.bt b{display:block;font-size:.9rem;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bt small{color:var(--muted);font-size:.78rem}
-.score{display:flex;align-items:center;gap:4px;font-weight:700;color:var(--lapis)}
+.score{display:flex;align-items:center;gap:4px;font-weight:700;color:var(--accent)}
 .score .ic{color:var(--gold)}
-.prog{height:4px;background:var(--line);border-radius:4px;margin:12px 0 0;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--lapis);transition:width .3s}
-.timer{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.prog{height:4px;background:var(--soft);border-radius:4px;margin:14px 0 0;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.timer{height:4px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:6px}
 .timer i{display:block;height:100%;width:100%;background:var(--gold)}
-.qtext{font-family:var(--serif);font-size:1.22rem;font-weight:600;line-height:1.7;margin:20px 0 16px}
+.qtext{font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.75;margin:22px 0 18px}
 .ctx{font-size:.8rem;color:var(--muted);margin-top:18px}
-.scene{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--lapis-tint);color:#2B3A58;font-size:.9rem;line-height:1.7}
-.scene .ic{color:var(--gold);margin-top:3px}
-.scene+.qtext{margin-top:14px}
-.flash .scene{margin:0 0 16px;text-align:left}
 .opts{display:grid;gap:10px}
-.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:1rem;line-height:1.55;min-height:52px}
-.opt .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--muted);border:1.5px solid var(--line);margin-top:1px}
-.opt:not(:disabled):active{border-color:var(--lapis)}
-.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:var(--soft);border:1.5px solid transparent;border-radius:14px;padding:14px;font-size:1rem;line-height:1.55;min-height:54px}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:700;color:var(--muted);background:#fff;margin-top:1px}
+.opt:not(:disabled):active{border-color:var(--accent);background:var(--tint)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .k{background:var(--bad);color:#fff}
 .opt.gone{opacity:.3;pointer-events:none}
 .opt:disabled{cursor:default}
 .tools{display:flex;gap:8px;margin-top:14px}
-.tool{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 12px;font-size:.82rem;font-weight:600;color:var(--lapis)}
+.tool{display:flex;align-items:center;gap:6px;border-radius:20px;padding:7px 12px;font-size:.82rem;font-weight:600;color:var(--accent);background:var(--tint)}
 .tool:disabled{opacity:.4;cursor:default}
-.exp{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--lapis-tint);border-left:4px solid var(--gold);font-size:.95rem;line-height:1.75}
+.exp{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:.95rem;line-height:1.75}
 .exp b{display:flex;align-items:center;gap:6px;margin-bottom:4px}
 .exp.ok b{color:var(--ok)}.exp.bad b{color:var(--bad)}
+.panel{background:var(--soft);border-radius:16px;padding:16px;margin-top:16px}
 
 /* ---------- results ---------- */
-.result{text-align:center;padding:24px 16px}
-.ring{width:150px;height:150px;margin:6px auto 0;position:relative}
+.result{text-align:center;padding:26px 16px;background:none}
+.ring{width:150px;height:150px;margin:0 auto;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem;font-weight:700;color:var(--lapis)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem;font-weight:700;color:var(--accent)}
 .bigstars{display:flex;justify-content:center;gap:6px;color:var(--gold);margin:12px 0 6px}
 .msg{font-family:var(--serif);font-size:1.1rem;font-weight:600;margin-top:4px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;background:var(--soft);border-radius:14px;padding:12px 0}
 .facts div+div{border-left:1px solid var(--line)}
 .facts b{display:block;font-size:1.1rem;color:var(--ink)}.facts small{color:var(--muted);font-size:.75rem}
-.record{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:4px 12px;border-radius:20px;background:#F6EEDC;color:#7A5B17;font-size:.85rem;font-weight:600}
+.record{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:4px 12px;border-radius:20px;background:#FBF3E2;color:#7A5B17;font-size:.85rem;font-weight:600}
 details.panel summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details.panel summary::-webkit-details-marker{display:none}
 details.panel[open] summary .chev{transform:rotate(90deg)}
@@ -171,26 +165,26 @@ details.panel[open] summary .chev{transform:rotate(90deg)}
 .rev .y{color:var(--bad)}.rev .a{color:var(--ok)}
 
 /* ---------- flashcards ---------- */
-.flash{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:28px 20px;margin-top:18px;border-top:4px solid var(--lapis)}
+.flash{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:32px 22px;margin-top:20px;background:var(--soft);border-radius:20px}
 .flash .qtext{margin:0}
 .flash .ans{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--ok)}
-.flash .hint{color:var(--muted);font-size:.82rem;margin-top:14px}
+.flash .hint{color:var(--muted);font-size:.82rem;margin-top:16px;display:flex;align-items:center;gap:6px}
 
 /* ---------- help ---------- */
-.help h2{font-family:var(--serif);font-size:1.25rem;margin-bottom:6px}
-.hl{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.93rem;line-height:1.6}
-.hl:first-of-type{border-top:0}
-.hl .ic{color:var(--lapis);margin-top:2px}
+.help{background:none;padding:0}
+.help h2{font-family:var(--serif);font-size:1.3rem;margin:22px 0 6px}
+.hl{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.93rem;line-height:1.65}
+.hl .ic{color:var(--accent);margin-top:2px}
+
+/* ---------- stats in daily ---------- */
+.sv{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:var(--accent)}
+.sv .ic{color:var(--gold)}
+.sl{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
 
 /* ---------- toast ---------- */
-.modal{position:fixed;inset:0;z-index:30;background:rgba(22,33,58,.45);display:grid;place-items:end center;padding:16px}
-.dlg{width:100%;max-width:520px;background:var(--surface);border-radius:18px;padding:22px 18px 18px}
-.dlg h2{font-family:var(--serif);font-size:1.15rem}
-.dlg p{color:var(--muted);font-size:.93rem;margin-top:6px;line-height:1.65}
-@media(min-width:600px){.modal{place-items:center}}
-.toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-8px);opacity:0;background:var(--lapis);color:#fff;font-weight:700;font-size:.95rem;padding:6px 16px;border-radius:20px;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;box-shadow:0 6px 18px -8px rgba(22,33,58,.6)}
+.toast{position:fixed;left:50%;top:72px;transform:translate(-50%,-8px);opacity:0;background:var(--ink);color:#fff;font-weight:600;font-size:.9rem;padding:7px 16px;border-radius:20px;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -264,6 +258,7 @@ const I = {
   half:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/>',
   cards:'<rect x="3.5" y="7" width="13" height="13" rx="2"/><path d="M7.5 4h11a2 2 0 0 1 2 2v11"/>',
   quiz:'<path d="M9 11.5l2.5 2.5L20 5.5"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.5M4.5 12h.5M4.5 18h.5"/>',
 };
 const ic = (n, s=20, fill=false) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
@@ -312,7 +307,7 @@ function install(){
     <h2>ആപ്പ് പോലെ ഉപയോഗിക്കാം</h2>
     ${(isIOS?['Safari-യിൽ താഴെയുള്ള Share ബട്ടൺ തൊടുക.','Add to Home Screen തിരഞ്ഞെടുക്കുക.','Add തൊടുക.']
       :['Chrome-ൽ മുകളിലെ ⋮ മെനു തൊടുക.','Add to Home screen അല്ലെങ്കിൽ Install app തിരഞ്ഞെടുക്കുക.','Install തൊടുക.'])
-      .map((t,i)=>`<div class="hl"><b style="color:var(--lapis)">${i+1}</b><span>${t}</span></div>`).join('')}
+      .map((t,i)=>`<div class="hl"><b style="color:var(--accent)">${i+1}</b><span>${t}</span></div>`).join('')}
     <p class="ctx">ഇതിന് ശേഷം ഹോം സ്ക്രീനിലെ ഐക്കൺ തൊട്ട് നേരിട്ട് തുറക്കാം, ഇന്റർനെറ്റ് ഇല്ലാതെയും.</p>
   </div>
   <div class="stack"><button class="btn primary" id="bk">ശരി</button></div>`;
@@ -320,106 +315,134 @@ function install(){
 }
 
 /* ---------- shared bits ---------- */
+const MARK = `<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>`;
+const BRAND = D.brand || 'മുജാഹിദ് അൽ ഹികമി ക്ലാസുകൾ';
+const chev = () => ic('chev',18).replace('class="ic"','class="ic chev"');
 function bar(title, sub, right=''){
   return `<header class="bar"><button class="iconbtn" id="quit" aria-label="ഹോമിലേക്ക്">${ic('x')}</button>
     <div class="bt"><b>${esc(title)}</b>${sub?`<small>${sub}</small>`:''}</div>${right}</header>`;
+}
+function sheet(html, onMount){
+  const old=$('#modal'); if(old) old.remove();
+  const m=document.createElement('div'); m.id='modal'; m.className='modal';
+  m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(m);
+  m.onclick=e=>{ if(e.target===m) m.remove(); };
+  const close=()=>m.remove();
+  if(onMount) onMount(m, close);
+  const f=m.querySelector('button'); if(f) f.focus();
+  return close;
 }
 function help(){
   clearInterval(window._t); clearPop(); top0(); if(store.get('seenHelp')) enter();
   const items = [
     ['quiz','ഒരു ദർസ് തിരഞ്ഞെടുത്ത് ഓരോ ചോദ്യത്തിനും ശരിയായ ഉത്തരം തൊടുക. ഉത്തരം നൽകിയ ശേഷം ക്ലാസിൽ നിന്നുള്ള വിശദീകരണം കാണാം.'],
+    ['cards','ഫ്ലാഷ് കാർഡ്: ചോദ്യം വായിച്ച് തൊട്ടാൽ ഉത്തരം കാണാം. പഠിക്കാനും ആവർത്തിക്കാനും.'],
     ['half','50:50 രണ്ട് തെറ്റായ ഉത്തരങ്ങൾ മാറ്റും. ഒഴിവാക്കുക ചോദ്യത്തെ അവസാനത്തേക്ക് മാറ്റും. ഓരോ റൗണ്ടിലും ഒരിക്കൽ വീതം.'],
-    ['flame','തുടർച്ചയായി മൂന്ന് ശരിയായാൽ ബോണസ് പോയിന്റ്.'],
     ['cal','ദിവസവും ഒരു ചോദ്യം. എല്ലാ ദിവസവും ചെയ്താൽ ദിവസ സ്ട്രീക്ക് കൂടും.'],
     ['alert','തെറ്റിയ ചോദ്യങ്ങൾ "എന്റെ തെറ്റുകൾ" എന്നതിൽ ശേഖരിക്കും. ശരിയാക്കിയാൽ ലിസ്റ്റിൽ നിന്ന് മാറും.'],
     ['star','50% ഒരു നക്ഷത്രം, 70% രണ്ട്, 90% മൂന്ന്. എല്ലാ ദർസിലും മൂന്ന് നക്ഷത്രം നേടിയാൽ സിദ്ദീഖ് ലെവൽ.'],
-    ['clock','ചലഞ്ച് മോഡിൽ ഓരോ ചോദ്യത്തിനും 25 സെക്കൻഡ്, വേഗത്തിന് അധിക പോയിന്റ്. സാധാരണ മോഡിൽ സമയപരിധിയില്ല.'],
+    ['clock','ചലഞ്ച് മോഡിൽ (സെറ്റിംഗ്സ്) ഓരോ ചോദ്യത്തിനും 25 സെക്കൻഡ്, വേഗത്തിന് അധിക പോയിന്റ്.'],
     ['chat','ഫലം കഴിഞ്ഞ് സ്കോർ കാർഡ് WhatsApp ഗ്രൂപ്പിൽ ഷെയർ ചെയ്യാം.'],
   ];
   app.innerHTML = `${bar('എങ്ങനെ കളിക്കാം','')}
-  <div class="panel help">${items.map(([i,t])=>`<div class="hl">${ic(i)}<span>${t}</span></div>`).join('')}</div>
+  <div class="help"><h2>സ്വാഗതം</h2><p class="kick">ക്ലാസ് കേട്ട ശേഷം സ്വയം പരിശോധിക്കാനുള്ള ക്വിസ്.</p>
+  ${items.map(([i,t])=>`<div class="hl">${ic(i)}<span>${t}</span></div>`).join('')}</div>
   <div class="stack"><button class="btn primary" id="ok">തുടങ്ങാം</button></div>`;
   const done=()=>{ const first=!store.get('seenHelp'); store.set('seenHelp',true); first?home():goHome(); };
   $('#ok').onclick=done; $('#quit').onclick=done;
+}
+function settings(){
+  const render=()=>`<h2>സെറ്റിംഗ്സ്</h2>
+    <button class="set ${challenge?'on':''}" id="ch" role="switch" aria-checked="${challenge}">${ic('clock')}
+      <span><b>ചലഞ്ച് മോഡ്</b><small>${challenge?'ഓരോ ചോദ്യത്തിനും 25 സെക്കൻഡ്, വേഗത്തിന് ബോണസ്':'ഓഫ്: സമയപരിധിയില്ലാതെ വായിക്കാം'}</small></span><span class="sw"></span></button>
+    <button class="set" id="fs">${ic('type')}<span><b>അക്ഷര വലിപ്പം</b></span><span class="val">${SIZE_NAMES[sizeIdx]}</span></button>
+    ${isStandalone()?'':`<button class="set" id="inst">${ic('dl')}<span><b>ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യുക</b><small>ആപ്പ് പോലെ തുറക്കാം, ഓഫ്‌ലൈനിലും</small></span>${chev()}</button>`}
+    <button class="set" id="hp">${ic('help')}<span><b>എങ്ങനെ കളിക്കാം</b></span>${chev()}</button>`;
+  sheet(render(), function mount(m, close){
+    const wire=()=>{
+      m.querySelector('#ch').onclick=()=>{ challenge=!challenge; store.set('challenge',challenge); m.firstElementChild.innerHTML=render(); wire(); };
+      m.querySelector('#fs').onclick=()=>{ sizeIdx=(sizeIdx+1)%SIZES.length; store.set('size',sizeIdx); applySize(); m.firstElementChild.innerHTML=render(); wire(); };
+      const ib=m.querySelector('#inst'); if(ib) ib.onclick=()=>{ close(); install(); };
+      m.querySelector('#hp').onclick=()=>{ close(); help(); };
+    };
+    wire();
+  });
+}
+function classSheet(i){
+  const c=D.classes[i], b=store.get('best:'+c.id), s=stars(b);
+  sheet(`<p class="kick">${esc(c.kicker)}</p><h2>${esc(c.name)}</h2>
+    <div class="meta">${starsHtml(s,16)}<span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>മികച്ച സ്കോർ ${b}%</span>`:''}</div>
+    <div class="stack"><button class="btn primary" id="sq">${ic('quiz',18)}ക്വിസ് തുടങ്ങുക</button>
+    <button class="btn secondary" id="sf">${ic('cards',18)}ഫ്ലാഷ് കാർഡുകൾ</button></div>`, (m,close)=>{
+    m.querySelector('#sq').onclick=()=>{ close(); quiz(shuffle(c.questions), c.id, c.title); };
+    m.querySelector('#sf').onclick=()=>{ close(); flash(shuffle(c.questions), c.title); };
+  });
 }
 
 /* ---------- home ---------- */
 function home(){
   clearInterval(window._t); clearPop(); guard=null; const md=$('#modal'); if(md) md.remove();
   if(!store.get('seenHelp')) return help();
-  const ds = dayState(), doneToday = ds.last===dayKey(), dq = dailyQ();
-  const mis = mistakes.get();
+  const ds = dayState(), doneToday = ds.last===dayKey();
+  const mis = mistakes.get(), ts = totalStars(), maxS = D.classes.length*3;
+  // the class to continue: first one without three stars, else the first
+  let ni = D.classes.findIndex(c=>stars(store.get('best:'+c.id))<3); if(ni<0) ni=0;
+  const nc = D.classes[ni], nb = store.get('best:'+nc.id);
   app.innerHTML = `
-  <section class="hero"><div class="frame">
-    <p class="ar" lang="ar">أبو بكر الصديق رضي الله عنه</p>
+  <header class="appbar"><span class="mark">${MARK}</span>
+    <div class="brand">${esc(BRAND)}<small>സ്വയം പഠന ക്വിസ്</small></div>
+    <button class="abtn" id="st" aria-label="സെറ്റിംഗ്സ്">${ic('gear',22)}</button>
+  </header>
+
+  <section class="course">
+    <p class="kick">ക്ലാസ് പരമ്പര</p>
     <h1>${esc(HERO_TITLE)}</h1>
-    <p class="sub">${esc(D.subtitle)}</p>
-  </div></section>
-
-  <div class="stats">
-    <div><span class="sv">${ic('flame',18)}${ds.streak}</span><span class="sl">ദിവസ സ്ട്രീക്ക്</span></div>
-    <div><span class="sv">${ic('star',18,true)}${totalStars()}/${D.classes.length*3}</span><span class="sl">നക്ഷത്രങ്ങൾ</span></div>
-    <div><span class="sv" style="font-size:.95rem">${level()}</span><span class="sl">ലെവൽ</span></div>
-  </div>
-
-  <section class="panel daily">
-    <div class="ph">${ic('cal')}<h2>ഇന്നത്തെ ചോദ്യം</h2></div>
-    ${doneToday
-      ? `<p class="done">ഇന്നത്തെ ചോദ്യം പൂർത്തിയായി. നാളെ പുതിയ ചോദ്യം വരും.</p><button class="btn secondary" id="dq">ഉത്തരം വീണ്ടും കാണുക</button>`
-      : `${dq.ctx?`<p class="done" style="margin-bottom:0">${esc(dq.ctx)}</p>`:''}<p class="dq">${esc(dq.q)}</p><button class="btn primary" id="dq">ഉത്തരം നൽകുക</button>`}
+    <p class="ar" lang="ar">أبو بكر الصديق رضي الله عنه</p>
+    <div class="overall"><span>${D.classes.length} ദർസുകൾ</span><span class="track"><i style="width:${ts/maxS*100}%"></i></span><span>${ts}/${maxS} ${ic('star',13,true).replace('class="ic"','class="ic" style="display:inline;color:var(--gold);vertical-align:-1px"')}</span></div>
   </section>
 
-  <div class="sechead"><h2>ദർസുകൾ</h2>
-    <div class="seg" role="tablist">
-      <button data-m="quiz" class="${mode==='quiz'?'on':''}">${ic('quiz',15)}ക്വിസ്</button>
-      <button data-m="flash" class="${mode==='flash'?'on':''}">${ic('cards',15)}ഫ്ലാഷ് കാർഡ്</button>
-    </div>
-  </div>
-  <ol class="journey">
+  <section class="hero">
+    <p class="hk">${nb==null?'അടുത്തത്':'തുടരുക'} · ${esc(nc.kicker)}</p>
+    <h2>${esc(nc.name)}</h2>
+    <p class="hm">${starsHtml(stars(nb),14)}<span>${nc.questions.length} ചോദ്യങ്ങൾ${nb!=null?', മികച്ച സ്കോർ '+nb+'%':''}</span></p>
+    <button class="go" id="cont">${nb==null?'ക്വിസ് തുടങ്ങുക':'വീണ്ടും ശ്രമിക്കുക'}</button>
+  </section>
+
+  <section class="sec">
+    <button class="row" id="dq">
+      <span class="lead gold">${ic('cal',20)}</span>
+      <span class="rb"><span class="rt">ഇന്നത്തെ ചോദ്യം</span><span class="rs">${doneToday?'ഇന്നത്തേത് പൂർത്തിയായി':'ദിവസവും ഒരു ചോദ്യം'}</span></span>
+      <span class="pill flame">${ic('flame',14)}${ds.streak}</span>${chev()}
+    </button>
+  </section>
+
+  <section class="sec"><h3>ദർസുകൾ</h3>
   ${D.classes.map((c,i)=>{
     const b = store.get('best:'+c.id), s = stars(b);
-    return `<li class="node ${b==null?'':s===3?'master':'played'}" data-i="${i}" tabindex="0">
-      <span class="num">${s===3?ic('award',20):i+1}</span>
-      <div class="nbody"><div>
-        <div class="nk">${esc(c.kicker)}</div>
-        <div class="nt">${esc(c.name)}</div>
-        <div class="nm">${starsHtml(s)}<span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>മികച്ച സ്കോർ ${b}%</span>`:''}</div>
-      </div>${ic('chev',18).replace('class="ic"','class="ic chev"')}</div>
-    </li>`;}).join('')}
-    <li class="node soon"><span class="num">${ic('book',18)}</span><p>അടുത്ത ദർസുകൾ ഉടൻ ചേർക്കും, ഇൻ ശാ അല്ലാഹ്.</p></li>
-  </ol>
-
-  <div class="sechead"><h2>പരിശീലനം</h2></div>
-  <div class="duo">
-    <button class="tile" data-i="all">${ic('shuffle',22)}<b>മിക്സ് ക്വിസ്</b><small>എല്ലാ ദർസുകളിൽ നിന്നും 20 ചോദ്യങ്ങൾ</small></button>
-    <button class="tile ${mis.length?'':'off'}" data-i="mis">${ic('alert',22)}<b>എന്റെ തെറ്റുകൾ${mis.length?`<span class="badge">${mis.length}</span>`:''}</b><small>${mis.length?'തെറ്റിയ ചോദ്യങ്ങൾ മാത്രം വീണ്ടും':'ഇപ്പോൾ ഒന്നുമില്ല'}</small></button>
-  </div>
-
-  <section class="panel list">
-    <button class="li ${challenge?'on':''}" id="ch" role="switch" aria-checked="${challenge}">${ic('clock')}
-      <span><b>ചലഞ്ച് മോഡ്</b><small>${challenge?'ഓരോ ചോദ്യത്തിനും 25 സെക്കൻഡ്':'ഓഫ്: സമയപരിധിയില്ല'}</small></span><span class="sw"></span></button>
-    <button class="li" id="fs">${ic('type')}<span><b>അക്ഷര വലിപ്പം</b></span><span class="val">${SIZE_NAMES[sizeIdx]}</span></button>
-    <button class="li" id="hp">${ic('help')}<span><b>എങ്ങനെ കളിക്കാം</b></span>${ic('chev',18).replace('class="ic"','class="ic chev"')}</button>
-    ${isStandalone()?'':`<button class="li" id="inst">${ic('dl')}<span><b>ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യുക</b><small>ആപ്പ് പോലെ തുറക്കാം, ഓഫ്‌ലൈനിലും</small></span>${ic('chev',18).replace('class="ic"','class="ic chev"')}</button>`}
+    return `<button class="row" data-c="${i}">
+      <span class="lead ${s===3?'done':''}">${s===3?ic('award',20):i+1}</span>
+      <span class="rb"><span class="rt">${esc(c.name)}</span>
+        <span class="rs">${starsHtml(s)}<span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>${b}%</span>`:''}</span></span>${chev()}
+    </button>`;}).join('')}
+    <p class="soon">അടുത്ത ദർസുകൾ ക്ലാസുകൾക്കൊപ്പം ചേർക്കും, ഇൻ ശാ അല്ലാഹ്.</p>
   </section>
-  <footer>${esc(D.credit)}</footer>`;
 
-  app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home();});
-  $('#hp').onclick=help;
-  $('#fs').onclick=()=>{ sizeIdx=(sizeIdx+1)%SIZES.length; store.set('size',sizeIdx); applySize(); home(); };
-  $('#ch').onclick=()=>{ challenge=!challenge; store.set('challenge',challenge); home(); };
-  $('#dq').onclick=daily;
-  const ib=$('#inst'); if(ib) ib.onclick=install;
-  app.querySelectorAll('[data-i]').forEach(el=>{
-    const go=()=>{
-      const i = el.dataset.i;
-      let qs, id, title;
-      if(i==='all'){ qs = shuffle(ALLQ).slice(0,20); id='all'; title='മിക്സ് ക്വിസ്'; }
-      else if(i==='mis'){ if(!mis.length) return; qs = mis.map(x=>QBYID[x]); id='mis'; title='എന്റെ തെറ്റുകൾ'; }
-      else { const c=D.classes[+i]; qs=c.questions; id=c.id; title=c.title; }
-      mode==='quiz' || i==='mis' ? quiz(shuffle(qs), id, title) : flash(shuffle(qs), title);
-    };
-    el.onclick=go; el.onkeydown=e=>{ if(e.key==='Enter') go(); };
+  <section class="sec"><h3>പരിശീലനം</h3>
+    <button class="row" data-p="all"><span class="lead">${ic('shuffle',20)}</span>
+      <span class="rb"><span class="rt">മിക്സ് ക്വിസ്</span><span class="rs">എല്ലാ ദർസുകളിൽ നിന്നും 20 ചോദ്യങ്ങൾ</span></span>${chev()}</button>
+    <button class="row ${mis.length?'':'off'}" data-p="mis"><span class="lead">${ic('alert',20)}</span>
+      <span class="rb"><span class="rt">എന്റെ തെറ്റുകൾ</span><span class="rs">${mis.length?'തെറ്റിയ ചോദ്യങ്ങൾ മാത്രം വീണ്ടും':'ഇപ്പോൾ ഒന്നുമില്ല'}</span></span>
+      ${mis.length?`<span class="pill">${mis.length}</span>`:''}${chev()}</button>
+  </section>
+  <footer>${esc(D.credit)}<br>ലെവൽ: ${level()}</footer>`;
+
+  $('#st').onclick=settings; $('#dq').onclick=daily;
+  $('#cont').onclick=()=>quiz(shuffle(nc.questions), nc.id, nc.title);
+  app.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>classSheet(+el.dataset.c));
+  app.querySelectorAll('[data-p]').forEach(el=>el.onclick=()=>{
+    if(el.dataset.p==='all') quiz(shuffle(ALLQ).slice(0,20),'all','മിക്സ് ക്വിസ്');
+    else if(mis.length) quiz(shuffle(mis.map(x=>QBYID[x])),'mis','എന്റെ തെറ്റുകൾ');
   });
 }
 
@@ -534,7 +557,7 @@ function quiz(qs, id, title){
     app.innerHTML = `${bar(title,'ഫലം')}
       <section class="panel result">
         <div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="10"/>
-          <circle cx="75" cy="75" r="62" fill="none" stroke="var(--lapis)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/></svg><span>${pct}%</span></div>
+          <circle cx="75" cy="75" r="62" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/></svg><span>${pct}%</span></div>
         <div class="bigstars">${starsHtml(stars(pct),26)}</div>
         <p class="msg">${msg}</p>
         ${isBest&&prev!=null?`<span class="record">${ic('award',16)}പുതിയ റെക്കോർഡ്</span>`:''}
@@ -611,9 +634,10 @@ async function scoreCard(r){
   x.lineWidth=1.5; x.globalAlpha=.6; x.strokeRect(96,96,W-192,H-192); x.globalAlpha=1;
   const SANS='"Noto Sans Malayalam",system-ui,sans-serif', SERIF='"Noto Serif Malayalam","Noto Sans Malayalam",serif';
   x.textAlign='center';
-  x.fillStyle='#E2C57F'; x.font='64px Amiri,"Noto Naskh Arabic",serif'; x.fillText('أبو بكر الصديق رضي الله عنه', W/2, 205);
-  x.fillStyle='#FFFFFF'; x.font='700 46px '+SERIF; x.fillText(HERO_TITLE, W/2, 290);
-  x.fillStyle='#C8D3E8'; x.font='34px '+SANS; wrapText(x, r.title, W/2, 360, W-300, 46);
+  x.fillStyle='#C8D3E8'; x.font='600 30px '+SANS; x.fillText(BRAND, W/2, 165);
+  x.fillStyle='#E2C57F'; x.font='60px Amiri,"Noto Naskh Arabic",serif'; x.fillText('أبو بكر الصديق رضي الله عنه', W/2, 245);
+  x.fillStyle='#FFFFFF'; x.font='700 46px '+SERIF; x.fillText(HERO_TITLE, W/2, 315);
+  x.fillStyle='#C8D3E8'; x.font='34px '+SANS; wrapText(x, r.title, W/2, 375, W-300, 44);
   x.fillStyle='#FFFFFF'; x.font='700 200px '+SANS; x.fillText(r.pct+'%', W/2, 640);
   x.fillStyle='#E2C57F'; x.strokeStyle='#E2C57F'; const n=stars(r.pct);
   [0,1,2].forEach(i=>drawStar(x, W/2+(i-1)*90, 720, 34, i<n));
