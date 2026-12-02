@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>നബി ﷺ യുടെ അബൂബക്ർ رضي الله عنه — Quiz</title>
+<style>
+:root{
+  --bg:#0f1a17; --panel:#16241f; --panel2:#1d3029; --ink:#f3efe4; --muted:#a9b5ad;
+  --gold:#d9b45a; --gold2:#f0d48a; --green:#3fae7a; --red:#d9574f; --line:#2b443a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Malayalam","Manjari","Nirmala UI",system-ui,sans-serif;min-height:100%}
+body{background:radial-gradient(1200px 600px at 50% -200px,#1f3a2f 0%,var(--bg) 60%) fixed}
+.ar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 8px}
+header .ar{font-size:30px;color:var(--gold2);line-height:1.6}
+header h1{font-size:21px;font-weight:700;margin-top:4px;line-height:1.5}
+header p{color:var(--muted);font-size:14px;margin-top:4px}
+.orn{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.cls{display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .1s}
+.cls:active{transform:scale(.98)}
+.cls .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--panel2);border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-weight:700;font-size:18px}
+.cls .t{flex:1}
+.cls .t b{display:block;font-size:16px;line-height:1.5}
+.cls .t small{color:var(--muted);font-size:13px}
+.cls .best{color:var(--gold2);font-size:13px;text-align:right;white-space:nowrap}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:var(--gold);color:#1a1407}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn + .btn{margin-top:10px}
+.row{display:flex;gap:10px}.row .btn{margin-top:0}
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.hud b{color:var(--ink)}
+.streak{color:var(--gold2)}
+.bar{height:6px;background:var(--panel2);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.timer{height:4px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:12px 0 4px}
+.timer i{display:block;height:100%;background:var(--green);width:100%}
+.q{font-size:19px;line-height:1.7;font-weight:600}
+.opts{margin-top:14px;display:grid;gap:10px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:13px 14px;font:inherit;font-size:16px;line-height:1.5;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--muted);display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.opt.ok{border-color:var(--green);background:#1d4232}.opt.ok .k{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.bad{border-color:var(--red);background:#45221f}.opt.bad .k{background:var(--red);color:#fff;border-color:var(--red)}
+.opt.gone{opacity:.25;pointer-events:none}
+.opt:disabled{cursor:default}
+.exp{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);background:#1a2a24;border-radius:8px;font-size:15px;line-height:1.7;color:#e6e0cf}
+.tools{display:flex;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip:disabled{opacity:.35}
+.big{font-size:54px;font-weight:800;color:var(--gold2);text-align:center;line-height:1.2}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.rev{font-size:14px;line-height:1.7;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.rev .a{color:var(--green)}.rev .y{color:var(--red)}
+.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;font-size:28px;font-weight:800;color:var(--gold2);pointer-events:none;transition:all .35s}
+.pop.show{opacity:1;transform:translate(-50%,-60%) scale(1)}
+.flash{min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:18px;line-height:1.7;perspective:800px}
+.seg{display:flex;background:var(--panel2);border-radius:12px;padding:4px;gap:4px;margin:12px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--gold);color:#1a1407}
+footer{color:var(--muted);text-align:center;font-size:12px;margin-top:24px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="pop" id="pop"></div>
+<script>
+window.QUIZ_DATA = {"title": "നബി ﷺ യുടെ അബൂബക്ർ رضي الله عنه", "subtitle": "മുജാഹിദ് അൽ ഹികമി — ക്ലാസ് പരമ്പര ക്വിസ്", "credit": "ക്ലാസുകൾ: മുജാഹിദ് അൽ ഹികമി · സ്വയം പഠന ക്വിസ്", "classes": [{"id": "class-01", "title": "ദർസ് 1: ആമുഖം (മുഖദ്ദിമ)", "questions": [{"q": "അബൂബക്ർ സിദ്ദീഖ് (റ) ഈ ലോകത്തോട് വിട പറഞ്ഞത് ഹിജ്റ എത്രാം വർഷമാണ്?", "options": ["ഹിജ്റ 11", "ഹിജ്റ 13", "ഹിജ്റ 23", "ഹിജ്റ 40"], "answer": 1, "explain": "ഹിജ്റ 13-ലാണ് അബൂബക്ർ (റ) വഫാത്തായത്. ഇപ്പോൾ നാം ഹിജ്റ 1448-ലാണ്."}, {"q": "ഇമാം അഹ്മദ് ഇബ്നു ഹമ്പൽ (റഹി) തടവിലാക്കപ്പെട്ടത് ഏത് വിശ്വാസം മുറുകെ പിടിച്ചതിനാലാണ്?", "options": ["ഖുർആൻ അല്ലാഹുവിന്റെ കലാമാണ്, സൃഷ്ടിയല്ല", "ഖലീഫയെ അനുസരിക്കേണ്ടതില്ല", "ഹദീസ് മാത്രം മതി", "ഖുർആൻ അല്ലാഹുവിന്റെ സൃഷ്ടിയാണ്"], "answer": 0, "explain": "ഖുർആൻ സൃഷ്ടിയാണെന്ന ഭരണാധികാരികളുടെ വാദം അംഗീകരിക്കാത്തതിനാലാണ് അദ്ദേഹം ജയിലിലടക്കപ്പെട്ടത്."}, {"q": "ജയിലിൽ നിന്ന് തന്ത്രം പ്രയോഗിച്ച് രക്ഷപ്പെടാൻ പറഞ്ഞ കൂട്ടുകാരോട് ഇമാം അഹ്മദ് ഏത് സ്വഹാബിയുടെ ഹദീസാണ് ഓർമിപ്പിച്ചത്?", "options": ["ബിലാൽ (റ)", "അമ്മാർ (റ)", "ഖബ്ബാബ് (റ)", "സുഹൈബ് (റ)"], "answer": 2, "explain": "\"ഖബ്ബാബിന്റെ ഹദീസ് നിങ്ങൾ എന്ത് ചെയ്യും?\" എന്നാണ് അദ്ദേഹം ചോദിച്ചത്. ഈർച്ചവാൾ കൊണ്ട് കീറിമുറിച്ചിട്ടും ദീൻ കൈവിടാത്ത മുൻഗാമികളെക്കുറിച്ചുള്ള ഹദീസാണത്."}, {"q": "ഇമാം അഹ്മദ് ഇബ്നു ഹമ്പൽ (റഹി) വഫാത്തായത് ഹിജ്റ എത്രാം വർഷം?", "options": ["ഹിജ്റ 179", "ഹിജ്റ 204", "ഹിജ്റ 256", "ഹിജ്റ 241"], "answer": 3, "explain": "'ഇമാമു അഹ്ലിസ്സുന്ന' എന്നറിയപ്പെടുന്ന ഇമാം അഹ്മദ് ഹിജ്റ 241-ലാണ് വഫാത്തായത്."}, {"q": "'ഉസ്ദുൽ ഗാബ' എന്ന ഗ്രന്ഥനാമത്തിന്റെ അർത്ഥം എന്ത്?", "options": ["കാട്ടിലെ സിംഹങ്ങൾ", "സ്വർഗത്തിലെ നക്ഷത്രങ്ങൾ", "മരുഭൂമിയിലെ വീരന്മാർ", "സത്യത്തിന്റെ വിളക്കുകൾ"], "answer": 0, "explain": "ഉസ്ദ് = അസദ് (സിംഹം) എന്നതിന്റെ ബഹുവചനം; ഗാബ = കാട്. സ്വഹാബിമാരുടെ ചരിത്ര ഗ്രന്ഥമാണിത്."}, {"q": "'ഉസ്ദുൽ ഗാബ ഫീ മഅ്രിഫത്തിസ്സ്വഹാബ' എന്ന ഗ്രന്ഥം രചിച്ചതാര്?", "options": ["ഇബ്നു കസീർ (റഹി)", "ഇബ്നുൽ അസീർ (റഹി)", "ഇമാം ദഹബി (റഹി)", "ഇമാം ത്വബരി (റഹി)"], "answer": 1, "explain": "ഹിജ്റ 630-ൽ വഫാത്തായ ഇബ്നുൽ അസീർ (റഹി). ഇബ്നു കസീർ അല്ല എന്ന് ഉസ്താദ് പ്രത്യേകം ഓർമിപ്പിച്ചു."}, {"q": "'സിയറു അഅ്ലാമിന്നുബലാ' എന്ന 18 വോള്യങ്ങളുള്ള ഗ്രന്ഥം ആരുടേതാണ്?", "options": ["ഇബ്നു ഹിശാം (റഹി)", "ഇബ്നു ഹജർ (റഹി)", "ഇമാം ദഹബി (റഹി)", "ഇമാം നവവി (റഹി)"], "answer": 2, "explain": "ഇമാം അദ്ദഹബി (റഹി) രചിച്ച സിയറു അഅ്ലാമിന്നുബലാക്ക് 18 വോള്യങ്ങളുണ്ട്."}, {"q": "'അൽ ബിദായ വന്നിഹായ' എന്ന ചരിത്ര ഗ്രന്ഥത്തിന്റെ രചയിതാവ് ആര്?", "options": ["ഇബ്നു കസീർ (റഹി)", "ഇമാം ത്വബരി (റഹി)", "ഇബ്നുൽ അസീർ (റഹി)", "ഇബ്നു തൈമിയ്യ (റഹി)"], "answer": 0, "explain": "ഇബ്നു കസീർ (റഹി)യുടേതാണ്. 'തുടക്കവും ഒടുക്കവും' എന്നാണ് പേരിന്റെ അർത്ഥം."}, {"q": "\"വ കുല്ലൻ നഖുസ്സു അലൈക്ക മിൻ അൻബാഇർറുസുലി മാ നുസബ്ബിതു ബിഹീ ഫുആദക്\" — ഈ ആയത്ത് ഏത് സൂറത്തിലാണ്?", "options": ["സൂറത്തു യൂസുഫ് 111", "സൂറത്തുൽ കഹ്ഫ് 13", "സൂറത്തുൽ അമ്പിയാഅ് 25", "സൂറത്തു ഹൂദ് 120"], "answer": 3, "explain": "സൂറത്തു ഹൂദ് 120. നബിമാരുടെ ചരിത്രം പറഞ്ഞതിന്റെ ലക്ഷ്യം ഹൃദയത്തെ ഉറപ്പിച്ചു നിർത്തലാണ്."}, {"q": "ഏകദേശം മുഴുവനും ഒരു നബിയുടെ ജീവിതം വിവരിക്കുന്ന സൂറത്തു യൂസുഫ് ഖുർആനിലെ എത്രാമത്തെ സൂറത്താണ്?", "options": ["10", "11", "12", "14"], "answer": 2, "explain": "പന്ത്രണ്ടാമത്തെ സൂറത്ത്. 'ബുദ്ധിയുള്ളവർക്ക് ഇവരുടെ കഥകളിൽ പാഠമുണ്ട്' എന്ന് അതിന്റെ അവസാനം പറയുന്നു."}, {"q": "\"ലാ യുൽദഗുൽ മുഅ്മിനു മിൻ ജുഹ്രിൻ വാഹിദിൻ മർറതൈൻ\" എന്ന ഹദീസിന്റെ ആശയം എന്ത്?", "options": ["മുഅ്മിൻ ഒരിക്കലും കള്ളം പറയില്ല", "ഒരു മാളത്തിൽ നിന്ന് മുഅ്മിന് രണ്ട് തവണ കടിയേൽക്കില്ല", "മുഅ്മിൻ രണ്ട് തവണ സത്യം ചെയ്യില്ല", "മുഅ്മിൻ ഒരേ തെറ്റ് മറച്ചുവെക്കില്ല"], "answer": 1, "explain": "ബുഖാരി 6133, മുസ്ലിം 2998. മുൻഗാമികൾക്ക് പിഴച്ചിടത്ത് നാം കൂടുതൽ ജാഗ്രത കാണിക്കണം എന്നതാണ് പാഠം."}, {"q": "ബദ്റിൽ ബന്ദിയായി പിടിക്കപ്പെട്ട്, ഇനി ഇസ്ലാമിനെതിരെ തിരിയില്ലെന്ന വാക്കിൽ വിട്ടയക്കപ്പെട്ട കവി ആര്?", "options": ["അബുൽ അസ്സ അൽ ജുമഹീ", "സ്വഫ്വാൻ ഇബ്നു ഉമയ്യ", "ഉമയ്യ ഇബ്നു ഖലഫ്", "അബൂ സുഫ്യാൻ"], "answer": 0, "explain": "അബുൽ അസ്സ ദാരിദ്ര്യവും പെൺമക്കളുടെ കാര്യവും പറഞ്ഞ് മോചനം നേടി. പിന്നീട് വാക്ക് ലംഘിച്ചു."}, {"q": "ഉഹ്ദിന് മുമ്പ് കവിതകൾ പാടി ജനങ്ങളെ ഇളക്കാൻ അബുൽ അസ്സയെ പ്രലോഭിപ്പിച്ച ഖുറൈശി നേതാവ് ആര്?", "options": ["അബൂ ജഹൽ", "ഉത്ബ ഇബ്നു റബീഅ", "സ്വഫ്വാൻ ഇബ്നു ഉമയ്യ", "വലീദ് ഇബ്നു മുഗീറ"], "answer": 2, "explain": "അന്ന് കവിതയായിരുന്നു അറബികളുടെ 'മീഡിയ'. സ്വഫ്വാന്റെ വാഗ്ദാനങ്ങളിൽ അബുൽ അസ്സ വീണു."}, {"q": "ഉഹ്ദ് യുദ്ധത്തിൽ മുസ്ലിംകൾക്ക് എത്ര ബന്ദികളെ ലഭിച്ചു?", "options": ["ഒരാളും ഇല്ല", "ഒരാൾ മാത്രം", "ഏഴ് പേർ", "എഴുപത് പേർ"], "answer": 1, "explain": "ഒരൊറ്റ ബന്ദി — അബുൽ അസ്സ. അയാളുടെ കഴുത്ത് വെട്ടാൻ നബി ﷺ സുബൈർ ഇബ്നുൽ അവ്വാമിനോട് (റ) കൽപ്പിച്ചു."}, {"q": "നബി ﷺ പങ്കെടുത്ത ഏറ്റവും അവസാനത്തെ യുദ്ധം ഏത്?", "options": ["ഹുനൈൻ", "ഖൈബർ", "മുഅ്ത", "തബൂക്ക്"], "answer": 3, "explain": "തബൂക്ക് ആണ് നബി ﷺ പങ്കെടുത്ത ഏറ്റവും അവസാനത്തെ യുദ്ധം."}, {"q": "ബദ്റിൽ അബ്ദുർറഹ്മാൻ ഇബ്നു ഔഫിനോട് (റ) രണ്ട് അൻസാരി കുട്ടികൾ ആരെ കാണിച്ചു തരാനാണ് ആവശ്യപ്പെട്ടത്?", "options": ["അബൂ ജഹൽ", "അബൂ ലഹബ്", "ഉമയ്യ ഇബ്നു ഖലഫ്", "ഉത്ബ"], "answer": 0, "explain": "നബി ﷺയെ ചീത്ത പറഞ്ഞവനാണെന്ന് അവർ കേട്ടിരുന്നു. രണ്ട് ഫാൽക്കൺ പക്ഷികളെപ്പോലെ പാഞ്ഞു ചെന്ന് അവർ അവനെ വകവരുത്തി. കുട്ടികൾക്ക് ചരിത്രം പറഞ്ഞു കൊടുക്കണം എന്ന പാഠം."}, {"q": "\"അൻത മഅ മൻ അഹ്ബബ്ത\" (നീ സ്നേഹിക്കുന്നവരോടൊപ്പമാണ്) എന്ന ഹദീസ് റിപ്പോർട്ട് ചെയ്ത സ്വഹാബി ആര്?", "options": ["അബൂ ഹുറൈറ (റ)", "അനസ് ഇബ്നു മാലിക് (റ)", "ഇബ്നു അബ്ബാസ് (റ)", "ജാബിർ (റ)"], "answer": 1, "explain": "ഈ വാക്കിനേക്കാൾ തങ്ങളെ സന്തോഷിപ്പിച്ച മറ്റൊന്നില്ല എന്ന് അനസ് (റ) പറഞ്ഞു. നബി ﷺയെയും അബൂബക്റിനെയും ഉമറിനെയും സ്നേഹിക്കുന്നതിനാൽ അവരോടൊപ്പം ചേരാമെന്നാണ് പ്രതീക്ഷ."}, {"q": "\"ഹുബ്ബുസ്സ്വഹാബത്തി കുല്ലിഹിം ലീ മദ്ഹബുൻ\" എന്ന കവിതയിൽ ഏറ്റവും ശ്രേഷ്ഠനെന്ന് പറയുന്നത് ആരെ? (കവിത: ശൈഖുൽ ഇസ്ലാം ഇബ്നു തൈമിയ്യ)", "options": ["ഉമർ (റ)", "അലി (റ)", "ഉസ്മാൻ (റ)", "അബൂബക്ർ സിദ്ദീഖ് (റ)"], "answer": 3, "explain": "\"ലാകിന്നമാ സ്സ്വിദ്ദീഖു മിൻഹും അഫ്ളലു\" — എല്ലാവർക്കും ശ്രേഷ്ഠതയുണ്ട്, എങ്കിലും അവരിൽ ഏറ്റവും ശ്രേഷ്ഠൻ സിദ്ദീഖാണ്."}, {"q": "നബി ﷺയുടെ യുദ്ധചരിത്രം തങ്ങളെ പഠിപ്പിച്ചിരുന്നത് ഖുർആനിലെ ഒരു സൂറത്ത് പഠിപ്പിക്കുന്നതുപോലെയായിരുന്നു എന്ന് പറഞ്ഞതാര്?", "options": ["ഹസനുൽ ബസ്വരി (റഹി)", "ഇമാം മാലിക് (റഹി)", "അലി ഇബ്നു ഹുസൈൻ (റഹി)", "ഇബ്നു ഹജർ (റഹി)"], "answer": 2, "explain": "അലി ഇബ്നു ഹുസൈൻ ഇബ്നു അലി (റഹി): \"കുന്നാ നുഅല്ലിമു മഗാസിയന്നബിയ്യി ﷺ കമാ നുഅല്ലിമു സ്സൂറത മിനൽ ഖുർആൻ.\""}, {"q": "ഒന്നാം ദർസിന് ശേഷം അടുത്ത ആഴ്ചക്ക് മുമ്പ് ചെയ്യാൻ നൽകിയ ടാസ്ക് എന്തായിരുന്നു?", "options": ["സൂറത്തു യൂസുഫ് മനപ്പാഠമാക്കുക", "നബി ﷺ പറഞ്ഞ പത്ത് കഥകൾ വായിക്കുക", "അഞ്ച് യുദ്ധങ്ങളുടെ കുറിപ്പ് എഴുതുക", "ഉസ്ദുൽ ഗാബ വായിക്കുക"], "answer": 1, "explain": "നബി ﷺ പറഞ്ഞ പത്ത് കഥകൾ വായിക്കുക. ലിങ്ക് ഗ്രൂപ്പിൽ പങ്കുവെക്കും എന്ന് പറഞ്ഞിരുന്നു."}]}, {"id": "class-02", "title": "ദർസ് 2: നബി ﷺ ഏറ്റവും സ്നേഹിച്ചവൻ · സ്വർഗത്തിന്റെ എട്ട് കവാടങ്ങൾ", "questions": [{"q": "സ്വഹാബിമാരെക്കുറിച്ച് പഠിക്കുന്നത് പുണ്യമുള്ളതും അഖീദയുടെ ഭാഗവുമാണ് എന്ന് മറുപടി നൽകിയ സൗദി ഗ്രാൻഡ് മുഫ്തി ആര്?", "options": ["ശൈഖ് ഇബ്നു ബാസ്", "ശൈഖ് സ്വാലിഹ് അൽ ഫൗസാൻ", "ശൈഖ് ഇബ്നു ഉസൈമീൻ", "ശൈഖ് അബ്ദുർറസാഖ് അൽ ബദ്ർ"], "answer": 1, "explain": "സ്വഹാബിമാരെ സ്നേഹിക്കുന്നത് വിശ്വാസത്തിന്റെ അടിസ്ഥാനമാണ്. അവരെക്കുറിച്ച് അറിയാതെ അവരെ സ്നേഹിക്കാനോ പിന്തുടരാനോ കഴിയില്ല."}, {"q": "'സരിയ്യത്തു ദാത്തിസ്സലാസിൽ' എന്ന സൈനിക നീക്കം നടന്നത് എപ്പോൾ?", "options": ["ഹിജ്റ 6, റബീഉൽ അവ്വൽ", "ഹിജ്റ 7, മുഹർറം", "ഹിജ്റ 8, ജുമാദൽ ആഖിറ", "ഹിജ്റ 9, റജബ്"], "answer": 2, "explain": "ഹിജ്റ എട്ടാം വർഷം ജുമാദൽ ആഖിറ മാസത്തിൽ."}, {"q": "ദാത്തുസ്സലാസിൽ സൈന്യത്തിന്റെ അമീർ ആരായിരുന്നു?", "options": ["അംറ് ഇബ്നുൽ ആസ് (റ)", "അബൂ ഉബൈദ (റ)", "ഖാലിദ് ഇബ്നുൽ വലീദ് (റ)", "അബൂബക്ർ (റ)"], "answer": 0, "explain": "അബൂബക്റും ഉമറും ഉണ്ടായിട്ടും, യുദ്ധതന്ത്രത്തിൽ അറിവുള്ള അംറിനെയാണ് (റ) നബി ﷺ അമീറാക്കിയത്. ഏറ്റവും അനുയോജ്യനെയാണ് നേതാവാക്കേണ്ടത് എന്ന പാഠം."}, {"q": "അംറ് (റ) ആദ്യം പുറപ്പെട്ടപ്പോൾ സൈന്യത്തിൽ എത്ര പേരുണ്ടായിരുന്നു?", "options": ["100 പേർ, 10 കുതിരകൾ", "300 പേർ, 30 കുതിരകൾ", "500 പേർ, 50 കുതിരകൾ", "1000 പേർ, 100 കുതിരകൾ"], "answer": 1, "explain": "300 സ്വഹാബിമാരും 30 കുതിരകളും. ഒരു വെള്ളക്കൊടി നൽകി. പകൽ ഒളിച്ചിരുന്ന് രാത്രി യാത്ര ചെയ്തു."}, {"q": "അബൂബക്റും (റ) ഉമറും (റ) ഉൾപ്പെട്ട, ഏകദേശം 200 മുഹാജിറുകളുള്ള സഹായ സൈന്യത്തെ നയിച്ചതാര്?", "options": ["സഅ്ദ് ഇബ്നു അബീ വഖ്ഖാസ് (റ)", "ഉസാമ ഇബ്നു സൈദ് (റ)", "സുബൈർ (റ)", "അബൂ ഉബൈദ (റ)"], "answer": 3, "explain": "റാഫിഅ് ഇബ്നു മകീസ് അൽ ജുഹനിയെ (റ) അയച്ച് അംറ് കൂടുതൽ ആളുകളെ ആവശ്യപ്പെട്ടു. അപ്പോൾ അബൂ ഉബൈദയുടെ (റ) നേതൃത്വത്തിൽ സഹായ സൈന്യം എത്തി."}, {"q": "രാത്രി തീ കത്തിക്കരുതെന്ന കൽപ്പനയിൽ ഉമർ (റ) ദേഷ്യപ്പെട്ടപ്പോൾ അദ്ദേഹത്തെ ശാന്തനാക്കിയതാര്?", "options": ["അബൂ ഉബൈദ (റ)", "അബൂബക്ർ (റ)", "അംറ് (റ) തന്നെ", "അലി (റ)"], "answer": 1, "explain": "\"അംറിനെ വിട്. യുദ്ധത്തെക്കുറിച്ചുള്ള അറിവ് കാരണമാണ് നബി ﷺ അദ്ദേഹത്തെ നമ്മുടെ മേൽ നിയമിച്ചത്\" എന്ന് അബൂബക്ർ (റ) പറഞ്ഞു."}, {"q": "രാത്രി തീ കത്തിക്കുന്നത് അംറ് (റ) വിലക്കിയതിന്റെ കാരണം എന്ത്?", "options": ["വിറക് കുറവായിരുന്നു", "ശത്രുക്കൾ മുസ്ലിംകളുടെ എണ്ണക്കുറവ് മനസ്സിലാക്കാതിരിക്കാൻ", "കാറ്റ് കൂടുതലായിരുന്നു", "ഭക്ഷണം പാകം ചെയ്യുന്നത് വിലക്കപ്പെട്ടിരുന്നു"], "answer": 1, "explain": "തീ കത്തിച്ചാൽ സൈന്യത്തിന്റെ അംഗബലക്കുറവ് ശത്രുക്കൾക്ക് വ്യക്തമാകുമായിരുന്നു. ഒരു യുദ്ധതന്ത്രമായിരുന്നു അത്."}, {"q": "പരാജയപ്പെട്ട് ഓടിപ്പോയ ശത്രുക്കളെ പിന്തുടരാൻ അംറ് (റ) അനുവദിക്കാതിരുന്നത് എന്തുകൊണ്ട്?", "options": ["അവർക്ക് കൂടുതൽ സഹായം കിട്ടി തിരിച്ചടിക്കാൻ സാധ്യതയുള്ളതിനാൽ", "മുസ്ലിംകൾ ക്ഷീണിതരായിരുന്നതിനാൽ", "നബി ﷺ വിലക്കിയിരുന്നതിനാൽ", "ഗനീമത്ത് ശേഖരിക്കാനുള്ളതിനാൽ"], "answer": 0, "explain": "പിന്നാലെ പോയാൽ ശത്രുക്കൾക്ക് സഹായം എത്താനും തിരിച്ചടി ഉണ്ടാകാനും സാധ്യതയുണ്ടായിരുന്നു."}, {"q": "തണുപ്പുള്ള രാത്രി ജനാബത്തുകാരനായപ്പോൾ കുളിക്കാതെ വുളൂ ചെയ്ത് ഇമാം നിന്നതിന് അംറ് (റ) തെളിവാക്കിയ ആയത്ത് ഏത്?", "options": ["സൂറത്തുൽ ബഖറ 286", "സൂറത്തുൽ മാഇദ 6", "സൂറത്തുന്നിസാഅ് 29", "സൂറത്തുൽ ഹജ്ജ് 78"], "answer": 2, "explain": "\"വലാ തഖ്തുലൂ അൻഫുസകും, ഇന്നല്ലാഹ കാന ബികും റഹീമാ\" — നിങ്ങൾ നിങ്ങളെത്തന്നെ കൊല്ലരുത് (അന്നിസാഅ് 29). ബുഖാരി 4358, മുസ്ലിം 2384."}, {"q": "\"ജനങ്ങളിൽ അങ്ങേക്ക് ഏറ്റവും ഇഷ്ടപ്പെട്ടത് ആരെ?\" എന്ന് അംറ് (റ) ചോദിച്ചപ്പോൾ നബി ﷺ ആദ്യം പറഞ്ഞ മറുപടി എന്ത്?", "options": ["അബൂബക്ർ", "ഫാത്തിമ", "ഖദീജ", "ആയിശ"], "answer": 3, "explain": "ആദ്യം 'ആയിശ' എന്ന് പറഞ്ഞു. പുരുഷന്മാരിൽ ആരാണെന്ന് ചോദിച്ചപ്പോൾ 'അവളുടെ പിതാവ്' (അബൂബക്ർ) എന്നും, പിന്നെ 'ഉമർ' എന്നും പറഞ്ഞു."}, {"q": "അംറ് ഇബ്നുൽ ആസ് (റ) ഇസ്ലാം സ്വീകരിച്ചത് എപ്പോൾ?", "options": ["ഹിജ്റ 8, സ്വഫർ മാസം", "ഹിജ്റക്ക് മുമ്പ് മക്കയിൽ", "ഹിജ്റ 2, ബദ്റിന് ശേഷം", "ഹിജ്റ 10, ഹജ്ജതുൽ വദാഇൽ"], "answer": 0, "explain": "ഹിജ്റ 8 സ്വഫറിൽ. മുസ്ലിമായി മൂന്നോ നാലോ മാസമായപ്പോഴേക്കും അദ്ദേഹത്തെ അമീറാക്കി."}, {"q": "നരകത്തിന് ഏഴ് കവാടങ്ങളുണ്ടെന്ന് പറയുന്ന ആയത്ത് ഏത്?", "options": ["സൂറത്തുസ്സുമർ 71", "സൂറത്തുൽ ഹിജ്ർ 44", "സൂറത്തുൽ മുൽക് 7", "സൂറത്തുൽ ഫുർഖാൻ 12"], "answer": 1, "explain": "\"ലഹാ സബ്അതു അബ്വാബ്...\" (അൽ ഹിജ്ർ 44). സ്വർഗത്തിന് എട്ട് കവാടങ്ങളുണ്ടെന്ന് നബി ﷺ അറിയിച്ചിട്ടുണ്ട്."}, {"q": "സ്വർഗത്തിലെ 'ബാബുർറയ്യാൻ' ആർക്കുള്ളതാണ്?", "options": ["നിസ്കാരക്കാർക്ക്", "ദാനധർമ്മം ചെയ്യുന്നവർക്ക്", "നോമ്പുകാർക്ക്", "ജിഹാദ് ചെയ്യുന്നവർക്ക്"], "answer": 2, "explain": "ഹദീസിൽ പേരു പറഞ്ഞ നാല് വാതിലുകൾ ഇവയാണ്: ബാബുസ്സ്വലാത്ത്, ബാബുൽ ജിഹാദ്, ബാബുർറയ്യാൻ (നോമ്പുകാർ), ബാബുസ്സ്വദഖ. ബുഖാരി 1897, മുസ്ലിം 1027."}, {"q": "\"എട്ട് വാതിലുകളിലൂടെയും വിളിക്കപ്പെടുന്ന ആരെങ്കിലും ഉണ്ടാകുമോ?\" എന്ന അബൂബക്റിന്റെ (റ) ചോദ്യത്തിന് നബി ﷺ നൽകിയ മറുപടി എന്ത്?", "options": ["അത് നബിമാർക്ക് മാത്രം", "അല്ലാഹുവിനറിയാം", "ആരും ഉണ്ടാകില്ല", "ഉണ്ട്, നീ അവരിൽ പെട്ടവനാകണമെന്ന് ഞാൻ പ്രതീക്ഷിക്കുന്നു"], "answer": 3, "explain": "\"നഅം, വ അർജൂ അൻ തകൂന മിൻഹും.\" അല്ലാഹുവിന്റെയും റസൂലിന്റെയും 'പ്രതീക്ഷ' നടക്കുന്ന കാര്യമാണ് എന്ന് ഇബ്നു ഹജർ (റഹി) പറയുന്നു."}, {"q": "അല്ലാഹുവിന്റെ മാർഗത്തിൽ 'രണ്ട് ജോടി' (സൗജൈൻ) ചെലവഴിക്കുന്നവനെ സ്വർഗ കവാടങ്ങളിൽ നിന്ന് എന്ത് പറഞ്ഞാണ് വിളിക്കുക?", "options": ["യാ അബ്ദല്ലാഹ്, ഹാദാ ഖൈർ", "സലാമുൻ അലൈകും", "ഉദ്ഖുലൂഹാ ബിസലാം", "മർഹബൻ ബിക"], "answer": 0, "explain": "\"അല്ലാഹുവിന്റെ അടിമേ, ഇതാണ് നല്ലത്\" എന്ന് വിളിക്കപ്പെടും. ഒരേ ഇനത്തിലെ രണ്ടെണ്ണമെന്നും രണ്ട് ഇനത്തിലെ രണ്ടെണ്ണമെന്നും പണ്ഡിതന്മാർക്ക് അഭിപ്രായമുണ്ട്."}, {"q": "നബി ﷺ പറഞ്ഞതനുസരിച്ച് അബൂബക്റും (റ) ഉമറും (റ) സ്വർഗത്തിൽ ആരുടെ നേതാക്കളാണ്?", "options": ["യുവാക്കളുടെ", "മധ്യവയസ്കരുടെ", "രക്തസാക്ഷികളുടെ", "പണ്ഡിതന്മാരുടെ"], "answer": 1, "explain": "\"അബൂബക്റിൻ വ ഉമറു സയ്യിദാ കുഹൂലി അഹ്ലിൽ ജന്ന\" — നബിമാരും മുർസലുകളും ഒഴികെ, ആദ്യത്തെയും അവസാനത്തെയും ജനങ്ങളിലെ മധ്യവയസ്കരുടെ നേതാക്കൾ."}, {"q": "ഇമാം നവവിയുടെ (റഹി) വിശദീകരണ പ്രകാരം സ്വർഗ കവാടത്തിന്റെ രണ്ട് പാളികൾക്കിടയിലെ ദൂരം എത്ര?", "options": ["ഒരു ദിവസത്തെ യാത്ര", "ഒരാഴ്ചത്തെ യാത്ര", "ഒരു മാസത്തെ യാത്ര", "ഒരു വർഷത്തെ യാത്ര"], "answer": 2, "explain": "മക്കക്കും ഹജറിനും / മക്കക്കും ബുസ്റക്കും ഇടയിലുള്ള ദൂരം. അതായത് ഒരു മാസത്തെ യാത്രാദൂരം."}, {"q": "വുളൂവിന് ശേഷം \"അശ്ഹദു അൻ ലാ ഇലാഹ ഇല്ലല്ലാഹ്...\" ചൊല്ലിയാൽ എന്ത് ലഭിക്കുമെന്നാണ് ഹദീസ് (മുസ്ലിം 234)?", "options": ["പാപങ്ങൾ മുഴുവൻ പൊറുക്കപ്പെടും", "സ്വർഗത്തിന്റെ എട്ട് വാതിലുകളും തുറക്കപ്പെടും", "ഖബ്ർ ശിക്ഷയിൽ നിന്ന് രക്ഷ", "നിസ്കാരത്തിന്റെ ഇരട്ടി പ്രതിഫലം"], "answer": 1, "explain": "\"...അല്ലാഹുമ്മ ജ്അൽനീ മിനത്തവ്വാബീന വജ്അൽനീ മിനൽ മുതത്വഹ്ഹിരീൻ.\" ഇത് ചൊല്ലിയവന് സ്വർഗത്തിന്റെ എട്ട് വാതിലുകളും തുറക്കപ്പെടും."}, {"q": "അഞ്ച് നേരം നിസ്കരിക്കുകയും റമളാനിൽ നോമ്പെടുക്കുകയും ചാരിത്ര്യം കാക്കുകയും ഭർത്താവിനെ അനുസരിക്കുകയും ചെയ്യുന്ന സ്ത്രീയോട് എന്ത് പറയപ്പെടും?", "options": ["നീ ഇഷ്ടമുള്ള ഏത് വാതിലിലൂടെയും സ്വർഗത്തിൽ പ്രവേശിക്കുക", "നിനക്ക് ബാബുർറയ്യാനിലൂടെ പ്രവേശിക്കാം", "നീ ആദ്യം പ്രവേശിക്കുന്നവളാണ്", "നിനക്ക് ഇരട്ടി പ്രതിഫലം"], "answer": 0, "explain": "ഇബ്നു ഹിബ്ബാൻ 4163. ആ നാല് ഗുണങ്ങൾക്ക് ചുവന്ന മഷി കൊണ്ട് അടിവരയിടാൻ ഉസ്താദ് പറഞ്ഞു."}, {"q": "ഫജ്റിന് ശേഷം \"ഇന്ന് ആരാണ് രോഗിയെ സന്ദർശിച്ചത്?\" എന്ന് നബി ﷺ ചോദിച്ചപ്പോൾ, അബൂബക്ർ (റ) വഴിമാറി ആരെ സന്ദർശിച്ചിട്ടാണ് വന്നത്?", "options": ["സഅ്ദ് ഇബ്നു മുആദ് (റ)", "ഉസ്മാൻ (റ)", "അബ്ദുർറഹ്മാൻ ഇബ്നു ഔഫ് (റ)", "ബിലാൽ (റ)"], "answer": 2, "explain": "പതിവ് വഴി ഒഴിവാക്കി അബ്ദുർറഹ്മാൻ ഇബ്നു ഔഫിന്റെ (റ) വീട് വഴി പള്ളിയിലേക്ക് വന്നു. നന്മക്കായുള്ള പ്ലാനിംഗ് ആണ് ഇതിലെ പാഠം."}, {"q": "പള്ളിക്ക് മുന്നിൽ ഭക്ഷണം ചോദിച്ചു നിന്ന മിസ്കീന് അബൂബക്ർ (റ) എന്താണ് നൽകിയത്?", "options": ["ഒരു ദിർഹം", "മകൻ അബ്ദുർറഹ്മാന്റെ കൈയിലെ ബാർലി റൊട്ടി", "ഒരു പിടി ഈത്തപ്പഴം", "തന്റെ ഉച്ചഭക്ഷണം"], "answer": 1, "explain": "സ്വന്തം കൈയിൽ ഒന്നുമില്ലാതിരുന്നപ്പോൾ മകന്റെ കൈയിലെ ബാർലി റൊട്ടി വാങ്ങി നൽകി. ഇതിന് ശേഷമാണ് നബി ﷺ \"സ്വർഗം കൊണ്ട് സന്തോഷിക്കുക\" എന്ന് പറഞ്ഞത്."}, {"q": "ഫജ്റിന് ശേഷമുള്ള ചോദ്യങ്ങളിൽ നോമ്പിന്റെ കാര്യത്തിൽ അബൂബക്റിന്റെ (റ) പ്രത്യേകത എന്തായിരുന്നു?", "options": ["രാവിലെയാണ് നോമ്പെടുക്കാൻ തീരുമാനിച്ചത്", "അന്ന് നോമ്പില്ലായിരുന്നു", "തലേന്ന് രാത്രി തന്നെ നോമ്പിന് തീരുമാനിച്ചിരുന്നു", "മൂന്ന് ദിവസം തുടർച്ചയായി നോമ്പായിരുന്നു"], "answer": 2, "explain": "താൻ നോമ്പിന് നിയ്യത്ത് ചെയ്തിട്ടില്ലെന്ന് ഉമർ (റ) പറഞ്ഞു. അബൂബക്ർ (റ) തലേന്ന് രാത്രി തന്നെ തീരുമാനിച്ച് നോമ്പുകാരനായിരുന്നു."}, {"q": "\"അബൂബക്റിനെയും ഉമറിനെയും സ്നേഹിക്കുന്നത് സുന്നത്താണോ?\" എന്ന ചോദ്യത്തിന് ഹസനുൽ ബസ്വരി (റഹി) നൽകിയ മറുപടി എന്ത്?", "options": ["അല്ല, അത് ഫർളാണ് (നിർബന്ധം)", "അതെ, സുന്നത്താണ്", "അത് മുസ്തഹബ്ബാണ്", "അത് ഓരോരുത്തരുടെ ഇഷ്ടം"], "answer": 0, "explain": "\"ലാ, ബൽ ഫരീള.\" സലഫുകൾ മക്കളെ ഖുർആനിലെ ഒരു സൂറത്ത് പഠിപ്പിക്കുന്നതുപോലെ അബൂബക്റിനെയും ഉമറിനെയും സ്നേഹിക്കാൻ പഠിപ്പിച്ചിരുന്നു എന്ന് ഇമാം മാലിക് (റഹി) പറഞ്ഞിട്ടുണ്ട്."}, {"q": "നിസ്കാരം കഴിഞ്ഞാൽ ഇമാമിന്റെ സുന്നത്ത് എന്താണ്?", "options": ["ഉടനെ എഴുന്നേറ്റ് പോവുക", "ഖിബ്ലക്ക് നേരെ തന്നെ ഇരിക്കുക", "സുന്നത്ത് നിസ്കരിക്കാൻ മുന്നോട്ട് നീങ്ങുക", "ദിക്റിന് ശേഷം മഅ്മൂമുകൾക്ക് നേരെ തിരിഞ്ഞിരിക്കുക"], "answer": 3, "explain": "അസ്തഗ്ഫിറുല്ലാഹ് (3), അല്ലാഹുമ്മ അൻതസ്സലാം... എന്നിവക്ക് ശേഷം മഅ്മൂമുകൾക്ക് നേരെ തിരിഞ്ഞിരിക്കലാണ് നബി ﷺയുടെ പതിവ് സുന്നത്ത്."}]}]};
+</script>
+<script>
+const D = window.QUIZ_DATA;
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem('abq:'+k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem('abq:'+k, JSON.stringify(v)); }catch(e){} }
+};
+const TIME = 25; // seconds per question
+let mode = 'quiz';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+function pop(t){ const p=$('#pop'); p.textContent=t; p.classList.add('show'); setTimeout(()=>p.classList.remove('show'),700); }
+
+function home(){
+  clearInterval(window._t);
+  const all = D.classes.reduce((n,c)=>n+c.questions.length,0);
+  app.innerHTML = `
+  <header>
+    <div class="ar">أبو بكر الصديق رضي الله عنه</div>
+    <h1>${esc(D.title)}</h1>
+    <p>${esc(D.subtitle)}</p>
+  </header>
+  <div class="orn"></div>
+  <div class="seg">
+    <button data-m="quiz" class="${mode==='quiz'?'on':''}">ക്വിസ്</button>
+    <button data-m="flash" class="${mode==='flash'?'on':''}">ഫ്ലാഷ് കാർഡ്</button>
+  </div>
+  ${D.classes.map((c,i)=>{
+    const b = store.get('best:'+c.id);
+    return `<div class="card cls" data-i="${i}">
+      <div class="n">${i+1}</div>
+      <div class="t"><b>${esc(c.title)}</b><small>${c.questions.length} ചോദ്യങ്ങൾ</small></div>
+      <div class="best">${b!=null?'🏆 '+b+'%':''}</div>
+    </div>`;}).join('')}
+  ${D.classes.length>1?`<div class="card cls" data-i="all">
+      <div class="n">★</div>
+      <div class="t"><b>എല്ലാ ക്ലാസുകളും — മിക്സ്</b><small>${all} ചോദ്യങ്ങളിൽ നിന്ന് 20 എണ്ണം</small></div>
+      <div class="best">${store.get('best:all')!=null?'🏆 '+store.get('best:all')+'%':''}</div>
+    </div>`:''}
+  <footer>${esc(D.credit)}</footer>`;
+  app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home();});
+  app.querySelectorAll('.cls').forEach(el=>el.onclick=()=>{
+    const i = el.dataset.i;
+    let qs, id, title;
+    if(i==='all'){ qs = shuffle(D.classes.flatMap(c=>c.questions)).slice(0,20); id='all'; title='മിക്സ് ക്വിസ്'; }
+    else { const c=D.classes[+i]; qs=c.questions; id=c.id; title=c.title; }
+    mode==='quiz' ? quiz(shuffle(qs), id, title) : flash(shuffle(qs), title);
+  });
+}
+
+function quiz(qs, id, title){
+  let i=0, score=0, correct=0, streak=0, bestStreak=0, used5050=false, usedSkip=false;
+  const log=[];
+  function show(){
+    const q = qs[i];
+    const order = shuffle(q.options.map((o,k)=>k));
+    app.innerHTML = `
+      <div class="hud"><span>${esc(title)}</span><span><b>${score}</b> പോയിന്റ് ${streak>1?'<span class="streak">🔥'+streak+'</span>':''}</span></div>
+      <div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+      <div class="card">
+        <div class="muted" style="font-size:13px">ചോദ്യം ${i+1} / ${qs.length}</div>
+        <div class="timer"><i id="tm"></i></div>
+        <div class="q">${esc(q.q)}</div>
+        <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
+        <div class="tools">
+          <button class="chip" id="h50" ${used5050?'disabled':''}>½ 50:50</button>
+          <button class="chip" id="hsk" ${usedSkip?'disabled':''}>⏭ ഒഴിവാക്കുക</button>
+        </div>
+        <div id="after"></div>
+      </div>
+      <button class="btn ghost" id="quit">പുറത്തുകടക്കുക</button>`;
+    $('#quit').onclick=home;
+    const t0 = Date.now(); const tm=$('#tm');
+    clearInterval(window._t);
+    window._t = setInterval(()=>{
+      const left = 1-(Date.now()-t0)/(TIME*1000);
+      tm.style.width = Math.max(0,left*100)+'%';
+      tm.style.background = left<.3?'var(--red)':left<.6?'var(--gold)':'var(--green)';
+      if(left<=0){ answer(-1); }
+    },100);
+    let done=false;
+    function answer(k){
+      if(done) return; done=true; clearInterval(window._t);
+      const secs=(Date.now()-t0)/1000;
+      const ok = k===q.answer;
+      app.querySelectorAll('.opt').forEach(b=>{
+        b.disabled=true; const bk=+b.dataset.k;
+        if(bk===q.answer) b.classList.add('ok'); else if(bk===k) b.classList.add('bad');
+      });
+      if(ok){
+        correct++; streak++; bestStreak=Math.max(bestStreak,streak);
+        const pts = 100 + Math.round(Math.max(0,TIME-secs)/TIME*50) + (streak>=3?25:0);
+        score+=pts; pop('+'+pts+(streak>=3?' 🔥':''));
+      } else { streak=0; if(k===-1) pop('⏰ സമയം കഴിഞ്ഞു'); }
+      log.push({q,k});
+      $('#h50').disabled=$('#hsk').disabled=true;
+      $('#after').innerHTML = (q.explain?`<div class="exp">${ok?'✅ ':'ℹ️ '}${esc(q.explain)}</div>`:'')+
+        `<button class="btn" style="margin-top:14px" id="nx">${i+1<qs.length?'അടുത്തത് →':'ഫലം കാണുക'}</button>`;
+      $('#nx').onclick=()=>{ i++; i<qs.length?show():result(); };
+    }
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+    $('#h50').onclick=()=>{
+      used5050=true; $('#h50').disabled=true;
+      const wrong = shuffle([0,1,2,3].filter(k=>k!==q.answer && k<q.options.length)).slice(0,2);
+      app.querySelectorAll('.opt').forEach(b=>{ if(wrong.includes(+b.dataset.k)) b.classList.add('gone'); });
+    };
+    $('#hsk').onclick=()=>{
+      usedSkip=true; done=true; clearInterval(window._t);
+      qs.push(qs.splice(i,1)[0]); show();
+    };
+  }
+  function result(){
+    const pct = Math.round(correct/qs.length*100);
+    const prev = store.get('best:'+id);
+    const isBest = prev==null || pct>prev;
+    if(isBest) store.set('best:'+id,pct);
+    const msg = pct>=90?'മാഷാ അല്ലാഹ്! മികച്ച പ്രകടനം 🌟':pct>=70?'ബാറകല്ലാഹു ഫീക! നല്ല പ്രകടനം 👏':pct>=50?'നന്നായി — ഒന്നുകൂടി ശ്രമിക്കൂ 💪':'ക്ലാസ് ഒന്നുകൂടി കേട്ട് വീണ്ടും ശ്രമിക്കൂ 📖';
+    const wrong = log.filter(l=>l.k!==l.q.answer);
+    app.innerHTML = `
+      <div class="card center">
+        <div class="muted">${esc(title)}</div>
+        <div class="big" style="margin-top:8px">${pct}%</div>
+        <div style="font-size:17px;margin-top:6px">${msg}</div>
+        <div class="muted" style="margin-top:10px">${correct}/${qs.length} ശരി · ${score} പോയിന്റ് · മികച്ച സ്ട്രീക്ക് 🔥${bestStreak}</div>
+        ${isBest&&prev!=null?'<div style="color:var(--gold2);margin-top:8px">🏆 പുതിയ റെക്കോർഡ്!</div>':''}
+      </div>
+      ${wrong.length?`<div class="card"><b>തെറ്റിയ ചോദ്യങ്ങൾ</b>${wrong.map(l=>`
+        <div class="rev">${esc(l.q.q)}<br>
+        ${l.k>=0?`<span class="y">✗ ${esc(l.q.options[l.k])}</span><br>`:'<span class="y">✗ സമയം കഴിഞ്ഞു</span><br>'}
+        <span class="a">✓ ${esc(l.q.options[l.q.answer])}</span></div>`).join('')}</div>`:''}
+      <div class="row">
+        ${wrong.length?'<button class="btn" id="rw">തെറ്റിയവ വീണ്ടും</button>':''}
+        <button class="btn ${wrong.length?'ghost':''}" id="ag">വീണ്ടും കളിക്കുക</button>
+      </div>
+      <button class="btn ghost" id="hm" style="margin-top:10px">ഹോം</button>`;
+    $('#ag').onclick=()=>quiz(shuffle(qs),id,title);
+    if(wrong.length) $('#rw').onclick=()=>quiz(shuffle(wrong.map(l=>l.q)),id+':retry',title+' — തിരുത്ത്');
+    $('#hm').onclick=home;
+  }
+  show();
+}
+
+function flash(qs, title){
+  let i=0, flipped=false;
+  function show(){
+    const q=qs[i];
+    app.innerHTML = `
+      <div class="hud"><span>${esc(title)}</span><span>${i+1} / ${qs.length}</span></div>
+      <div class="bar"><i style="width:${(i+1)/qs.length*100}%"></i></div>
+      <div class="card flash" id="fc">${flipped
+        ? `<div><div style="color:var(--green);font-weight:700;font-size:20px">${esc(q.options[q.answer])}</div>${q.explain?`<div class="muted" style="margin-top:12px;font-size:15px">${esc(q.explain)}</div>`:''}</div>`
+        : `<div><div class="q">${esc(q.q)}</div><div class="muted" style="margin-top:14px;font-size:13px">ഉത്തരം കാണാൻ തൊടുക</div></div>`}</div>
+      <div class="row">
+        <button class="btn ghost" id="pv" ${i===0?'disabled':''}>← മുമ്പ്</button>
+        <button class="btn" id="nx">${i+1<qs.length?'അടുത്തത് →':'പൂർത്തിയായി'}</button>
+      </div>
+      <button class="btn ghost" id="hm" style="margin-top:10px">ഹോം</button>`;
+    $('#fc').onclick=()=>{flipped=!flipped;show();};
+    $('#pv').onclick=()=>{if(i>0){i--;flipped=false;show();}};
+    $('#nx').onclick=()=>{ if(i+1<qs.length){i++;flipped=false;show();} else home(); };
+    $('#hm').onclick=home;
+  }
+  show();
+}
+home();
+</script>
+</body>
+</html>

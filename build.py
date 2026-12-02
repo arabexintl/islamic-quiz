@@ -1,0 +1,16 @@
+"""Build index.html: inline data/*.json question banks into src/app.html."""
+import json, pathlib
+
+root = pathlib.Path(__file__).parent
+meta = json.loads((root / "data" / "meta.json").read_text(encoding="utf-8"))
+classes = []
+for f in sorted((root / "data").glob("class-*.json")):
+    c = json.loads(f.read_text(encoding="utf-8"))
+    for q in c["questions"]:
+        assert 2 <= len(q["options"]) <= 4 and 0 <= q["answer"] < len(q["options"]), (f.name, q["q"])
+    classes.append(c)
+meta["classes"] = classes
+data_js = "window.QUIZ_DATA = " + json.dumps(meta, ensure_ascii=False) + ";"
+html = (root / "src" / "app.html").read_text(encoding="utf-8").replace("/*__DATA__*/", data_js)
+(root / "index.html").write_text(html, encoding="utf-8")
+print(f"Built index.html: {len(classes)} classes, {sum(len(c['questions']) for c in classes)} questions")

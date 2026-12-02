@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>നബി ﷺ യുടെ അബൂബക്ർ رضي الله عنه — Quiz</title>
+<style>
+:root{
+  --bg:#0f1a17; --panel:#16241f; --panel2:#1d3029; --ink:#f3efe4; --muted:#a9b5ad;
+  --gold:#d9b45a; --gold2:#f0d48a; --green:#3fae7a; --red:#d9574f; --line:#2b443a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Malayalam","Manjari","Nirmala UI",system-ui,sans-serif;min-height:100%}
+body{background:radial-gradient(1200px 600px at 50% -200px,#1f3a2f 0%,var(--bg) 60%) fixed}
+.ar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 8px}
+header .ar{font-size:30px;color:var(--gold2);line-height:1.6}
+header h1{font-size:21px;font-weight:700;margin-top:4px;line-height:1.5}
+header p{color:var(--muted);font-size:14px;margin-top:4px}
+.orn{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.cls{display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .1s}
+.cls:active{transform:scale(.98)}
+.cls .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--panel2);border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-weight:700;font-size:18px}
+.cls .t{flex:1}
+.cls .t b{display:block;font-size:16px;line-height:1.5}
+.cls .t small{color:var(--muted);font-size:13px}
+.cls .best{color:var(--gold2);font-size:13px;text-align:right;white-space:nowrap}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:var(--gold);color:#1a1407}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn + .btn{margin-top:10px}
+.row{display:flex;gap:10px}.row .btn{margin-top:0}
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.hud b{color:var(--ink)}
+.streak{color:var(--gold2)}
+.bar{height:6px;background:var(--panel2);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.timer{height:4px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:12px 0 4px}
+.timer i{display:block;height:100%;background:var(--green);width:100%}
+.q{font-size:19px;line-height:1.7;font-weight:600}
+.opts{margin-top:14px;display:grid;gap:10px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:13px 14px;font:inherit;font-size:16px;line-height:1.5;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--muted);display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.opt.ok{border-color:var(--green);background:#1d4232}.opt.ok .k{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.bad{border-color:var(--red);background:#45221f}.opt.bad .k{background:var(--red);color:#fff;border-color:var(--red)}
+.opt.gone{opacity:.25;pointer-events:none}
+.opt:disabled{cursor:default}
+.exp{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);background:#1a2a24;border-radius:8px;font-size:15px;line-height:1.7;color:#e6e0cf}
+.tools{display:flex;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip:disabled{opacity:.35}
+.big{font-size:54px;font-weight:800;color:var(--gold2);text-align:center;line-height:1.2}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.rev{font-size:14px;line-height:1.7;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.rev .a{color:var(--green)}.rev .y{color:var(--red)}
+.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;font-size:28px;font-weight:800;color:var(--gold2);pointer-events:none;transition:all .35s}
+.pop.show{opacity:1;transform:translate(-50%,-60%) scale(1)}
+.flash{min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:18px;line-height:1.7;perspective:800px}
+.seg{display:flex;background:var(--panel2);border-radius:12px;padding:4px;gap:4px;margin:12px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--gold);color:#1a1407}
+footer{color:var(--muted);text-align:center;font-size:12px;margin-top:24px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="pop" id="pop"></div>
+<script>
+/*__DATA__*/
+</script>
+<script>
+const D = window.QUIZ_DATA;
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem('abq:'+k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem('abq:'+k, JSON.stringify(v)); }catch(e){} }
+};
+const TIME = 25; // seconds per question
+let mode = 'quiz';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+function pop(t){ const p=$('#pop'); p.textContent=t; p.classList.add('show'); setTimeout(()=>p.classList.remove('show'),700); }
+
+function home(){
+  clearInterval(window._t);
+  const all = D.classes.reduce((n,c)=>n+c.questions.length,0);
+  app.innerHTML = `
+  <header>
+    <div class="ar">أبو بكر الصديق رضي الله عنه</div>
+    <h1>${esc(D.title)}</h1>
+    <p>${esc(D.subtitle)}</p>
+  </header>
+  <div class="orn"></div>
+  <div class="seg">
+    <button data-m="quiz" class="${mode==='quiz'?'on':''}">ക്വിസ്</button>
+    <button data-m="flash" class="${mode==='flash'?'on':''}">ഫ്ലാഷ് കാർഡ്</button>
+  </div>
+  ${D.classes.map((c,i)=>{
+    const b = store.get('best:'+c.id);
+    return `<div class="card cls" data-i="${i}">
+      <div class="n">${i+1}</div>
+      <div class="t"><b>${esc(c.title)}</b><small>${c.questions.length} ചോദ്യങ്ങൾ</small></div>
+      <div class="best">${b!=null?'🏆 '+b+'%':''}</div>
+    </div>`;}).join('')}
+  ${D.classes.length>1?`<div class="card cls" data-i="all">
+      <div class="n">★</div>
+      <div class="t"><b>എല്ലാ ക്ലാസുകളും — മിക്സ്</b><small>${all} ചോദ്യങ്ങളിൽ നിന്ന് 20 എണ്ണം</small></div>
+      <div class="best">${store.get('best:all')!=null?'🏆 '+store.get('best:all')+'%':''}</div>
+    </div>`:''}
+  <footer>${esc(D.credit)}</footer>`;
+  app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home();});
+  app.querySelectorAll('.cls').forEach(el=>el.onclick=()=>{
+    const i = el.dataset.i;
+    let qs, id, title;
+    if(i==='all'){ qs = shuffle(D.classes.flatMap(c=>c.questions)).slice(0,20); id='all'; title='മിക്സ് ക്വിസ്'; }
+    else { const c=D.classes[+i]; qs=c.questions; id=c.id; title=c.title; }
+    mode==='quiz' ? quiz(shuffle(qs), id, title) : flash(shuffle(qs), title);
+  });
+}
+
+function quiz(qs, id, title){
+  let i=0, score=0, correct=0, streak=0, bestStreak=0, used5050=false, usedSkip=false;
+  const log=[];
+  function show(){
+    const q = qs[i];
+    const order = shuffle(q.options.map((o,k)=>k));
+    app.innerHTML = `
+      <div class="hud"><span>${esc(title)}</span><span><b>${score}</b> പോയിന്റ് ${streak>1?'<span class="streak">🔥'+streak+'</span>':''}</span></div>
+      <div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+      <div class="card">
+        <div class="muted" style="font-size:13px">ചോദ്യം ${i+1} / ${qs.length}</div>
+        <div class="timer"><i id="tm"></i></div>
+        <div class="q">${esc(q.q)}</div>
+        <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
+        <div class="tools">
+          <button class="chip" id="h50" ${used5050?'disabled':''}>½ 50:50</button>
+          <button class="chip" id="hsk" ${usedSkip?'disabled':''}>⏭ ഒഴിവാക്കുക</button>
+        </div>
+        <div id="after"></div>
+      </div>
+      <button class="btn ghost" id="quit">പുറത്തുകടക്കുക</button>`;
+    $('#quit').onclick=home;
+    const t0 = Date.now(); const tm=$('#tm');
+    clearInterval(window._t);
+    window._t = setInterval(()=>{
+      const left = 1-(Date.now()-t0)/(TIME*1000);
+      tm.style.width = Math.max(0,left*100)+'%';
+      tm.style.background = left<.3?'var(--red)':left<.6?'var(--gold)':'var(--green)';
+      if(left<=0){ answer(-1); }
+    },100);
+    let done=false;
+    function answer(k){
+      if(done) return; done=true; clearInterval(window._t);
+      const secs=(Date.now()-t0)/1000;
+      const ok = k===q.answer;
+      app.querySelectorAll('.opt').forEach(b=>{
+        b.disabled=true; const bk=+b.dataset.k;
+        if(bk===q.answer) b.classList.add('ok'); else if(bk===k) b.classList.add('bad');
+      });
+      if(ok){
+        correct++; streak++; bestStreak=Math.max(bestStreak,streak);
+        const pts = 100 + Math.round(Math.max(0,TIME-secs)/TIME*50) + (streak>=3?25:0);
+        score+=pts; pop('+'+pts+(streak>=3?' 🔥':''));
+      } else { streak=0; if(k===-1) pop('⏰ സമയം കഴിഞ്ഞു'); }
+      log.push({q,k});
+      $('#h50').disabled=$('#hsk').disabled=true;
+      $('#after').innerHTML = (q.explain?`<div class="exp">${ok?'✅ ':'ℹ️ '}${esc(q.explain)}</div>`:'')+
+        `<button class="btn" style="margin-top:14px" id="nx">${i+1<qs.length?'അടുത്തത് →':'ഫലം കാണുക'}</button>`;
+      $('#nx').onclick=()=>{ i++; i<qs.length?show():result(); };
+    }
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+    $('#h50').onclick=()=>{
+      used5050=true; $('#h50').disabled=true;
+      const wrong = shuffle([0,1,2,3].filter(k=>k!==q.answer && k<q.options.length)).slice(0,2);
+      app.querySelectorAll('.opt').forEach(b=>{ if(wrong.includes(+b.dataset.k)) b.classList.add('gone'); });
+    };
+    $('#hsk').onclick=()=>{
+      usedSkip=true; done=true; clearInterval(window._t);
+      qs.push(qs.splice(i,1)[0]); show();
+    };
+  }
+  function result(){
+    const pct = Math.round(correct/qs.length*100);
+    const prev = store.get('best:'+id);
+    const isBest = prev==null || pct>prev;
+    if(isBest) store.set('best:'+id,pct);
+    const msg = pct>=90?'മാഷാ അല്ലാഹ്! മികച്ച പ്രകടനം 🌟':pct>=70?'ബാറകല്ലാഹു ഫീക! നല്ല പ്രകടനം 👏':pct>=50?'നന്നായി — ഒന്നുകൂടി ശ്രമിക്കൂ 💪':'ക്ലാസ് ഒന്നുകൂടി കേട്ട് വീണ്ടും ശ്രമിക്കൂ 📖';
+    const wrong = log.filter(l=>l.k!==l.q.answer);
+    app.innerHTML = `
+      <div class="card center">
+        <div class="muted">${esc(title)}</div>
+        <div class="big" style="margin-top:8px">${pct}%</div>
+        <div style="font-size:17px;margin-top:6px">${msg}</div>
+        <div class="muted" style="margin-top:10px">${correct}/${qs.length} ശരി · ${score} പോയിന്റ് · മികച്ച സ്ട്രീക്ക് 🔥${bestStreak}</div>
+        ${isBest&&prev!=null?'<div style="color:var(--gold2);margin-top:8px">🏆 പുതിയ റെക്കോർഡ്!</div>':''}
+      </div>
+      ${wrong.length?`<div class="card"><b>തെറ്റിയ ചോദ്യങ്ങൾ</b>${wrong.map(l=>`
+        <div class="rev">${esc(l.q.q)}<br>
+        ${l.k>=0?`<span class="y">✗ ${esc(l.q.options[l.k])}</span><br>`:'<span class="y">✗ സമയം കഴിഞ്ഞു</span><br>'}
+        <span class="a">✓ ${esc(l.q.options[l.q.answer])}</span></div>`).join('')}</div>`:''}
+      <div class="row">
+        ${wrong.length?'<button class="btn" id="rw">തെറ്റിയവ വീണ്ടും</button>':''}
+        <button class="btn ${wrong.length?'ghost':''}" id="ag">വീണ്ടും കളിക്കുക</button>
+      </div>
+      <button class="btn ghost" id="hm" style="margin-top:10px">ഹോം</button>`;
+    $('#ag').onclick=()=>quiz(shuffle(qs),id,title);
+    if(wrong.length) $('#rw').onclick=()=>quiz(shuffle(wrong.map(l=>l.q)),id+':retry',title+' — തിരുത്ത്');
+    $('#hm').onclick=home;
+  }
+  show();
+}
+
+function flash(qs, title){
+  let i=0, flipped=false;
+  function show(){
+    const q=qs[i];
+    app.innerHTML = `
+      <div class="hud"><span>${esc(title)}</span><span>${i+1} / ${qs.length}</span></div>
+      <div class="bar"><i style="width:${(i+1)/qs.length*100}%"></i></div>
+      <div class="card flash" id="fc">${flipped
+        ? `<div><div style="color:var(--green);font-weight:700;font-size:20px">${esc(q.options[q.answer])}</div>${q.explain?`<div class="muted" style="margin-top:12px;font-size:15px">${esc(q.explain)}</div>`:''}</div>`
+        : `<div><div class="q">${esc(q.q)}</div><div class="muted" style="margin-top:14px;font-size:13px">ഉത്തരം കാണാൻ തൊടുക</div></div>`}</div>
+      <div class="row">
+        <button class="btn ghost" id="pv" ${i===0?'disabled':''}>← മുമ്പ്</button>
+        <button class="btn" id="nx">${i+1<qs.length?'അടുത്തത് →':'പൂർത്തിയായി'}</button>
+      </div>
+      <button class="btn ghost" id="hm" style="margin-top:10px">ഹോം</button>`;
+    $('#fc').onclick=()=>{flipped=!flipped;show();};
+    $('#pv').onclick=()=>{if(i>0){i--;flipped=false;show();}};
+    $('#nx').onclick=()=>{ if(i+1<qs.length){i++;flipped=false;show();} else home(); };
+    $('#hm').onclick=home;
+  }
+  show();
+}
+home();
+</script>
+</body>
+</html>
