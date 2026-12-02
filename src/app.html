@@ -183,6 +183,11 @@ details.panel[open] summary .chev{transform:rotate(90deg)}
 .hl .ic{color:var(--lapis);margin-top:2px}
 
 /* ---------- toast ---------- */
+.modal{position:fixed;inset:0;z-index:30;background:rgba(22,33,58,.45);display:grid;place-items:end center;padding:16px}
+.dlg{width:100%;max-width:520px;background:var(--surface);border-radius:18px;padding:22px 18px 18px}
+.dlg h2{font-family:var(--serif);font-size:1.15rem}
+.dlg p{color:var(--muted);font-size:.93rem;margin-top:6px;line-height:1.65}
+@media(min-width:600px){.modal{place-items:center}}
 .toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-8px);opacity:0;background:var(--lapis);color:#fff;font-weight:700;font-size:.95rem;padding:6px 16px;border-radius:20px;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;box-shadow:0 6px 18px -8px rgba(22,33,58,.6)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -215,9 +220,26 @@ function pop(t){ const p=$('#pop'); p.textContent=t; p.classList.add('show'); cl
 function clearPop(){ const p=$('#pop'); clearTimeout(window._pt); p.style.transition='none'; p.classList.remove('show'); void p.offsetWidth; p.style.transition=''; }
 const top0 = () => scrollTo(0,0);
 /* Android back button: every screen above home sits on one history entry; back returns home instead of leaving the site */
+let guard=null;   // returns true while a round is half-done
+function askLeave(onLeave){
+  if($('#modal')) return;
+  const m=document.createElement('div'); m.id='modal'; m.className='modal';
+  m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">റൗണ്ട് പകുതിയിലാണ്</h2>
+    <p>ഇപ്പോൾ പുറത്തുപോയാൽ ഈ റൗണ്ടിലെ സ്കോർ നഷ്ടപ്പെടും. തെറ്റിയ ചോദ്യങ്ങൾ "എന്റെ തെറ്റുകൾ" എന്നതിൽ ഉണ്ടാകും.</p>
+    <div class="stack"><button class="btn primary" id="stay">ക്വിസ് തുടരുക</button><button class="btn secondary" id="leave">പുറത്തുപോവുക</button></div></div>`;
+  document.body.appendChild(m);
+  const close=()=>m.remove();
+  m.querySelector('#stay').onclick=close; m.onclick=e=>{ if(e.target===m) close(); };
+  m.querySelector('#leave').onclick=()=>{ close(); guard=null; onLeave(); };
+  m.querySelector('#stay').focus();
+}
 function enter(){ try{ if(!(history.state&&history.state.inApp)) history.pushState({inApp:1},''); }catch(e){} }
-function goHome(){ try{ if(history.state&&history.state.inApp){ history.back(); return; } }catch(e){} home(); }
-addEventListener('popstate', ()=>home());
+function goHome(){ if(guard&&guard()) return askLeave(goHome); guard=null; try{ if(history.state&&history.state.inApp){ history.back(); return; } }catch(e){} home(); }
+addEventListener('popstate', ()=>{
+  if(guard&&guard()){ try{ history.pushState({inApp:1},''); }catch(e){} askLeave(()=>{ history.back(); }); return; }
+  guard=null; home();
+});
 
 /* ---------- icons ---------- */
 const I = {
@@ -324,7 +346,7 @@ function help(){
 
 /* ---------- home ---------- */
 function home(){
-  clearInterval(window._t); clearPop();
+  clearInterval(window._t); clearPop(); guard=null; const md=$('#modal'); if(md) md.remove();
   if(!store.get('seenHelp')) return help();
   const ds = dayState(), doneToday = ds.last===dayKey(), dq = dailyQ();
   const mis = mistakes.get();
@@ -438,6 +460,8 @@ function daily(){
 function quiz(qs, id, title){
   let i=0, score=0, correct=0, streak=0, bestStreak=0, used5050=false, usedSkip=false;
   const log=[];
+  let finished=false;
+  guard=()=>!finished && log.length>0;
   enter();
   function show(){
     top0();
@@ -497,6 +521,7 @@ function quiz(qs, id, title){
     };
   }
   function result(){
+    finished=true; guard=null;
     clearPop(); top0();
     const pct = Math.round(correct/qs.length*100);
     const saves = !id.includes(':') && id!=='mis';
