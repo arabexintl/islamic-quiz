@@ -430,7 +430,7 @@ function home(){
 
   <section class="sec"><h3>പരിശീലനം</h3>
     <button class="row" data-p="all"><span class="lead">${ic('shuffle',20)}</span>
-      <span class="rb"><span class="rt">Mix Quiz</span><span class="rs">എല്ലാ ദർസുകളിൽ നിന്നും 20 ചോദ്യങ്ങൾ</span></span>${chev()}</button>
+      <span class="rb"><span class="rt">Mixed Quiz</span><span class="rs">എല്ലാ ദർസുകളിൽ നിന്നും 20 ചോദ്യങ്ങൾ</span></span>${chev()}</button>
     <button class="row ${mis.length?'':'off'}" data-p="mis"><span class="lead">${ic('alert',20)}</span>
       <span class="rb"><span class="rt">എന്റെ തെറ്റുകൾ</span><span class="rs">${mis.length?'തെറ്റിയ ചോദ്യങ്ങൾ മാത്രം വീണ്ടും':'ഇപ്പോൾ ഒന്നുമില്ല'}</span></span>
       ${mis.length?`<span class="pill">${mis.length}</span>`:''}${chev()}</button>
@@ -441,7 +441,7 @@ function home(){
   $('#cont').onclick=()=>quiz(shuffle(nc.questions), nc.id, nc.title);
   app.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>classSheet(+el.dataset.c));
   app.querySelectorAll('[data-p]').forEach(el=>el.onclick=()=>{
-    if(el.dataset.p==='all') quiz(shuffle(ALLQ).slice(0,20),'all','Mix Quiz');
+    if(el.dataset.p==='all') quiz(shuffle(ALLQ).slice(0,20),'all','Mixed Quiz');
     else if(mis.length) quiz(shuffle(mis.map(x=>QBYID[x])),'mis','എന്റെ തെറ്റുകൾ');
   });
 }
