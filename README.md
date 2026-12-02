@@ -20,3 +20,12 @@ Self-quiz game for **നബി ﷺ യുടെ അബൂബക്ർ رضي ا�
 - `src/app.html` – the game (HTML/CSS/JS, no dependencies)
 - `data/` – question banks, one file per class, plus `meta.json`
 - `index.html` – built, self-contained page (served by GitHub Pages)
+
+## Features (all on the student's own phone, nothing to manage)
+- 📅 Daily question + day streak (same question for everyone each day)
+- 📕 My mistakes – wrong answers are collected; answered right → removed
+- Progress map with ★ per class (50/70/90%) and levels 🌱 → 📖 → ⭐ → 🏆
+- 📲 WhatsApp score card (image + link; falls back to a text message)
+- Install on phone (PWA: `manifest.json`, `sw.js`, icons) – works offline
+
+Note: mistakes are stored by question position (`class-01#3`), so add new questions at the **end** of a class file.
