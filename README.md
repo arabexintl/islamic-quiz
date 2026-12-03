@@ -31,3 +31,15 @@ Self-quiz game for **നബി ﷺ യുടെ അബൂബക്ർ رضي ا�
 - Install on phone (PWA: `manifest.json`, `sw.js`, icons) – works offline
 
 Note: mistakes are stored by question position (`class-01#3`), so add new questions at the **end** of a class file.
+
+## Content rules
+All content comes **only from the class transcripts** (Ustad's own words, references and examples).
+Per class file, besides `questions`:
+- `summary` – key points shown before the quiz
+- `arabic` – `{ar, ml}`: Arabic phrases quoted in class and their meaning (Arabic → meaning game)
+- `truefalse` – `{s, t, fix}`: statements for the 60-second True/False game
+Shared files: `data/games.json` (`quotes` for "ആര് പറഞ്ഞു?", `orders` for "ക്രമത്തിൽ അടുക്കുക"), `data/glossary.json`.
+
+## Weekly Challenge
+Same 10 questions for everyone in a week (Monday–Sunday), picked by a seed from the week's date.
+Link straight to it with `#weekly`. The first attempt's score is the one recorded.

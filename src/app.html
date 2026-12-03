@@ -29,10 +29,17 @@
 :root{
   --bg:#FFFFFF; --soft:#F5F6F8; --ink:#1A2030; --muted:#667085; --faint:#98A2B3; --line:#EAECF0;
   --accent:#1E3A6E; --accent-2:#2A4C8A; --tint:#EEF2F8; --gold:#B08A3A; --leaf:#E4C886;
-  --ok:#157A52; --ok-bg:#ECF7F1; --bad:#B42318; --bad-bg:#FEF1F0;
+  --ok:#157A52; --ok-bg:#ECF7F1; --bad:#B42318; --bad-bg:#FEF1F0; --barbg:rgba(255,255,255,.96); --goldbg:#FBF3E2; --sw:#D0D5DD;
   --serif:"Noto Serif Malayalam","Noto Sans Malayalam",serif;
   --sans:"Noto Sans Malayalam","Nirmala UI",system-ui,sans-serif;
   --ar:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+}
+html[data-theme=dark] .hero .go{background:#E7EBF2;color:#1E3A6E}
+html[data-theme=dark] .facts div+div{border-color:var(--line)}
+html[data-theme=dark]{
+  --bg:#0F1420; --soft:#1A2131; --ink:#E7EBF2; --muted:#A5AEBE; --faint:#6E788A; --line:#263043;
+  --accent:#3F67B5; --accent-2:#5079C8; --tint:#1C2740; --gold:#D4AE5C; --leaf:#E4C886;
+  --ok:#4CC38A; --ok-bg:#13301F; --bad:#F08479; --bad-bg:#3A1A17; --barbg:rgba(15,20,32,.94); --goldbg:#2E2614; --sw:#3A4357;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{font-size:calc(16px*var(--s,1));-webkit-text-size-adjust:100%}
@@ -44,7 +51,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9DB4DC;outline-
 [lang=ar]{font-family:var(--ar);direction:rtl}
 
 /* ---------- app bar ---------- */
-.appbar{display:flex;align-items:center;gap:10px;height:60px;margin:0 -20px;padding:0 12px 0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:5}
+.appbar{display:flex;align-items:center;gap:10px;height:60px;margin:0 -20px;padding:0 12px 0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--barbg);backdrop-filter:blur(8px);z-index:5}
 .mark{flex:none;width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--leaf)}
 .brand{flex:1;font-weight:600;font-size:.9rem;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:400;font-size:.72rem;color:var(--muted)}
@@ -77,14 +84,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9DB4DC;outline-
 .row:active{background:var(--soft)}
 .lead{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--tint);color:var(--accent);font-weight:700}
 .lead.done{background:var(--accent);color:var(--leaf)}
-.lead.gold{background:#FBF3E2;color:var(--gold)}
+.lead.gold{background:var(--goldbg);color:var(--gold)}
 .rb{flex:1}
 .rt{font-weight:600;font-size:.98rem;line-height:1.45}
 .rs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:2px}
 .strs{display:inline-flex;gap:2px;color:var(--gold)}
-.chev{color:#C0C6D1}
+.chev{color:var(--faint)}
 .pill{flex:none;min-width:24px;height:24px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font-size:.78rem;font-weight:700;background:var(--bad-bg);color:var(--bad)}
-.pill.flame{background:#FBF3E2;color:var(--gold);display:flex;gap:3px;align-items:center}
+.pill.flame{background:var(--goldbg);color:var(--gold);display:flex;gap:3px;align-items:center}
 .row.off{cursor:default;opacity:.55}
 .soon{color:var(--faint);font-size:.85rem;padding:12px 0 0}
 footer{color:var(--faint);text-align:center;font-size:.78rem;margin-top:36px;line-height:1.7}
@@ -100,7 +107,7 @@ footer{color:var(--faint);text-align:center;font-size:.78rem;margin-top:36px;lin
 
 /* ---------- bottom sheet ---------- */
 .modal{position:fixed;inset:0;z-index:30;background:rgba(16,24,40,.45);display:grid;place-items:end center;animation:fade .18s ease}
-.dlg{width:100%;max-width:560px;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease}
+.dlg{width:100%;max-width:560px;background:var(--bg);border-radius:22px 22px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease}
 .dlg::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#D0D5DD;margin:0 auto 14px}
 .dlg h2{font-family:var(--serif);font-size:1.15rem;line-height:1.45}
 .dlg p{color:var(--muted);font-size:.92rem;margin-top:6px;line-height:1.65}
@@ -115,12 +122,12 @@ footer{color:var(--faint);text-align:center;font-size:.78rem;margin-top:36px;lin
 .set small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
 .set>.sw{flex:none}
 .set .val{flex:none;color:var(--accent);font-weight:600;font-size:.85rem}
-.sw{flex:none;width:44px;height:26px;border-radius:13px;background:#D0D5DD;position:relative;transition:background .2s}
+.sw{flex:none;width:44px;height:26px;border-radius:13px;background:var(--sw);position:relative;transition:background .2s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .2s}
 .on>.sw{background:var(--accent)}.on>.sw::after{left:21px}
 
 /* ---------- play screens ---------- */
-.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:0 -20px;padding:10px 20px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:0 -20px;padding:10px 20px;background:var(--barbg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .iconbtn{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ink);background:var(--soft)}
 .bt{flex:1}.bt b{display:block;font-size:.9rem;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bt small{color:var(--muted);font-size:.78rem}
@@ -134,7 +141,7 @@ footer{color:var(--faint);text-align:center;font-size:.78rem;margin-top:36px;lin
 .ctx{font-size:.8rem;color:var(--muted);margin-top:18px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:var(--soft);border:1.5px solid transparent;border-radius:14px;padding:14px;font-size:1rem;line-height:1.55;min-height:54px}
-.opt .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:700;color:var(--muted);background:#fff;margin-top:1px}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:700;color:var(--muted);background:var(--bg);margin-top:1px}
 .opt:not(:disabled):active{border-color:var(--accent);background:var(--tint)}
 .opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .k{background:var(--ok);color:#fff}
 .opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .k{background:var(--bad);color:#fff}
@@ -158,7 +165,7 @@ footer{color:var(--faint);text-align:center;font-size:.78rem;margin-top:36px;lin
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;background:var(--soft);border-radius:14px;padding:12px 0}
 .facts div+div{border-left:1px solid var(--line)}
 .facts b{display:block;font-size:1.1rem;color:var(--ink)}.facts small{color:var(--muted);font-size:.75rem}
-.record{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:4px 12px;border-radius:20px;background:#FBF3E2;color:#7A5B17;font-size:.85rem;font-weight:600}
+.record{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:4px 12px;border-radius:20px;background:var(--goldbg);color:var(--gold);font-size:.85rem;font-weight:600}
 details.panel summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details.panel summary::-webkit-details-marker{display:none}
 details.panel[open] summary .chev{transform:rotate(90deg)}
@@ -183,7 +190,16 @@ details.panel[open] summary .chev{transform:rotate(90deg)}
 .sl{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
 
 /* ---------- toast ---------- */
-.toast{position:fixed;left:50%;top:72px;transform:translate(-50%,-8px);opacity:0;background:var(--ink);color:#fff;font-weight:600;font-size:.9rem;padding:7px 16px;border-radius:20px;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20}
+.artext{font-family:var(--ar);font-size:1.55rem;line-height:2;text-align:center;font-weight:400}
+.search{width:100%;margin-top:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:1rem}
+.search:focus{outline:none;border-color:var(--accent)}
+.gl{padding:12px 0;border-bottom:1px solid var(--line)}.gl:last-child{border-bottom:0}
+.gl b{font-weight:600}.gl p{color:var(--muted);font-size:.9rem;line-height:1.65;margin-top:2px}
+.opt.picked{border-color:var(--accent);background:var(--tint)}.opt.picked .k{background:var(--accent);color:#fff}
+.tf{min-height:220px;transition:background .2s}.tf.good{background:var(--ok-bg)}.tf.nope{background:var(--bad-bg)}
+.tfb{font-size:1.05rem}.tfb:disabled{opacity:.6}
+.tfx{margin-top:12px;font-weight:600;color:var(--bad);font-size:.95rem}.tfb.ok{background:var(--ok);color:#fff}.tfb.bad{background:var(--bad);color:#fff}
+.toast{max-width:90vw;text-align:center;position:fixed;left:50%;top:72px;transform:translate(-50%,-8px);opacity:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:.9rem;padding:7px 16px;border-radius:20px;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -260,6 +276,13 @@ const I = {
   half:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/>',
   cards:'<rect x="3.5" y="7" width="13" height="13" rx="2"/><path d="M7.5 4h11a2 2 0 0 1 2 2v11"/>',
   quiz:'<path d="M9 11.5l2.5 2.5L20 5.5"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+  sound:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  order:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5l1.5-1v5M3.5 13.5c.3-1 2.5-1 2.5.3 0 .9-2.5 1.7-2.5 2.7H6"/>',
+  tf:'<path d="M4 12.5 7.5 16 13 9"/><path d="M15 9l5 5M20 9l-5 5"/>',
+  arabic:'<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 14v6M14 17h6"/>',
+  quote:'<path d="M9 7H5v5h4l-1 5M19 7h-4v5h4l-1 5"/>',
+  trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.5M4.5 12h.5M4.5 18h.5"/>',
 };
@@ -347,24 +370,33 @@ function help(){
     ['star','50% ഒരു നക്ഷത്രം, 70% രണ്ട്, 90% മൂന്ന്. എല്ലാ ദർസിലും മൂന്ന് നക്ഷത്രം നേടിയാൽ "സിദ്ദീഖ്" Level.'],
     ['clock','Challenge mode-ൽ (Settings) ഓരോ ചോദ്യത്തിനും 25 seconds; വേഗത്തിന് അധിക Points.'],
     ['chat','Quiz കഴിഞ്ഞ് Score card WhatsApp group-ൽ Share ചെയ്യാം.'],
+    ['trophy','Weekly Challenge: ഓരോ ആഴ്ചയും എല്ലാവർക്കും ഒരേ 10 ചോദ്യങ്ങൾ. ആദ്യ ശ്രമത്തിലെ Score രേഖപ്പെടുത്തും; ഗ്രൂപ്പിൽ Share ചെയ്ത് താരതമ്യം ചെയ്യാം.'],
+    ['list','ഓരോ ദർസിന്റെയും സംഗ്രഹം: ദർസ് തൊട്ടാൽ "സംഗ്രഹം വായിക്കുക".'],
+    ['arabic','കളികൾ: അറബി → അർത്ഥം, ആര് പറഞ്ഞു?, ക്രമത്തിൽ അടുക്കുക, ശരി / തെറ്റ്.'],
+    ['sound','"കേൾക്കുക" തൊട്ടാൽ ചോദ്യം ഉറക്കെ വായിക്കും (ഫോണിൽ മലയാളം ശബ്ദം ഉണ്ടെങ്കിൽ).'],
+    ['moon','Dark mode: Settings-ൽ.'],
   ];
   app.innerHTML = `${bar('എങ്ങനെ കളിക്കാം','')}
   <div class="help"><h2>സ്വാഗതം</h2><p class="kick">ക്ലാസ് കേട്ട ശേഷം സ്വയം പരിശോധിക്കാനുള്ള Quiz.</p>
   ${items.map(([i,t])=>`<div class="hl">${ic(i)}<span>${t}</span></div>`).join('')}</div>
   <div class="stack"><button class="btn primary" id="ok">തുടങ്ങാം</button></div>`;
-  const done=()=>{ const first=!store.get('seenHelp'); store.set('seenHelp',true); first?home():goHome(); };
+  const done=()=>{ const first=!store.get('seenHelp'); store.set('seenHelp',true);
+    if(store.get('pendingWeekly')){ store.set('pendingWeekly',false); home(); return startWeekly(); }
+    first?home():goHome(); };
   $('#ok').onclick=done; $('#quit').onclick=done;
 }
 function settings(){
   const render=()=>`<h2>Settings</h2>
     <button class="set ${challenge?'on':''}" id="ch" role="switch" aria-checked="${challenge}">${ic('clock')}
       <span><b>Challenge mode</b><small>${challenge?'ഓരോ ചോദ്യത്തിനും 25 seconds, വേഗത്തിന് bonus':'Off: സമയപരിധിയില്ലാതെ വായിക്കാം'}</small></span><span class="sw"></span></button>
+    <button class="set ${dark?'on':''}" id="dk" role="switch" aria-checked="${dark}">${ic('moon')}<span><b>Dark mode</b><small>രാത്രി വായിക്കാൻ</small></span><span class="sw"></span></button>
     <button class="set" id="fs">${ic('type')}<span><b>അക്ഷര വലിപ്പം</b></span><span class="val">${SIZE_NAMES[sizeIdx]}</span></button>
     ${isStandalone()?'':`<button class="set" id="inst">${ic('dl')}<span><b>ഫോണിൽ Install ചെയ്യുക</b><small>App പോലെ തുറക്കാം, Offline-ലും</small></span>${chev()}</button>`}
     <button class="set" id="hp">${ic('help')}<span><b>എങ്ങനെ കളിക്കാം</b></span>${chev()}</button>`;
   sheet(render(), function mount(m, close){
     const wire=()=>{
       m.querySelector('#ch').onclick=()=>{ challenge=!challenge; store.set('challenge',challenge); m.firstElementChild.innerHTML=render(); wire(); };
+      m.querySelector('#dk').onclick=()=>{ dark=!dark; store.set('dark',dark); applyTheme(); m.firstElementChild.innerHTML=render(); wire(); };
       m.querySelector('#fs').onclick=()=>{ sizeIdx=(sizeIdx+1)%SIZES.length; store.set('size',sizeIdx); applySize(); m.firstElementChild.innerHTML=render(); wire(); };
       const ib=m.querySelector('#inst'); if(ib) ib.onclick=()=>{ close(); install(); };
       m.querySelector('#hp').onclick=()=>{ close(); help(); };
@@ -377,21 +409,187 @@ function classSheet(i){
   sheet(`<p class="kick">${esc(c.kicker)}</p><h2>${esc(c.name)}</h2>
     <div class="meta">${starsHtml(s,16)}<span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>Best score ${b}%</span>`:''}</div>
     <div class="stack"><button class="btn primary" id="sq">${ic('quiz',18)}Quiz തുടങ്ങുക</button>
-    <button class="btn secondary" id="sf">${ic('cards',18)}Flashcards</button></div>`, (m,close)=>{
+    <button class="btn secondary" id="sf">${ic('cards',18)}Flashcards</button>
+    ${c.summary?`<button class="btn secondary" id="ss">${ic('list',18)}സംഗ്രഹം വായിക്കുക</button>`:''}</div>`, (m,close)=>{
+    const ss=m.querySelector('#ss'); if(ss) ss.onclick=()=>{ close(); summary(i); };
     m.querySelector('#sq').onclick=()=>{ close(); quiz(shuffle(c.questions), c.id, c.title); };
     m.querySelector('#sf').onclick=()=>{ close(); flash(shuffle(c.questions), c.title); };
   });
 }
 
+/* ---------- read aloud (Malayalam text-to-speech) ---------- */
+const canSpeak = 'speechSynthesis' in window;
+function speak(text){
+  if(!canSpeak){ pop('ഈ ഫോണിൽ ഈ സൗകര്യം ലഭ്യമല്ല'); return; }
+  speechSynthesis.cancel();
+  const vs = speechSynthesis.getVoices(), v = vs.find(x=>/^ml/i.test(x.lang));
+  if(vs.length && !v){ pop('ഈ ഫോണിൽ മലയാളം ശബ്ദം ഇല്ല. ഫോണിന്റെ Text-to-speech Settings-ൽ മലയാളം ചേർക്കാം.'); return; }
+  const u = new SpeechSynthesisUtterance(text.replace(/ﷺ/g,' സ്വല്ലല്ലാഹു അലൈഹി വസല്ലം ').replace(/\(റ\)/g,' റളിയല്ലാഹു അൻഹു ').replace(/\(റഹി\)/g,' റഹിമഹുല്ലാഹ് '));
+  u.lang='ml-IN'; if(v) u.voice=v; u.rate=.92;
+  speechSynthesis.speak(u);
+}
+function stopSpeak(){ try{ if(canSpeak) speechSynthesis.cancel(); }catch(e){} }
+const speakBtn = id => canSpeak ? `<button class="tool" id="${id}" aria-label="ഉറക്കെ വായിക്കുക">${ic('sound',15)}കേൾക്കുക</button>` : '';
+
+/* ---------- dark mode ---------- */
+let dark = store.get('dark') === true;
+function applyTheme(){
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const m=document.querySelector('meta[name=theme-color]'); if(m) m.content = dark ? '#0F1420' : '#FFFFFF';
+  const cs=document.querySelector('meta[name=color-scheme]'); if(cs) cs.content = dark ? 'dark only' : 'light only';
+}
+applyTheme();
+
+/* ---------- seeded random, for the weekly challenge ---------- */
+function hashStr(s){ let h=2166136261; for(const ch of s){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
+function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function seededShuffle(a, r){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const ML_MON = ['ജനു','ഫെബ്രു','മാർച്ച്','ഏപ്രിൽ','മെയ്','ജൂൺ','ജൂലൈ','ഓഗ','സെപ്റ്റ','ഒക്ടോ','നവം','ഡിസം'];
+function weekInfo(){
+  const d=new Date(); d.setHours(0,0,0,0); const mon=new Date(d); mon.setDate(d.getDate()-((d.getDay()+6)%7));
+  const sun=new Date(mon); sun.setDate(mon.getDate()+6);
+  const fmt=x=>x.getDate()+' '+ML_MON[x.getMonth()];
+  return { key: dayKey(mon), label: fmt(mon)+' – '+fmt(sun) };
+}
+function weeklyQs(){ const w=weekInfo(); return seededShuffle(ALLQ, rng(hashStr(w.key))).slice(0,10); }
+function startWeekly(){ const w=weekInfo(); quiz(weeklyQs(), 'weekly-'+w.key, 'Weekly Challenge'); }
+
+/* ---------- class summary ---------- */
+function summary(i){
+  clearPop(); top0(); enter(); stopSpeak();
+  const c=D.classes[i];
+  app.innerHTML = `${bar(c.title,'സംഗ്രഹം')}
+    <div class="help"><h2>${esc(c.name)}</h2><p class="kick">ഈ ദർസിലെ പ്രധാന പാഠങ്ങൾ</p>
+    ${(c.summary||[]).map((t,k)=>`<div class="hl"><span class="lead" style="width:28px;height:28px;border-radius:8px;font-size:.8rem">${k+1}</span><span>${esc(t)}</span></div>`).join('')}</div>
+    <div class="stack"><button class="btn primary" id="sq">${ic('quiz',18)}Quiz തുടങ്ങുക</button>
+    ${canSpeak?`<button class="btn secondary" id="sp">${ic('sound',18)}ഉറക്കെ കേൾക്കുക</button>`:''}</div>`;
+  $('#quit').onclick=()=>{ stopSpeak(); goHome(); };
+  $('#sq').onclick=()=>{ stopSpeak(); quiz(shuffle(c.questions), c.id, c.title); };
+  const sp=$('#sp'); if(sp) sp.onclick=()=>speak((c.summary||[]).join('. '));
+}
+
+/* ---------- glossary ---------- */
+function glossary(){
+  clearPop(); top0(); enter();
+  const groups=[...new Set(D.glossary.map(g=>g.g))];
+  app.innerHTML = `${bar('പേരുകളും പദങ്ങളും', D.glossary.length+' എണ്ണം')}
+    <input class="search" id="gs" type="search" placeholder="തിരയുക…" aria-label="തിരയുക">
+    <div id="gl"></div>`;
+  const render=f=>{
+    const q=f.trim(); let html='';
+    for(const g of groups){
+      const items=D.glossary.filter(x=>x.g===g && (!q || x.t.includes(q) || x.d.includes(q)));
+      if(items.length) html+=`<div class="sec"><h3>${esc(g)}</h3>${items.map(x=>`<div class="gl"><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`).join('')}</div>`;
+    }
+    $('#gl').innerHTML = html || `<p class="soon">ഒന്നും കണ്ടെത്തിയില്ല.</p>`;
+  };
+  render(''); $('#gs').oninput=e=>render(e.target.value);
+  $('#quit').onclick=goHome;
+}
+
+/* ---------- game question builders ---------- */
+function pickOthers(pool, not, n){ return shuffle(pool.filter(x=>x!==not)).slice(0,n); }
+function arabicQs(){
+  const all=D.classes.flatMap(c=>(c.arabic||[]).map(a=>({...a, cls:c.title})));
+  const meanings=all.map(a=>a.ml);
+  return shuffle(all).slice(0,10).map((a,k)=>({ id:'ar:'+k, ar:true, q:a.ar, cls:a.cls,
+    options:[a.ml, ...pickOthers(meanings,a.ml,3)], answer:0, explain:a.ml }));
+}
+function quoteQs(){
+  const all=D.games.quotes, who=[...new Set(all.map(x=>x.who))];
+  return shuffle(all).slice(0,10).map((x,k)=>({ id:'qt:'+k, q:'“'+x.q+'”\nഇത് ആരുടെ വാക്കാണ്?',
+    options:[x.who, ...pickOthers(who,x.who,3)], answer:0, explain:x.who+(x.note?': '+x.note:'') }));
+}
+
+/* ---------- true / false, 60 seconds ---------- */
+function trueFalse(){
+  clearPop(); top0(); enter(); stopSpeak();
+  const pool=shuffle(D.classes.flatMap(c=>c.truefalse||[]));
+  let i=0, right=0, done=false; const log=[]; const T=60, t0=Date.now();
+  guard=()=>!done && log.length>0;
+  app.innerHTML = `${bar('ശരി / തെറ്റ്','60 seconds', `<span class="score" id="tfs">${ic('check',16)}0</span>`)}
+    <div class="timer" style="margin-top:14px"><i id="tm"></i></div>
+    <div class="panel flash tf" id="card"><p class="qtext" id="st"></p></div>
+    <div class="row2" style="margin-top:16px">
+      <button class="btn tfb ok" id="bt">${ic('check',20)}ശരി</button>
+      <button class="btn tfb bad" id="bf">${ic('x',20)}തെറ്റ്</button></div>
+    <div class="tools" style="justify-content:center">${speakBtn('spk')}</div>`;
+  const show=()=>{ $('#st').textContent=pool[i].s; $('#card').className='panel flash tf'; };
+  const finish=()=>{
+    if(done) return; done=true; guard=null; clearInterval(window._t); stopSpeak(); top0();
+    const wrong=log.filter(l=>!l.ok), prev=store.get('best:tf'); if(prev==null||right>prev) store.set('best:tf',right);
+    app.innerHTML = `${bar('ശരി / തെറ്റ്','ഫലം')}
+      <section class="panel result"><div class="ring"><span>${right}</span></div>
+        <p class="msg">60 seconds-ൽ ${right} ശരി</p>
+        <div class="facts"><div><b>${log.length}</b><small>ഉത്തരം നൽകിയത്</small></div><div><b>${wrong.length}</b><small>തെറ്റിയത്</small></div><div><b>${Math.max(right,prev||0)}</b><small>Best score</small></div></div></section>
+      <div class="stack"><button class="btn primary" id="ag">${ic('redo',18)}വീണ്ടും കളിക്കുക</button><button class="btn secondary" id="hm">${ic('home',18)}Home</button></div>
+      ${wrong.length?`<details class="panel" open><summary>തെറ്റിയവ (${wrong.length})${chev()}</summary>${wrong.map(l=>`<div class="rev">${esc(l.s.s)}<br><span class="a">${l.s.t?'ഇത് ശരിയാണ്.':'തെറ്റാണ്. '+esc(l.s.fix||'')}</span></div>`).join('')}</details>`:''}`;
+    $('#quit').onclick=goHome; $('#hm').onclick=goHome; $('#ag').onclick=trueFalse;
+  };
+  const answer=v=>{
+    if(done) return; const s=pool[i], ok=(v===s.t); log.push({s,ok}); if(ok) right++;
+    $('#tfs').innerHTML=ic('check',16)+right; $('#card').classList.add(ok?'good':'nope');
+    if(!ok) $('#st').insertAdjacentHTML('afterend',`<p class="tfx">${s.t?'ഇത് ശരിയാണ്.':'തെറ്റാണ്. '+esc(s.fix||'')}</p>`);
+    $('#bt').disabled=$('#bf').disabled=true;
+    i++; const wait=ok?350:1500;
+    if(i>=pool.length) return setTimeout(finish,wait);
+    setTimeout(()=>{ if(!done){ const x=$('.tfx'); if(x) x.remove(); $('#bt').disabled=$('#bf').disabled=false; show(); } },wait);
+  };
+  $('#bt').onclick=()=>answer(true); $('#bf').onclick=()=>answer(false);
+  const sp=$('#spk'); if(sp) sp.onclick=()=>speak(pool[i].s);
+  $('#quit').onclick=goHome;
+  show(); clearInterval(window._t);
+  window._t=setInterval(()=>{ const left=1-(Date.now()-t0)/(T*1000); const tm=$('#tm'); if(tm) tm.style.width=Math.max(0,left*100)+'%'; if(left<=0) finish(); },200);
+}
+
+/* ---------- put in order ---------- */
+function orderGame(lastTitle){
+  clearPop(); top0(); enter(); stopSpeak();
+  const sets=D.games.orders.filter(s=>s.title!==lastTitle), set=sets[Math.floor(Math.random()*sets.length)];
+  let items=set.items.map((x,k)=>({...x,k}));
+  if(items.length>5){ const keep=shuffle(items.map(x=>x.k)).slice(0,5).sort((a,b)=>a-b); items=items.filter(x=>keep.includes(x.k)); }
+  const shown=shuffle(items); let picked=[];
+  guard=null;
+  const render=()=>{
+    app.innerHTML = `${bar('ക്രമത്തിൽ അടുക്കുക', esc(set.title))}
+      <p class="kick" style="margin-top:18px">ആദ്യം നടന്നതിൽ നിന്ന് തുടങ്ങി ക്രമത്തിൽ തൊടുക.</p>
+      <div class="opts" style="margin-top:12px">${shown.map(x=>{ const n=picked.indexOf(x.k);
+        return `<button class="opt ${n>=0?'picked':''}" data-k="${x.k}"><span class="k">${n>=0?n+1:''}</span><span>${esc(x.t)}</span></button>`; }).join('')}</div>
+      <div class="row2" style="margin-top:16px"><button class="btn secondary" id="rs">${ic('redo',18)}മാറ്റുക</button>
+      <button class="btn primary" id="ck" ${picked.length<items.length?'disabled style="opacity:.45"':''}>പരിശോധിക്കുക</button></div>`;
+    $('#quit').onclick=goHome;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; const n=picked.indexOf(k);
+      if(n>=0) picked=picked.slice(0,n); else picked.push(k); render(); });
+    $('#rs').onclick=()=>{ picked=[]; render(); };
+    $('#ck').onclick=()=>{ if(picked.length<items.length) return; check(); };
+  };
+  const check=()=>{
+    const correct=items.map(x=>x.k); let right=0;
+    const rows=picked.map((k,n)=>{ const ok=k===correct[n]; if(ok) right++; const x=items.find(y=>y.k===k);
+      return `<div class="opt ${ok?'ok':'bad'}"><span class="k">${n+1}</span><span>${esc(x.t)}</span></div>`; }).join('');
+    const prev=store.get('best:order')||0; store.set('best:order', prev+right);
+    top0();
+    app.innerHTML = `${bar('ക്രമത്തിൽ അടുക്കുക', esc(set.title))}
+      <p class="msg" style="text-align:center;margin-top:20px">${items.length}-ൽ ${right} സ്ഥാനം ശരി ${right===items.length?' — മാഷാ അല്ലാഹ്':''}</p>
+      <p class="kick" style="margin-top:16px">നിങ്ങളുടെ ക്രമം</p><div class="opts" style="margin-top:8px">${rows}</div>
+      ${right<items.length?`<p class="kick" style="margin-top:18px">ശരിയായ ക്രമം</p><div class="opts" style="margin-top:8px">${items.map((x,n)=>`<div class="opt ok"><span class="k">${n+1}</span><span>${esc(x.t)}${x.d?` <b style="color:var(--ok)">(${esc(x.d)})</b>`:''}</span></div>`).join('')}</div>`
+        : items.some(x=>x.d)?`<div class="exp">${items.map(x=>esc(x.t)+': '+esc(x.d||'')).join('<br>')}</div>`:''}
+      <div class="stack"><button class="btn primary" id="nx">അടുത്ത റൗണ്ട്</button><button class="btn secondary" id="hm">${ic('home',18)}Home</button></div>`;
+    $('#quit').onclick=goHome; $('#hm').onclick=goHome; $('#nx').onclick=()=>orderGame(set.title);
+  };
+  render();
+}
+
 /* ---------- home ---------- */
 function home(){
-  clearInterval(window._t); clearPop(); guard=null; const md=$('#modal'); if(md) md.remove();
+  clearInterval(window._t); clearPop(); stopSpeak(); guard=null; const md=$('#modal'); if(md) md.remove();
   if(!store.get('seenHelp')) return help();
   const ds = dayState(), doneToday = ds.last===dayKey();
   const mis = mistakes.get(), ts = totalStars(), maxS = D.classes.length*3;
   // the class to continue: first one without three stars, else the first
   let ni = D.classes.findIndex(c=>stars(store.get('best:'+c.id))<3); if(ni<0) ni=0;
   const nc = D.classes[ni], nb = store.get('best:'+nc.id);
+  const wk = weekInfo(), wkScore = store.get('weekly:'+wk.key);
   app.innerHTML = `
   <header class="appbar"><span class="mark">${MARK}</span>
     <div class="brand">${esc(BRAND)}<small>സ്വയം പഠന Quiz</small></div>
@@ -418,6 +616,10 @@ function home(){
       <span class="rb"><span class="rt">ഇന്നത്തെ ചോദ്യം</span><span class="rs">${doneToday?'ഇന്നത്തേത് പൂർത്തിയായി':'ദിവസവും ഒരു ചോദ്യം'}</span></span>
       <span class="pill flame">${ic('flame',14)}${ds.streak}</span>${chev()}
     </button>
+    <button class="row" id="wk">
+      <span class="lead gold">${ic('trophy',20)}</span>
+      <span class="rb"><span class="rt">Weekly Challenge</span><span class="rs">${esc(wk.label)} · ${wkScore!=null?'നിങ്ങളുടെ Score: '+wkScore+'%':'എല്ലാവർക്കും ഒരേ 10 ചോദ്യങ്ങൾ'}</span></span>${chev()}
+    </button>
   </section>
 
   <section class="sec"><h3>ദർസുകൾ</h3>
@@ -438,9 +640,28 @@ function home(){
       <span class="rb"><span class="rt">എന്റെ തെറ്റുകൾ</span><span class="rs">${mis.length?'തെറ്റിയ ചോദ്യങ്ങൾ മാത്രം വീണ്ടും':'ഇപ്പോൾ ഒന്നുമില്ല'}</span></span>
       ${mis.length?`<span class="pill">${mis.length}</span>`:''}${chev()}</button>
   </section>
+  <section class="sec"><h3>കളികൾ</h3>
+    <button class="row" data-g="ar"><span class="lead">${ic('arabic',20)}</span>
+      <span class="rb"><span class="rt">അറബി → അർത്ഥം</span><span class="rs">ക്ലാസിലെ ആയത്തുകളും ഹദീസ് വാക്യങ്ങളും</span></span>${chev()}</button>
+    <button class="row" data-g="qt"><span class="lead">${ic('quote',20)}</span>
+      <span class="rb"><span class="rt">ആര് പറഞ്ഞു?</span><span class="rs">വാക്ക് വായിച്ച് പറഞ്ഞയാളെ കണ്ടെത്തുക</span></span>${chev()}</button>
+    <button class="row" data-g="or"><span class="lead">${ic('order',20)}</span>
+      <span class="rb"><span class="rt">ക്രമത്തിൽ അടുക്കുക</span><span class="rs">സംഭവങ്ങൾ നടന്ന ക്രമത്തിൽ</span></span>${chev()}</button>
+    <button class="row" data-g="tf"><span class="lead">${ic('tf',20)}</span>
+      <span class="rb"><span class="rt">ശരി / തെറ്റ്</span><span class="rs">60 seconds-ൽ പരമാവധി${store.get('best:tf')!=null?' · Best score '+store.get('best:tf'):''}</span></span>${chev()}</button>
+  </section>
+
+  <section class="sec"><h3>പഠിക്കാൻ</h3>
+    <button class="row" id="gls"><span class="lead">${ic('book',20)}</span>
+      <span class="rb"><span class="rt">പേരുകളും പദങ്ങളും</span><span class="rs">വ്യക്തികൾ, ഗ്രന്ഥങ്ങൾ, പദങ്ങൾ</span></span>${chev()}</button>
+  </section>
   <footer>${esc(D.credit)}<br>Level: ${level()}</footer>`;
 
-  $('#st').onclick=settings; $('#dq').onclick=daily;
+  $('#st').onclick=settings; $('#dq').onclick=daily; $('#wk').onclick=startWeekly; $('#gls').onclick=glossary;
+  app.querySelectorAll('[data-g]').forEach(el=>el.onclick=()=>{ const g=el.dataset.g;
+    if(g==='ar') quiz(arabicQs(),'game-ar','അറബി → അർത്ഥം');
+    else if(g==='qt') quiz(quoteQs(),'game-qt','ആര് പറഞ്ഞു?');
+    else if(g==='or') orderGame(); else trueFalse(); });
   $('#cont').onclick=()=>quiz(shuffle(nc.questions), nc.id, nc.title);
   app.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>classSheet(+el.dataset.c));
   app.querySelectorAll('[data-p]').forEach(el=>el.onclick=()=>{
@@ -458,8 +679,10 @@ function daily(){
     ${sceneHtml(q)}
     <p class="qtext">${esc(q.q)}</p>
     <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
+    <div class="tools">${speakBtn('spk')}</div>
     <div id="after"></div>`;
   $('#quit').onclick=goHome;
+  const spk=$('#spk'); if(spk) spk.onclick=()=>speak(q.q+'. '+order.map((k,j)=>'ABCD'[j]+'. '+q.options[k]).join('. '));
   function show(k){
     app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; const bk=+b.dataset.k;
       if(bk===q.answer) b.classList.add('ok'); else if(bk===k) b.classList.add('bad'); });
@@ -497,14 +720,15 @@ function quiz(qs, id, title){
       ${challenge?'<div class="timer"><i id="tm"></i></div>':''}
       ${id==='mis'||id==='all'?`<p class="ctx">${esc(q.cls)}</p>`:''}
       ${sceneHtml(q)}
-      <p class="qtext">${esc(q.q)}</p>
+      ${q.ar?`<p class="qtext artext" lang="ar" dir="rtl">${esc(q.q)}</p><p class="kick">ഈ വാക്യത്തിന്റെ അർത്ഥം എന്ത്?</p>`:`<p class="qtext" style="white-space:pre-line">${esc(q.q)}</p>`}
       <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
-      <div class="tools">
+      <div class="tools">${q.ar?'':speakBtn('spk')}
         <button class="tool" id="h50" ${used5050?'disabled':''}>${ic('half',15)}50:50</button>
         <button class="tool" id="hsk" ${usedSkip||i===qs.length-1?'disabled':''}>${ic('skip',15)}ഒഴിവാക്കുക</button>
       </div>
       <div id="after"></div>`;
     $('#quit').onclick=goHome;
+    const spk=$('#spk'); if(spk) spk.onclick=()=>speak(q.q+'. '+order.map((k,j)=>'ABCD'[j]+'. '+q.options[k]).join('. '));
     const t0 = Date.now(); const tm=$('#tm');
     clearInterval(window._t);
     if(challenge) window._t = setInterval(()=>{
@@ -527,7 +751,8 @@ function quiz(qs, id, title){
         score+=pts; pop('+'+pts+(streak>=3?'  ·  തുടർച്ചയായി '+streak:''));
       } else { streak=0; if(k===-1) pop('സമയം കഴിഞ്ഞു'); }
       log.push({q,k});
-      if(ok) mistakes.remove(q.id); else mistakes.add(q.id);
+      stopSpeak();
+      if(QBYID[q.id]){ if(ok) mistakes.remove(q.id); else mistakes.add(q.id); }
       $('#h50').disabled=$('#hsk').disabled=true;
       $('#after').innerHTML = `<div class="exp ${ok?'ok':'bad'}"><b>${ic(ok?'check':'x',18)}${ok?'ശരിയാണ്':(k===-1?'സമയം കഴിഞ്ഞു. ':'')+'ശരിയുത്തരം: '+esc(q.options[q.answer])}</b>${esc(q.explain||'')}</div>
         <div class="stack"><button class="btn primary" id="nx">${i+1<qs.length?'അടുത്ത ചോദ്യം':'ഫലം കാണുക'}</button></div>`;
@@ -554,6 +779,8 @@ function quiz(qs, id, title){
     const isBest = saves && (prev==null || pct>prev);
     if(isBest) store.set('best:'+id,pct);
     const misLeft = mistakes.get().length;
+    const isWeekly = id.startsWith('weekly-'), wkKey = isWeekly ? 'weekly:'+id.slice(7) : null;
+    const firstWeekly = isWeekly && store.get(wkKey)==null; if(firstWeekly) store.set(wkKey,pct);
     const msg = pct>=90?'മാഷാ അല്ലാഹ്, മികച്ച പ്രകടനം':pct>=70?'ബാറകല്ലാഹു ഫീക, നല്ല പ്രകടനം':pct>=50?'നന്നായി, ഒന്നുകൂടി ശ്രമിക്കൂ':'ക്ലാസ് ഒന്നുകൂടി കേട്ട് വീണ്ടും ശ്രമിക്കൂ';
     const wrong = log.filter(l=>l.k!==l.q.answer);
     const C = 2*Math.PI*62;
@@ -565,7 +792,8 @@ function quiz(qs, id, title){
         <p class="msg">${msg}</p>
         ${isBest&&prev!=null?`<span class="record">${ic('award',16)}New record</span>`:''}
         <div class="facts"><div><b>${correct}/${qs.length}</b><small>ശരി</small></div><div><b>${score}</b><small>Points</small></div><div><b>${bestStreak}</b><small>മികച്ച തുടർച്ച</small></div></div>
-        ${id==='mis'?`<p class="ctx">തെറ്റുകളുടെ ലിസ്റ്റിൽ ഇനി ${misLeft} ചോദ്യങ്ങൾ</p>`:''}
+        ${id==='mis'?`<p class="ctx">തെറ്റുകളുടെ List-ൽ ഇനി ${misLeft} ചോദ്യങ്ങൾ</p>`:''}
+        ${isWeekly?`<p class="ctx">${firstWeekly?'ഈ ആഴ്ചയിലെ നിങ്ങളുടെ Score രേഖപ്പെടുത്തി. ഗ്രൂപ്പിൽ Share ചെയ്ത് മറ്റുള്ളവരെയും ക്ഷണിക്കൂ.':'ഈ ആഴ്ചയിലെ ആദ്യ ശ്രമത്തിലെ Score ആണ് രേഖപ്പെടുത്തുക: '+store.get(wkKey)+'%'}</p>`:''}
       </section>
       <div class="stack">
         ${wrong.length?`<button class="btn primary" id="rw">${ic('redo',18)}തെറ്റിയ ${wrong.length} ചോദ്യങ്ങൾ വീണ്ടും</button>`:''}
@@ -581,7 +809,7 @@ function quiz(qs, id, title){
     if(wrong.length) $('#rw').onclick=()=>quiz(shuffle(wrong.map(l=>l.q)),id+':retry',title);
     $('#hm').onclick=goHome;
     const cls = D.classes.find(c=>c.id===id.split(':')[0]);
-    $('#sh').onclick=()=>shareScore({title, kicker: cls?cls.kicker:'', name: cls?cls.name:title, pct, correct, total:qs.length, score, bestStreak, msg});
+    $('#sh').onclick=()=>shareScore({title, kicker: isWeekly?weekInfo().label:(cls?cls.kicker:''), name: cls?cls.name:title, pct, correct, total:qs.length, score, bestStreak, msg, weekly:isWeekly});
   }
   show();
 }
@@ -597,13 +825,15 @@ function flash(qs, title){
       <div class="prog"><i style="width:${(i+1)/qs.length*100}%"></i></div>
       <div class="panel flash" id="fc" tabindex="0" role="button">${flipped
         ? `<p class="ans">${esc(q.options[q.answer])}</p>${q.explain?`<p style="margin-top:12px;font-size:.95rem;line-height:1.75;color:var(--muted)">${esc(q.explain)}</p>`:''}`
-        : `${sceneHtml(q)}<p class="qtext">${esc(q.q)}</p><p class="hint">ഉത്തരം കാണാൻ തൊടുക</p>`}</div>
+        : `<p class="qtext">${esc(q.q)}</p><p class="hint">ഉത്തരം കാണാൻ തൊടുക</p>`}</div>
+      <div class="tools" style="justify-content:center">${speakBtn('spk')}</div>
       <div class="stack"><div class="row2">
         <button class="btn secondary" id="pv" ${i===0?'disabled style="opacity:.4"':''}>മുമ്പത്തേത്</button>
         <button class="btn primary" id="nx">${i+1<qs.length?'അടുത്തത്':'പൂർത്തിയായി'}</button>
       </div></div>`;
     const flip=()=>{flipped=!flipped;show();};
-    $('#fc').onclick=flip; $('#fc').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } };
+    $('#fc').onclick=flip;
+    const spk=$('#spk'); if(spk) spk.onclick=()=>speak(flipped ? q.options[q.answer]+'. '+(q.explain||'') : q.q); $('#fc').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } };
     $('#pv').onclick=()=>{if(i>0){i--;flipped=false;show();}};
     $('#nx').onclick=()=>{ if(i+1<qs.length){i++;flipped=false;show();} else goHome(); };
     $('#quit').onclick=goHome;
@@ -691,7 +921,8 @@ async function scoreCard(r){
   return c;
 }
 async function shareScore(r){
-  const text = `${HERO_TITLE} — Quiz\n${r.title}\nഎന്റെ Score: ${r.total}-ൽ ${r.correct} (${r.pct}%) ${starStr(stars(r.pct))}\n\nനിങ്ങളും ശ്രമിക്കൂ: ${SITE}`;
+  const link = r.weekly ? SITE+'#weekly' : SITE;
+  const text = `${HERO_TITLE} — Quiz\n${r.title}${r.weekly?' ('+weekInfo().label+')':''}\nഎന്റെ Score: ${r.total}-ൽ ${r.correct} (${r.pct}%) ${starStr(stars(r.pct))}\n\n${r.weekly?'ഈ ആഴ്ചയിലെ അതേ 10 ചോദ്യങ്ങൾ നിങ്ങളും ശ്രമിക്കൂ':'നിങ്ങളും ശ്രമിക്കൂ'}: ${link}`;
   try{
     const canvas = await scoreCard(r);
     const blob = await new Promise(res=>canvas.toBlob(res,'image/png'));
@@ -701,7 +932,9 @@ async function shareScore(r){
   const a=document.createElement('a'); a.href='https://wa.me/?text='+encodeURIComponent(text); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
 }
 
-home();
+if(location.hash==='#weekly' && !store.get('seenHelp')){ store.set('pendingWeekly',true); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} home(); }
+else if(location.hash==='#weekly'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} home(); startWeekly(); }
+else home();
 </script>
 </body>
 </html>
