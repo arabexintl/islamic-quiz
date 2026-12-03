@@ -36,6 +36,7 @@ Note: mistakes are stored by question position (`class-01#3`), so add new questi
 All content comes **only from the class transcripts** (Ustad's own words, references and examples).
 Per class file, besides `questions`:
 - `notes` – detailed class note: `[{h, p[]}]`; a line starting with `> ` is a quoted saying, `• ` is a list item. Shown as a plain reading page ("ക്ലാസ് നോട്ട്")
+  Each note is also published as a PDF (`notes/<class id>.pdf`, "PDF Download" button). After editing notes run `python3 build.py && python3 scripts/make_pdf.py`.
 - `arabic` – `{ar, ml}`: Arabic phrases quoted in class and their meaning (Arabic → meaning game)
 - `truefalse` – `{s, t, fix}`: statements for the 60-second True/False game
 Shared files: `data/games.json` (`quotes` for "ആര് പറഞ്ഞു?", `orders` for "ക്രമത്തിൽ അടുക്കുക"), `data/glossary.json`.
