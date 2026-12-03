@@ -35,7 +35,7 @@ Note: mistakes are stored by question position (`class-01#3`), so add new questi
 ## Content rules
 All content comes **only from the class transcripts** (Ustad's own words, references and examples).
 Per class file, besides `questions`:
-- `summary` – key points shown before the quiz
+- `notes` – detailed class note: `[{h, p[]}]`; a line starting with `> ` is a quoted saying, `• ` is a list item. Shown as a plain reading page ("ക്ലാസ് നോട്ട്")
 - `arabic` – `{ar, ml}`: Arabic phrases quoted in class and their meaning (Arabic → meaning game)
 - `truefalse` – `{s, t, fix}`: statements for the 60-second True/False game
 Shared files: `data/games.json` (`quotes` for "ആര് പറഞ്ഞു?", `orders` for "ക്രമത്തിൽ അടുക്കുക"), `data/glossary.json`.

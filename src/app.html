@@ -181,6 +181,15 @@ details.panel[open] summary .chev{transform:rotate(90deg)}
 /* ---------- help ---------- */
 .help{background:none;padding:0}
 .help h2{font-family:var(--serif);font-size:1.3rem;margin:22px 0 6px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 8px;margin-bottom:18px}
+.note h2{font-family:'Noto Serif Malayalam',serif;font-size:1.35rem;line-height:1.5;margin-bottom:4px}
+.note section{padding:16px 0;border-top:1px solid var(--line)}
+.note section:first-of-type{margin-top:14px}
+.note h3{font-family:'Noto Serif Malayalam',serif;font-size:1.06rem;line-height:1.55;color:var(--accent);margin-bottom:8px}
+.note p{font-size:.95rem;line-height:1.9;margin:0 0 10px}
+.note ul{margin:0 0 10px;padding-inline-start:20px}
+.note li{font-size:.95rem;line-height:1.85;margin-bottom:4px}
+.note blockquote{margin:6px 0 12px;padding:10px 14px;border-inline-start:3px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0;font-size:.93rem;line-height:1.85}
 .hl{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.93rem;line-height:1.65}
 .hl .ic{color:var(--accent);margin-top:2px}
 
@@ -276,7 +285,6 @@ const I = {
   half:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/>',
   cards:'<rect x="3.5" y="7" width="13" height="13" rx="2"/><path d="M7.5 4h11a2 2 0 0 1 2 2v11"/>',
   quiz:'<path d="M9 11.5l2.5 2.5L20 5.5"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
-  sound:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
   moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   order:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5l1.5-1v5M3.5 13.5c.3-1 2.5-1 2.5.3 0 .9-2.5 1.7-2.5 2.7H6"/>',
   tf:'<path d="M4 12.5 7.5 16 13 9"/><path d="M15 9l5 5M20 9l-5 5"/>',
@@ -371,9 +379,8 @@ function help(){
     ['clock','Challenge mode-ൽ (Settings) ഓരോ ചോദ്യത്തിനും 25 seconds; വേഗത്തിന് അധിക Points.'],
     ['chat','Quiz കഴിഞ്ഞ് Score card WhatsApp group-ൽ Share ചെയ്യാം.'],
     ['trophy','Weekly Challenge: ഓരോ ആഴ്ചയും എല്ലാവർക്കും ഒരേ 10 ചോദ്യങ്ങൾ. ആദ്യ ശ്രമത്തിലെ Score രേഖപ്പെടുത്തും; ഗ്രൂപ്പിൽ Share ചെയ്ത് താരതമ്യം ചെയ്യാം.'],
-    ['list','ഓരോ ദർസിന്റെയും സംഗ്രഹം: ദർസ് തൊട്ടാൽ "സംഗ്രഹം വായിക്കുക".'],
+    ['list','ഓരോ ദർസിന്റെയും വിശദമായ നോട്ട്: ദർസ് തൊട്ടാൽ "ക്ലാസ് നോട്ട്".'],
     ['arabic','കളികൾ: അറബി → അർത്ഥം, ആര് പറഞ്ഞു?, ക്രമത്തിൽ അടുക്കുക, ശരി / തെറ്റ്.'],
-    ['sound','"കേൾക്കുക" തൊട്ടാൽ ചോദ്യം ഉറക്കെ വായിക്കും (ഫോണിൽ മലയാളം ശബ്ദം ഉണ്ടെങ്കിൽ).'],
     ['moon','Dark mode: Settings-ൽ.'],
   ];
   app.innerHTML = `${bar('എങ്ങനെ കളിക്കാം','')}
@@ -410,7 +417,7 @@ function classSheet(i){
     <div class="meta">${starsHtml(s,16)}<span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>Best score ${b}%</span>`:''}</div>
     <div class="stack"><button class="btn primary" id="sq">${ic('quiz',18)}Quiz തുടങ്ങുക</button>
     <button class="btn secondary" id="sf">${ic('cards',18)}Flashcards</button>
-    ${c.summary?`<button class="btn secondary" id="ss">${ic('list',18)}സംഗ്രഹം വായിക്കുക</button>`:''}</div>`, (m,close)=>{
+    ${c.notes?`<button class="btn secondary" id="ss">${ic('list',18)}ക്ലാസ് നോട്ട്</button>`:''}</div>`, (m,close)=>{
     const ss=m.querySelector('#ss'); if(ss) ss.onclick=()=>{ close(); summary(i); };
     m.querySelector('#sq').onclick=()=>{ close(); quiz(shuffle(c.questions), c.id, c.title); };
     m.querySelector('#sf').onclick=()=>{ close(); flash(shuffle(c.questions), c.title); };
@@ -418,18 +425,6 @@ function classSheet(i){
 }
 
 /* ---------- read aloud (Malayalam text-to-speech) ---------- */
-const canSpeak = 'speechSynthesis' in window;
-function speak(text){
-  if(!canSpeak){ pop('ഈ ഫോണിൽ ഈ സൗകര്യം ലഭ്യമല്ല'); return; }
-  speechSynthesis.cancel();
-  const vs = speechSynthesis.getVoices(), v = vs.find(x=>/^ml/i.test(x.lang));
-  if(vs.length && !v){ pop('ഈ ഫോണിൽ മലയാളം ശബ്ദം ഇല്ല. ഫോണിന്റെ Text-to-speech Settings-ൽ മലയാളം ചേർക്കാം.'); return; }
-  const u = new SpeechSynthesisUtterance(text.replace(/ﷺ/g,' സ്വല്ലല്ലാഹു അലൈഹി വസല്ലം ').replace(/\(റ\)/g,' റളിയല്ലാഹു അൻഹു ').replace(/\(റഹി\)/g,' റഹിമഹുല്ലാഹ് '));
-  u.lang='ml-IN'; if(v) u.voice=v; u.rate=.92;
-  speechSynthesis.speak(u);
-}
-function stopSpeak(){ try{ if(canSpeak) speechSynthesis.cancel(); }catch(e){} }
-const speakBtn = id => canSpeak ? `<button class="tool" id="${id}" aria-label="ഉറക്കെ വായിക്കുക">${ic('sound',15)}കേൾക്കുക</button>` : '';
 
 /* ---------- dark mode ---------- */
 let dark = store.get('dark') === true;
@@ -454,18 +449,28 @@ function weekInfo(){
 function weeklyQs(){ const w=weekInfo(); return seededShuffle(ALLQ, rng(hashStr(w.key))).slice(0,10); }
 function startWeekly(){ const w=weekInfo(); quiz(weeklyQs(), 'weekly-'+w.key, 'Weekly Challenge'); }
 
-/* ---------- class summary ---------- */
+/* ---------- class notes (plain reading) ---------- */
+function noteLine(t){
+  if(t.startsWith('> ')) return `<blockquote>${esc(t.slice(2))}</blockquote>`;
+  if(t.startsWith('• ')) return `<li>${esc(t.slice(2))}</li>`;
+  return `<p>${esc(t)}</p>`;
+}
 function summary(i){
-  clearPop(); top0(); enter(); stopSpeak();
+  clearPop(); top0(); enter();
   const c=D.classes[i];
-  app.innerHTML = `${bar(c.title,'സംഗ്രഹം')}
-    <div class="help"><h2>${esc(c.name)}</h2><p class="kick">ഈ ദർസിലെ പ്രധാന പാഠങ്ങൾ</p>
-    ${(c.summary||[]).map((t,k)=>`<div class="hl"><span class="lead" style="width:28px;height:28px;border-radius:8px;font-size:.8rem">${k+1}</span><span>${esc(t)}</span></div>`).join('')}</div>
-    <div class="stack"><button class="btn primary" id="sq">${ic('quiz',18)}Quiz തുടങ്ങുക</button>
-    ${canSpeak?`<button class="btn secondary" id="sp">${ic('sound',18)}ഉറക്കെ കേൾക്കുക</button>`:''}</div>`;
-  $('#quit').onclick=()=>{ stopSpeak(); goHome(); };
-  $('#sq').onclick=()=>{ stopSpeak(); quiz(shuffle(c.questions), c.id, c.title); };
-  const sp=$('#sp'); if(sp) sp.onclick=()=>speak((c.summary||[]).join('. '));
+  const body=(c.notes||[]).map(sec=>{
+    let h='', inList=false;
+    for(const t of sec.p){ const li=t.startsWith('• ');
+      if(li&&!inList){h+='<ul>';inList=true;} if(!li&&inList){h+='</ul>';inList=false;}
+      h+=noteLine(t); }
+    if(inList) h+='</ul>';
+    return `<section><h3>${esc(sec.h)}</h3>${h}</section>`;
+  }).join('');
+  app.innerHTML = `${bar(c.title,'ക്ലാസ് നോട്ട്')}
+    <article class="note"><h2>${esc(c.name)}</h2><p class="kick">${esc(c.kicker||'')}</p>${body}</article>
+    <div class="stack"><button class="btn primary" id="sq">${ic('quiz',18)}ഈ ദർസിന്റെ Quiz തുടങ്ങുക</button></div>`;
+  $('#quit').onclick=goHome;
+  $('#sq').onclick=()=>quiz(shuffle(c.questions), c.id, c.title);
 }
 
 /* ---------- glossary ---------- */
@@ -493,17 +498,17 @@ function arabicQs(){
   const all=D.classes.flatMap(c=>(c.arabic||[]).map(a=>({...a, cls:c.title})));
   const meanings=all.map(a=>a.ml);
   return shuffle(all).slice(0,10).map((a,k)=>({ id:'ar:'+k, ar:true, q:a.ar, cls:a.cls,
-    options:[a.ml, ...pickOthers(meanings,a.ml,3)], answer:0, explain:a.ml }));
+    options:[a.ml, ...pickOthers(meanings,a.ml,3)], answer:0, explain:a.ml+(a.src?' — '+a.src:'') }));
 }
 function quoteQs(){
   const all=D.games.quotes, who=[...new Set(all.map(x=>x.who))];
-  return shuffle(all).slice(0,10).map((x,k)=>({ id:'qt:'+k, q:'“'+x.q+'”\nഇത് ആരുടെ വാക്കാണ്?',
+  return shuffle(all).slice(0,10).map((x,k)=>({ id:'qt:'+k, q:(x.ctx?x.ctx+'\n\n':'')+'“'+x.q+'”\n\nഇത് ആരുടെ വാക്കാണ്?',
     options:[x.who, ...pickOthers(who,x.who,3)], answer:0, explain:x.who+(x.note?': '+x.note:'') }));
 }
 
 /* ---------- true / false, 60 seconds ---------- */
 function trueFalse(){
-  clearPop(); top0(); enter(); stopSpeak();
+  clearPop(); top0(); enter();
   const pool=shuffle(D.classes.flatMap(c=>c.truefalse||[]));
   let i=0, right=0, done=false; const log=[]; const T=60, t0=Date.now();
   guard=()=>!done && log.length>0;
@@ -512,11 +517,10 @@ function trueFalse(){
     <div class="panel flash tf" id="card"><p class="qtext" id="st"></p></div>
     <div class="row2" style="margin-top:16px">
       <button class="btn tfb ok" id="bt">${ic('check',20)}ശരി</button>
-      <button class="btn tfb bad" id="bf">${ic('x',20)}തെറ്റ്</button></div>
-    <div class="tools" style="justify-content:center">${speakBtn('spk')}</div>`;
+      <button class="btn tfb bad" id="bf">${ic('x',20)}തെറ്റ്</button></div>`;
   const show=()=>{ $('#st').textContent=pool[i].s; $('#card').className='panel flash tf'; };
   const finish=()=>{
-    if(done) return; done=true; guard=null; clearInterval(window._t); stopSpeak(); top0();
+    if(done) return; done=true; guard=null; clearInterval(window._t); top0();
     const wrong=log.filter(l=>!l.ok), prev=store.get('best:tf'); if(prev==null||right>prev) store.set('best:tf',right);
     app.innerHTML = `${bar('ശരി / തെറ്റ്','ഫലം')}
       <section class="panel result"><div class="ring"><span>${right}</span></div>
@@ -536,7 +540,6 @@ function trueFalse(){
     setTimeout(()=>{ if(!done){ const x=$('.tfx'); if(x) x.remove(); $('#bt').disabled=$('#bf').disabled=false; show(); } },wait);
   };
   $('#bt').onclick=()=>answer(true); $('#bf').onclick=()=>answer(false);
-  const sp=$('#spk'); if(sp) sp.onclick=()=>speak(pool[i].s);
   $('#quit').onclick=goHome;
   show(); clearInterval(window._t);
   window._t=setInterval(()=>{ const left=1-(Date.now()-t0)/(T*1000); const tm=$('#tm'); if(tm) tm.style.width=Math.max(0,left*100)+'%'; if(left<=0) finish(); },200);
@@ -544,7 +547,7 @@ function trueFalse(){
 
 /* ---------- put in order ---------- */
 function orderGame(lastTitle){
-  clearPop(); top0(); enter(); stopSpeak();
+  clearPop(); top0(); enter();
   const sets=D.games.orders.filter(s=>s.title!==lastTitle), set=sets[Math.floor(Math.random()*sets.length)];
   let items=set.items.map((x,k)=>({...x,k}));
   if(items.length>5){ const keep=shuffle(items.map(x=>x.k)).slice(0,5).sort((a,b)=>a-b); items=items.filter(x=>keep.includes(x.k)); }
@@ -582,7 +585,7 @@ function orderGame(lastTitle){
 
 /* ---------- home ---------- */
 function home(){
-  clearInterval(window._t); clearPop(); stopSpeak(); guard=null; const md=$('#modal'); if(md) md.remove();
+  clearInterval(window._t); clearPop(); guard=null; const md=$('#modal'); if(md) md.remove();
   if(!store.get('seenHelp')) return help();
   const ds = dayState(), doneToday = ds.last===dayKey();
   const mis = mistakes.get(), ts = totalStars(), maxS = D.classes.length*3;
@@ -679,10 +682,8 @@ function daily(){
     ${sceneHtml(q)}
     <p class="qtext">${esc(q.q)}</p>
     <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
-    <div class="tools">${speakBtn('spk')}</div>
     <div id="after"></div>`;
   $('#quit').onclick=goHome;
-  const spk=$('#spk'); if(spk) spk.onclick=()=>speak(q.q+'. '+order.map((k,j)=>'ABCD'[j]+'. '+q.options[k]).join('. '));
   function show(k){
     app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; const bk=+b.dataset.k;
       if(bk===q.answer) b.classList.add('ok'); else if(bk===k) b.classList.add('bad'); });
@@ -722,13 +723,12 @@ function quiz(qs, id, title){
       ${sceneHtml(q)}
       ${q.ar?`<p class="qtext artext" lang="ar" dir="rtl">${esc(q.q)}</p><p class="kick">ഈ വാക്യത്തിന്റെ അർത്ഥം എന്ത്?</p>`:`<p class="qtext" style="white-space:pre-line">${esc(q.q)}</p>`}
       <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
-      <div class="tools">${q.ar?'':speakBtn('spk')}
+      <div class="tools">
         <button class="tool" id="h50" ${used5050?'disabled':''}>${ic('half',15)}50:50</button>
         <button class="tool" id="hsk" ${usedSkip||i===qs.length-1?'disabled':''}>${ic('skip',15)}ഒഴിവാക്കുക</button>
       </div>
       <div id="after"></div>`;
     $('#quit').onclick=goHome;
-    const spk=$('#spk'); if(spk) spk.onclick=()=>speak(q.q+'. '+order.map((k,j)=>'ABCD'[j]+'. '+q.options[k]).join('. '));
     const t0 = Date.now(); const tm=$('#tm');
     clearInterval(window._t);
     if(challenge) window._t = setInterval(()=>{
@@ -751,7 +751,7 @@ function quiz(qs, id, title){
         score+=pts; pop('+'+pts+(streak>=3?'  ·  തുടർച്ചയായി '+streak:''));
       } else { streak=0; if(k===-1) pop('സമയം കഴിഞ്ഞു'); }
       log.push({q,k});
-      stopSpeak();
+     
       if(QBYID[q.id]){ if(ok) mistakes.remove(q.id); else mistakes.add(q.id); }
       $('#h50').disabled=$('#hsk').disabled=true;
       $('#after').innerHTML = `<div class="exp ${ok?'ok':'bad'}"><b>${ic(ok?'check':'x',18)}${ok?'ശരിയാണ്':(k===-1?'സമയം കഴിഞ്ഞു. ':'')+'ശരിയുത്തരം: '+esc(q.options[q.answer])}</b>${esc(q.explain||'')}</div>
@@ -826,14 +826,12 @@ function flash(qs, title){
       <div class="panel flash" id="fc" tabindex="0" role="button">${flipped
         ? `<p class="ans">${esc(q.options[q.answer])}</p>${q.explain?`<p style="margin-top:12px;font-size:.95rem;line-height:1.75;color:var(--muted)">${esc(q.explain)}</p>`:''}`
         : `<p class="qtext">${esc(q.q)}</p><p class="hint">ഉത്തരം കാണാൻ തൊടുക</p>`}</div>
-      <div class="tools" style="justify-content:center">${speakBtn('spk')}</div>
       <div class="stack"><div class="row2">
         <button class="btn secondary" id="pv" ${i===0?'disabled style="opacity:.4"':''}>മുമ്പത്തേത്</button>
         <button class="btn primary" id="nx">${i+1<qs.length?'അടുത്തത്':'പൂർത്തിയായി'}</button>
       </div></div>`;
     const flip=()=>{flipped=!flipped;show();};
-    $('#fc').onclick=flip;
-    const spk=$('#spk'); if(spk) spk.onclick=()=>speak(flipped ? q.options[q.answer]+'. '+(q.explain||'') : q.q); $('#fc').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } };
+    $('#fc').onclick=flip; $('#fc').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } };
     $('#pv').onclick=()=>{if(i>0){i--;flipped=false;show();}};
     $('#nx').onclick=()=>{ if(i+1<qs.length){i++;flipped=false;show();} else goHome(); };
     $('#quit').onclick=goHome;
