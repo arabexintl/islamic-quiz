@@ -44,3 +44,6 @@ Shared files: `data/games.json` (`quotes` for "ആര് പറഞ്ഞു?", `
 ## Weekly Challenge
 Same 10 questions for everyone in a week (Monday–Sunday), picked by a seed from the week's date.
 Link straight to it with `#weekly`. The first attempt's score is the one recorded.
+
+## Weekly live class card
+`data/meta.json` → `live`: weekday (4 = Thursday), time (IST, 24h), `anchor` (a known class date and its number; later class numbers are counted by week), where, note, WhatsApp number. The home screen shows "അടുത്ത ക്ലാസ്" with the day/time, "Live · ഇപ്പോൾ നടക്കുന്നു" during the class (90 min), and a WhatsApp join button. Times are computed in IST whatever the phone's time zone. If a week is skipped, update `anchor`.

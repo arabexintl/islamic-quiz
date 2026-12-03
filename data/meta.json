@@ -3,5 +3,18 @@
   "subtitle": "മുജാഹിദ് അൽ ഹികമിയുടെ ക്ലാസ് പരമ്പര",
   "credit": "ക്ലാസുകൾ: മുജാഹിദ് അൽ ഹികമി",
   "url": "https://arabexinternational.com/islamic-quiz/",
-  "brand": "മുജാഹിദ് അൽ ഹികമി ക്ലാസുകൾ"
+  "brand": "മുജാഹിദ് അൽ ഹികമി ക്ലാസുകൾ",
+  "live": {
+    "teacher": "മുജാഹിദ് അൽ ഹികമി",
+    "weekday": 4,
+    "time": "20:00",
+    "anchor": {
+      "date": "2026-12-03",
+      "n": 3
+    },
+    "where": "Zoom",
+    "note": "Recorded ക്ലാസുകൾ ലഭ്യമാണ്",
+    "whatsapp": "916238313110",
+    "phone": "+91 62383 13110"
+  }
 }

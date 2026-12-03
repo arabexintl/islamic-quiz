@@ -94,6 +94,16 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9DB4DC;outline-
 .pill.flame{background:var(--goldbg);color:var(--gold);display:flex;gap:3px;align-items:center}
 .row.off{cursor:default;opacity:.55}
 .soon{color:var(--faint);font-size:.85rem;padding:12px 0 0}
+
+.live{margin:18px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.live.on{border-color:var(--gold);background:var(--goldbg)}
+.live .lk{font-size:.78rem;font-weight:600;color:var(--gold);display:flex;align-items:center;gap:6px}
+.live .dot{width:8px;height:8px;border-radius:50%;background:#D92D20;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.live .dot{animation:none}}
+.live h3{font-size:1.02rem;margin:4px 0 2px;color:var(--ink)}
+.live .lm{font-size:.82rem;color:var(--muted)}
+.live .join{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;background:#1F7A4D;color:#fff;font-weight:600;font-size:.9rem;text-decoration:none}
 footer{color:var(--faint);text-align:center;font-size:.78rem;margin-top:36px;line-height:1.7}
 .madeby{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.8rem;color:var(--muted)}
 .madeby a{color:var(--gold);font-weight:600;text-decoration:none;margin-inline-start:4px}
@@ -589,6 +599,33 @@ function orderGame(lastTitle){
 }
 
 /* ---------- home ---------- */
+/* ---------- weekly live class (all times in IST) ---------- */
+function liveInfo(){
+  const L=D.live; if(!L) return null;
+  const IST=5.5*3600e3, now=new Date(Date.now()+IST);           // "now" read as IST wall clock via UTC getters
+  const [hh,mm]=L.time.split(':').map(Number);
+  const a=new Date(L.anchor.date+'T00:00:00Z');                    // anchor Thursday (IST date)
+  const day=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+  const mins=now.getUTCHours()*60+now.getUTCMinutes(), start=hh*60+mm;
+  let add=(L.weekday-day.getUTCDay()+7)%7;
+  if(add===0 && mins>start+90) add=7;                              // today's class is over: next week
+  const next=new Date(day.getTime()+add*864e5);
+  const n=L.anchor.n+Math.round((next-a)/(7*864e5));
+  const live=add===0 && mins>=start && mins<=start+90;
+  const t12=`${((hh+11)%12)+1}:${String(mm).padStart(2,'0')} ${hh<12?'AM':'PM'}`;
+  const when= live?'ഇപ്പോൾ നടക്കുന്നു': add===0?`ഇന്ന് രാത്രി ${t12}`: add===1?`നാളെ രാത്രി ${t12}`: `വ്യാഴാഴ്ച രാത്രി ${t12}`;
+  return {n, when, live, today:add===0, L};
+}
+function liveCard(){
+  const x=liveInfo(); if(!x||x.n<1) return '';
+  const msg=encodeURIComponent(`അസ്സലാമു അലൈക്കും. "${D.title}" കോഴ്‌സിൽ ജോയിൻ ചെയ്യാൻ താൽപര്യമുണ്ട്.`);
+  return `<section class="live${x.today?' on':''}">
+    <p class="lk">${x.live?'<i class="dot"></i>Live · ':'അടുത്ത ക്ലാസ് · '}${esc(x.when)} (IST)</p>
+    <h3>ദർസ് ${x.n} · ${esc(x.L.where)}</h3>
+    <p class="lm">എല്ലാ വ്യാഴാഴ്ചയും · ${esc(x.L.note)}</p>
+    <a class="join" href="https://wa.me/${x.L.whatsapp}?text=${msg}" target="_blank" rel="noopener">${ic('chat',17)}കോഴ്‌സിൽ ജോയിൻ ചെയ്യാൻ WhatsApp</a>
+  </section>`;
+}
 function home(){
   clearInterval(window._t); clearPop(); guard=null; const md=$('#modal'); if(md) md.remove();
   if(!store.get('seenHelp')) return help();
@@ -610,6 +647,8 @@ function home(){
     <p class="ar" lang="ar">أبو بكر الصديق رضي الله عنه</p>
     <div class="overall"><span>${D.classes.length} ദർസുകൾ</span><span class="track"><i style="width:${ts/maxS*100}%"></i></span><span>${ts}/${maxS} ${ic('star',13,true).replace('class="ic"','class="ic" style="display:inline;color:var(--gold);vertical-align:-1px"')}</span></div>
   </section>
+
+  ${liveCard()}
 
   <section class="hero">
     <p class="hk">${nb==null?'അടുത്തത്':'തുടരുക'} · ${esc(nc.kicker)}</p>
