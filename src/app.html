@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light only">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,12 +62,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9DB4DC;outline-
 
 /* ---------- continue card (the one bold block) ---------- */
 .hero{margin-top:22px;border-radius:20px;background:var(--accent);color:#fff;padding:20px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23E4C886' stroke-width='3'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Crect x='22' y='22' width='56' height='56' transform='rotate(45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='12'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.hero::after{content:"";pointer-events:none;position:absolute;right:-40px;top:-40px;width:180px;height:180px;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23E4C886' stroke-width='3'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Crect x='22' y='22' width='56' height='56' transform='rotate(45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='12'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .hero .hk{font-size:.8rem;color:#C9D4EA}
 .hero h2{font-family:var(--serif);font-size:1.2rem;font-weight:700;line-height:1.45;margin-top:2px;position:relative}
 .hero .hm{font-size:.82rem;color:#C9D4EA;margin-top:6px;display:flex;align-items:center;gap:8px}
 .hero .strs{color:var(--leaf)}
-.hero .go{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:12px;background:#fff;color:var(--accent);font-weight:700;position:relative}
+.hero .go{z-index:1;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:12px;background:#fff;color:var(--accent);font-weight:700;position:relative}
 
 /* ---------- lists ---------- */
 .sec{margin-top:30px}
@@ -230,6 +231,7 @@ function askLeave(onLeave){
 }
 function enter(){ try{ if(!(history.state&&history.state.inApp)) history.pushState({inApp:1},''); }catch(e){} }
 function goHome(){ if(guard&&guard()) return askLeave(goHome); guard=null; try{ if(history.state&&history.state.inApp){ history.back(); return; } }catch(e){} home(); }
+addEventListener('keydown', e=>{ if(e.key==='Escape'){ const m=$('#modal'); if(m){ const st=m.querySelector('#stay'); st?st.click():m.remove(); } } });
 addEventListener('popstate', ()=>{
   if(guard&&guard()){ try{ history.pushState({inApp:1},''); }catch(e){} askLeave(()=>{ history.back(); }); return; }
   guard=null; home();
@@ -286,7 +288,8 @@ function level(){
 }
 const dayKey = (d=new Date()) => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const yesterdayKey = () => { const d=new Date(); d.setDate(d.getDate()-1); return dayKey(d); };
-function dailyQ(){ let h=0; for(const ch of dayKey()) h=(h*31+ch.charCodeAt(0))>>>0; return ALLQ[h%ALLQ.length]; }
+function dailyQ(){ const s=store.get('daily'); if(s&&s.last===dayKey()&&s.qid&&QBYID[s.qid]) return QBYID[s.qid];
+  let h=0; for(const ch of dayKey()) h=(h*31+ch.charCodeAt(0))>>>0; return ALLQ[h%ALLQ.length]; }
 function dayState(){
   const s = store.get('daily')||{last:null,streak:0,best:0};
   if(s.last!==dayKey() && s.last!==yesterdayKey()) s.streak=0;
@@ -471,7 +474,7 @@ function daily(){
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     const k=+b.dataset.k, s=dayState();
     s.streak = s.last===yesterdayKey()||s.streak===0 ? s.streak+1 : 1;
-    s.best = Math.max(s.best||0, s.streak); s.last = dayKey(); s.todayAns = k;
+    s.best = Math.max(s.best||0, s.streak); s.last = dayKey(); s.todayAns = k; s.qid = q.id;
     store.set('daily', s);
     if(k===q.answer) mistakes.remove(q.id); else mistakes.add(q.id);
     show(k);
@@ -695,7 +698,7 @@ async function shareScore(r){
     const file = new File([blob],'score.png',{type:'image/png'});
     if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], text}); return; }
   }catch(e){ if(e && e.name==='AbortError') return; }
-  location.href = 'https://wa.me/?text='+encodeURIComponent(text);
+  const a=document.createElement('a'); a.href='https://wa.me/?text='+encodeURIComponent(text); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
 }
 
 home();
