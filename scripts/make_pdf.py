@@ -2,20 +2,23 @@
 Run after build.py:  python3 scripts/make_pdf.py   (needs: pip install playwright; playwright install chromium)"""
 import json, glob, html, os
 from playwright.sync_api import sync_playwright
+import base64 as _b64
+_AMIRI = _b64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts','Amiri-Regular.ttf'),'rb').read()).decode()
+ARFACE = "@font-face{font-family:'ArabicLocal';src:url(data:font/ttf;base64,%s) format('truetype');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}" % _AMIRI
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 meta = json.load(open(f'{ROOT}/data/meta.json'))
 os.makedirs(f'{ROOT}/notes', exist_ok=True)
 E = html.escape
-CSS = """
+CSS = ARFACE + """
 @page{size:A4;margin:18mm 17mm 20mm}
 *{box-sizing:border-box}
-body{font-family:'Noto Sans Malayalam',sans-serif;color:#1A2030;font-size:11.5pt;line-height:1.85;margin:0}
+body{font-family:'Noto Sans Malayalam','ArabicLocal',sans-serif;color:#1A2030;font-size:11.5pt;line-height:1.85;margin:0}
 header{border-bottom:2px solid #1E3A6E;padding-bottom:10pt;margin-bottom:6pt}
 .brand{font-size:9pt;color:#667085}
-h1{font-family:'Noto Serif Malayalam',serif;font-size:19pt;line-height:1.45;color:#1E3A6E;margin:4pt 0 2pt}
+h1{font-family:'Noto Serif Malayalam','ArabicLocal',serif;font-size:19pt;line-height:1.45;color:#1E3A6E;margin:4pt 0 2pt}
 .kick{font-size:10pt;color:#B08A3A;font-weight:600}
 section{padding-top:12pt;break-inside:auto}
-h2{font-family:'Noto Serif Malayalam',serif;font-size:13.5pt;line-height:1.5;color:#1E3A6E;margin:0 0 5pt;break-after:avoid}
+h2{font-family:'Noto Serif Malayalam','ArabicLocal',serif;font-size:13.5pt;line-height:1.5;color:#1E3A6E;margin:0 0 5pt;break-after:avoid}
 p{margin:0 0 7pt}
 ul{margin:0 0 7pt;padding-left:16pt}
 li{margin-bottom:3pt}
