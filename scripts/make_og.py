@@ -1,4 +1,4 @@
-"""Render the link-preview image og-v2.png (1200x630). Run: python3 scripts/make_og.py"""
+"""Render the link-preview image og-v3.png (1200x630). Run: python3 scripts/make_og.py"""
 import os
 from playwright.sync_api import sync_playwright
 import base64 as _b64
@@ -17,7 +17,8 @@ body{{width:1200px;height:630px;background:#1E3A6E;font-family:'Noto Sans Malaya
 .wrap{{position:absolute;inset:0;padding:70px 90px;display:flex;flex-direction:column;justify-content:center}}
 .brand{{display:flex;align-items:center;gap:14px;font-size:27px;font-weight:600;color:#E4C886}}
 .ar{{font-family:'ArabicLocal',serif;font-size:58px;color:#E4C886;line-height:1.5;margin-top:26px;direction:rtl;text-align:left}}
-h1{{font-family:'Noto Serif Malayalam','ArabicLocal',serif;font-size:76px;line-height:1.3;font-weight:700;letter-spacing:-.5px}}
+h1{{white-space:nowrap;font-family:'Noto Serif Malayalam','ArabicLocal',serif;font-size:70px;line-height:1.3;font-weight:700;letter-spacing:-.5px}}
+.rad{{font-family:'ArabicLocal';font-weight:400;font-size:.5em;color:#E4C886;vertical-align:.35em;margin-inline-start:.15em;white-space:nowrap}}
 .saw{{font-family:'ArabicLocal';font-weight:400;font-size:.9em}}
 .rule{{width:120px;height:3px;background:#B08A3A;margin:34px 0 28px}}
 .feat{{font-size:30px;font-weight:500;color:#D8E0EE}}
@@ -28,7 +29,7 @@ h1{{font-family:'Noto Serif Malayalam','ArabicLocal',serif;font-size:76px;line-h
 <div class="wrap">
  <div class="brand">{star.format(s=34,w=1.8)}മുജാഹിദ് അൽ ഹികമി ക്ലാസുകൾ</div>
  <p class="ar">أبو بكر الصديق رضي الله عنه</p>
- <h1>നബി <span class="saw">ﷺ</span> യുടെ അബൂബക്ർ (റ)</h1>
+ <h1>നബി <span class="saw">ﷺ</span> യുടെ അബൂബക്ർ <span class="rad">رضي الله عنه</span></h1>
  <div class="rule"></div>
  <p class="feat"><b>Quiz</b> · ക്ലാസ് നോട്ട് · കളികൾ · Weekly Challenge</p>
 </div>
@@ -37,5 +38,5 @@ h1{{font-family:'Noto Serif Malayalam','ArabicLocal',serif;font-size:76px;line-h
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width':1200,'height':630})
     pg.set_content(HTML, wait_until='networkidle'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(300)
-    pg.screenshot(path=f'{ROOT}/og-v2.png'); b.close()
-print('og-v2.png')
+    pg.screenshot(path=f'{ROOT}/og-v3.png'); b.close()
+print('og-v3.png')
