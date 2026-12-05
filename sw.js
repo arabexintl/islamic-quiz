@@ -1,6 +1,6 @@
 // App shell: network-first, so students get new classes as soon as they are online; cached copy when offline.
 // Google Fonts: cache-first, so the Malayalam/Arabic fonts also work offline after the first visit.
-const CACHE = 'abq-v11';
+const CACHE = 'abq-v12';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });

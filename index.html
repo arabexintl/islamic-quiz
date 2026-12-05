@@ -97,6 +97,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9DB4DC;outline-
 .row.off{cursor:default;opacity:.55}
 .soon{color:var(--faint);font-size:.85rem;padding:12px 0 0}
 
+.nm{width:100%;font:inherit;font-size:1.05rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:6px 0 14px}
+.dlg .sub{color:var(--muted);font-size:.88rem;line-height:1.7;margin:4px 0 10px}
+.nm:focus{outline:none;border-color:var(--accent)}
 .live{margin:18px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
 .live.on{border-color:var(--gold);background:var(--goldbg)}
 .live .lk{font-size:.78rem;font-weight:600;color:var(--gold);display:flex;align-items:center;gap:6px}
@@ -289,6 +292,7 @@ const I = {
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   type:'<path d="M4 7V5h10v2M9 5v14M7 19h4M14 13v-1.5h7V13M17.5 11.5V19M16 19h3"/>',
   help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.3"/>',
+  user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5"/>',
   dl:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>',
   x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
   check:'<path d="M5 12.5 10 17.5l9-10"/>',
@@ -398,11 +402,27 @@ function help(){
     first?home():goHome(); };
   $('#ok').onclick=done; $('#quit').onclick=done;
 }
+function askName(then, edit=false){
+  const cur=store.get('name')||'';
+  sheet(`<h2>${edit?'നിങ്ങളുടെ പേര്':'Score card-ൽ പേര് ചേർക്കട്ടേ?'}</h2>
+    <p class="sub">Score card-ൽ നിങ്ങളുടെ പേര് വരും. ഈ ഫോണിൽ മാത്രം സൂക്ഷിക്കും; Settings-ൽ മാറ്റാം.</p>
+    <input class="nm" id="nm" type="text" maxlength="40" autocomplete="name" placeholder="പേര്" value="${esc(cur)}">
+    <div class="stack"><button class="btn primary" id="nmok">${edit?'Save':'Save ചെയ്ത് Share'}</button>
+    <button class="btn secondary" id="nmno">${edit?(cur?'പേര് ഒഴിവാക്കുക':'വേണ്ട'):'പേര് ഇല്ലാതെ Share'}</button></div>`,
+  (m,close)=>{
+    const inp=m.querySelector('#nm'); setTimeout(()=>inp.focus(),50);
+    const done=v=>{ store.set('nameAsked',true); store.set('name',v); close(); then&&then(); };
+    m.querySelector('#nmok').onclick=()=>done(inp.value.replace(/\s+/g,' ').trim());
+    inp.onkeydown=e=>{ if(e.key==='Enter') m.querySelector('#nmok').click(); };
+    m.querySelector('#nmno').onclick=()=>done(edit&&!cur?cur:'');
+  });
+}
 function settings(){
   const render=()=>`<h2>Settings</h2>
     <button class="set ${challenge?'on':''}" id="ch" role="switch" aria-checked="${challenge}">${ic('clock')}
       <span><b>Challenge mode</b><small>${challenge?'ഓരോ ചോദ്യത്തിനും 25 seconds, വേഗത്തിന് bonus':'Off: സമയപരിധിയില്ലാതെ വായിക്കാം'}</small></span><span class="sw"></span></button>
     <button class="set ${dark?'on':''}" id="dk" role="switch" aria-checked="${dark}">${ic('moon')}<span><b>Dark mode</b><small>രാത്രി വായിക്കാൻ</small></span><span class="sw"></span></button>
+    <button class="set" id="nmset">${ic('user')}<span><b>പേര്</b><small>Score card-ൽ വരും</small></span><span class="val">${esc(store.get('name')||'ചേർത്തിട്ടില്ല')}</span></button>
     <button class="set" id="fs">${ic('type')}<span><b>അക്ഷര വലിപ്പം</b></span><span class="val">${SIZE_NAMES[sizeIdx]}</span></button>
     ${isStandalone()?'':`<button class="set" id="inst">${ic('dl')}<span><b>ഫോണിൽ Install ചെയ്യുക</b><small>App പോലെ തുറക്കാം, Offline-ലും</small></span>${chev()}</button>`}
     <button class="set" id="hp">${ic('help')}<span><b>എങ്ങനെ കളിക്കാം</b></span>${chev()}</button>`;
@@ -413,6 +433,7 @@ function settings(){
       m.querySelector('#fs').onclick=()=>{ sizeIdx=(sizeIdx+1)%SIZES.length; store.set('size',sizeIdx); applySize(); m.firstElementChild.innerHTML=render(); wire(); };
       const ib=m.querySelector('#inst'); if(ib) ib.onclick=()=>{ close(); install(); };
       m.querySelector('#hp').onclick=()=>{ close(); help(); };
+      m.querySelector('#nmset').onclick=()=>{ close(); askName(settings, true); };
     };
     wire();
   });
@@ -917,9 +938,11 @@ async function scoreCard(r){
   // class name (1–2 lines), then everything below flows from it
   x.fillStyle=INK; x.font='700 38px '+SERIF;
   const nl=wrapLines(x,r.name||r.title,W-200,2), off=(2-nl.length)*26;   // keep the block balanced for 1 or 2 lines
-  x.fillStyle=MUTED; x.font='400 28px '+SANS; x.fillText(r.kicker||'',W/2,450+off);
-  x.fillStyle=INK; x.font='700 38px '+SERIF; nl.forEach((l,i)=>x.fillText(l,W/2,505+off+i*52));
-  const R=150, cy=505+off+(nl.length-1)*52+48+off+R;
+  const who=(store.get('name')||'').trim(), sh=who?58:0;
+  if(who){ x.fillStyle=GOLD; x.font='700 40px '+SANS; let w=who; while(x.measureText(w).width>W-200 && w.length>1) w=w.slice(0,-1); if(w!==who) w=w.trim()+'…'; x.fillText(w,W/2,446+off); }
+  x.fillStyle=MUTED; x.font='400 28px '+SANS; x.fillText(r.kicker||'',W/2,450+off+sh);
+  x.fillStyle=INK; x.font='700 38px '+SERIF; nl.forEach((l,i)=>x.fillText(l,W/2,505+off+sh+i*52));
+  const R=150, cy=505+off+sh+(nl.length-1)*52+48+off+R;
 
   // ring
   x.lineCap='round'; x.lineWidth=24;
@@ -948,6 +971,7 @@ async function scoreCard(r){
   return c;
 }
 async function shareScore(r){
+  if(!store.get('nameAsked') && !store.get('name')){ askName(()=>shareScore(r)); return; }
   const link = r.weekly ? SITE+'#weekly' : SITE;
   const text = `${HERO_TITLE} — Quiz\n${r.title}${r.weekly?' ('+weekInfo().label+')':''}\nഎന്റെ Score: ${r.total}-ൽ ${r.correct} (${r.pct}%)\n\n${r.weekly?'ഈ ആഴ്ചയിലെ അതേ 10 ചോദ്യങ്ങൾ നിങ്ങളും ശ്രമിക്കൂ':'നിങ്ങളും ശ്രമിക്കൂ'}: ${link}`;
   try{
