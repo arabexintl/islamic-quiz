@@ -97,6 +97,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9DB4DC;outline-
 .row.off{cursor:default;opacity:.55}
 .soon{color:var(--faint);font-size:.85rem;padding:12px 0 0}
 
+.rev .ic{display:inline;vertical-align:-2px}
 .nm{width:100%;font:inherit;font-size:1.05rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:6px 0 14px}
 .dlg .sub{color:var(--muted);font-size:.88rem;line-height:1.7;margin:4px 0 10px}
 .nm:focus{outline:none;border-color:var(--accent)}
@@ -473,8 +474,46 @@ function weekInfo(){
   const fmt=x=>x.getDate()+' '+ML_MON[x.getMonth()];
   return { key: dayKey(mon), label: fmt(mon)+' – '+fmt(sun) };
 }
-function weeklyQs(){ const w=weekInfo(); return seededShuffle(ALLQ, rng(hashStr(w.key))).slice(0,10); }
+const msgFor = pct => pct>=90?'മാഷാ അല്ലാഹ്, മികച്ച പ്രകടനം':pct>=70?'ബാറകല്ലാഹു ഫീക, നല്ല പ്രകടനം':pct>=50?'നന്നായി, ഒന്നുകൂടി ശ്രമിക്കൂ':'ക്ലാസ് ഒന്നുകൂടി കേട്ട് വീണ്ടും ശ്രമിക്കൂ';
+// a class's date, counted by week from the live-class anchor (class-03 = 2026-12-03)
+function classDate(c){ const L=D.live, n=parseInt(String(c.id).replace(/\D/g,''),10); if(!L||!n) return null;
+  const d=new Date(L.anchor.date+'T00:00:00'); d.setDate(d.getDate()+(n-L.anchor.n)*7); return d; }
+// the same 10 questions for everyone all week: only classes held before that Monday count,
+// so a class added mid-week does not change the set (rule applies from the week of 7 Dec 2026)
+function weeklyQs(){
+  const w=weekInfo(), mon=new Date(w.key+'T00:00:00');
+  let pool = w.key<'2026-12-07' ? D.classes : D.classes.filter(c=>{ const d=classDate(c); return !d || d<mon; });
+  if(!pool.length) pool=D.classes;
+  return seededShuffle(pool.flatMap(c=>c.questions), rng(hashStr(w.key))).slice(0,10);
+}
 function startWeekly(){ const w=weekInfo(); quiz(weeklyQs(), 'weekly-'+w.key, 'Weekly Challenge'); }
+function openWeekly(){ const w=weekInfo(); store.get('weekly:'+w.key)!=null ? weeklyDone() : startWeekly(); }
+function weeklyDone(){
+  clearPop(); top0(); enter();
+  const w=weekInfo(), pct=store.get('weekly:'+w.key), r=store.get('wkr:'+w.key);
+  const log = r&&r.log ? r.log.map(l=>({q:QBYID[l.id],k:l.k})).filter(l=>l.q) : [];
+  const C=2*Math.PI*62;
+  app.innerHTML = `${bar('Weekly Challenge', w.label)}
+    <section class="panel result">
+      <div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="10"/>
+        <circle cx="75" cy="75" r="62" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/></svg><span>${pct}%</span></div>
+      <p class="msg">ഈ ആഴ്ചയിലെ നിങ്ങളുടെ Score</p>
+      ${r?`<div class="facts"><div><b>${r.correct}/${r.total}</b><small>ശരി</small></div><div><b>${r.score}</b><small>Points</small></div><div><b>${r.bestStreak||0}</b><small>മികച്ച തുടർച്ച</small></div></div>`:''}
+      <p class="ctx">ആദ്യ ശ്രമത്തിലെ Score രേഖപ്പെടുത്തി. അടുത്ത Weekly Challenge തിങ്കളാഴ്ച.</p>
+    </section>
+    <div class="stack">
+      <button class="btn wa" id="sh">${ic('chat',18)}WhatsApp-ൽ Share ചെയ്യുക</button>
+      <div class="row2"><button class="btn secondary" id="pr">പരിശീലിക്കുക</button><button class="btn secondary" id="hm">${ic('home',18)}Home</button></div>
+      <p class="soon" style="text-align:center">പരിശീലനത്തിലെ Score രേഖപ്പെടുത്തില്ല.</p>
+    </div>
+    ${log.length?`<details class="panel" open><summary>നിങ്ങളുടെ ഉത്തരങ്ങൾ (${log.length})${ic('chev',18).replace('class="ic"','class="ic chev"')}</summary>${log.map(l=>{ const ok=l.k===l.q.answer; return `
+      <div class="rev">${esc(l.q.q)}<br>
+      ${ok?`<span class="a">${ic('check',14)} ${esc(l.q.options[l.q.answer])}</span>`:`<span class="y">${l.k>=0?'നിങ്ങളുടെ ഉത്തരം: '+esc(l.q.options[l.k]):'സമയം കഴിഞ്ഞു'}</span><br>
+      <span class="a">ശരിയുത്തരം: ${esc(l.q.options[l.q.answer])}</span>`}</div>`;}).join('')}</details>`:''}`;
+  $('#quit').onclick=goHome; $('#hm').onclick=goHome;
+  $('#pr').onclick=()=>quiz(shuffle(weeklyQs()),'weekly-'+w.key+':practice','Weekly Challenge · പരിശീലനം');
+  $('#sh').onclick=()=>shareScore({title:'Weekly Challenge', kicker:w.label, name:'Weekly Challenge', pct, correct:r?r.correct:Math.round(pct/10), total:r?r.total:10, score:r?r.score:0, bestStreak:r?r.bestStreak:0, msg:msgFor(pct), weekly:true});
+}
 
 /* ---------- class notes (plain reading) ---------- */
 function noteLine(t){
@@ -647,7 +686,7 @@ function home(){
   // the class to continue: first one not yet attempted, else the latest
   let ni = D.classes.findIndex(c=>store.get('best:'+c.id)==null); if(ni<0) ni=nC-1;
   const nc = D.classes[ni], nb = store.get('best:'+nc.id);
-  const wk = weekInfo(), wkScore = store.get('weekly:'+wk.key);
+  const wk = weekInfo(), wkScore = store.get('weekly:'+wk.key), wkProg = store.get('wkp:'+wk.key);
   app.innerHTML = `
   <header class="appbar"><span class="mark">${MARK}</span>
     <div class="brand">${esc(BRAND)}<small>സ്വയം പഠന Quiz</small></div>
@@ -678,7 +717,7 @@ function home(){
     </button>
     <button class="row" id="wk">
       <span class="lead gold">${ic('trophy',20)}</span>
-      <span class="rb"><span class="rt">Weekly Challenge</span><span class="rs">${esc(wk.label)} · ${wkScore!=null?'നിങ്ങളുടെ Score: '+wkScore+'%':'എല്ലാവർക്കും ഒരേ 10 ചോദ്യങ്ങൾ'}</span></span>${chev()}
+      <span class="rb"><span class="rt">Weekly Challenge</span><span class="rs">${esc(wk.label)} · ${wkScore!=null?'നിങ്ങളുടെ Score: '+wkScore+'%':wkProg&&wkProg.i>0?'തുടരുക: '+wkProg.i+' / 10 ചെയ്തു':'എല്ലാവർക്കും ഒരേ 10 ചോദ്യങ്ങൾ'}</span></span>${chev()}
     </button>
   </section>
 
@@ -718,7 +757,7 @@ function home(){
   <footer>${esc(D.credit)}
     <div class="madeby">Designed by <a href="https://arabexinternational.com/techsolutions/" target="_blank" rel="noopener">Arabex Tech Solutions <span aria-hidden="true">↗</span></a></div></footer>`;
 
-  $('#st').onclick=settings; $('#dq').onclick=daily; $('#wk').onclick=startWeekly; $('#gls').onclick=glossary;
+  $('#st').onclick=settings; $('#dq').onclick=daily; $('#wk').onclick=openWeekly; $('#gls').onclick=glossary;
   app.querySelectorAll('[data-g]').forEach(el=>el.onclick=()=>{ const g=el.dataset.g;
     if(g==='ar') quiz(arabicQs(),'game-ar','അറബി → അർത്ഥം');
     else if(g==='qt') quiz(quoteQs(),'game-qt','ആര് പറഞ്ഞു?');
@@ -768,9 +807,18 @@ function quiz(qs, id, title){
   let i=0, score=0, correct=0, streak=0, bestStreak=0, used5050=false, usedSkip=false;
   const log=[];
   let finished=false;
-  guard=()=>!finished && log.length>0;
+  // the recorded weekly attempt is saved after every answer, so leaving and coming back resumes it
+  const wkp = /^weekly-[^:]+$/.test(id) ? 'wkp:'+id.slice(7) : null;
+  if(wkp){ const sv=store.get(wkp);
+    if(sv && Array.isArray(sv.order) && sv.order.every(x=>QBYID[x])){
+      qs=sv.order.map(x=>QBYID[x]); ({i,score,correct,streak,bestStreak,used5050,usedSkip}=sv);
+      (sv.log||[]).forEach(l=>{ if(QBYID[l.id]) log.push({q:QBYID[l.id],k:l.k}); });
+    } }
+  const save = ni => { if(wkp) store.set(wkp,{order:qs.map(q=>q.id),i:ni,score,correct,streak,bestStreak,used5050,usedSkip,log:log.map(l=>({id:l.q.id,k:l.k}))}); };
+  guard=()=>!finished && log.length>0 && !wkp;
   enter();
   function show(){
+    if(i>=qs.length) return result();
     top0();
     const q = qs[i];
     const order = shuffle(q.options.map((o,k)=>k));
@@ -808,7 +856,7 @@ function quiz(qs, id, title){
         const pts = 100 + (challenge?Math.round(Math.max(0,TIME-secs)/TIME*50):0) + (streak>=3?25:0);
         score+=pts; pop('+'+pts+(streak>=3?'  ·  തുടർച്ചയായി '+streak:''));
       } else { streak=0; if(k===-1) pop('സമയം കഴിഞ്ഞു'); }
-      log.push({q,k});
+      log.push({q,k}); save(i+1);
      
       if(QBYID[q.id]){ if(ok) mistakes.remove(q.id); else mistakes.add(q.id); }
       $('#h50').disabled=$('#hsk').disabled=true;
@@ -825,7 +873,7 @@ function quiz(qs, id, title){
     };
     $('#hsk').onclick=()=>{
       usedSkip=true; done=true; clearInterval(window._t);
-      qs.push(qs.splice(i,1)[0]); show();
+      qs.push(qs.splice(i,1)[0]); save(i); show();
     };
   }
   function result(){
@@ -837,9 +885,11 @@ function quiz(qs, id, title){
     const isBest = saves && (prev==null || pct>prev);
     if(isBest) store.set('best:'+id,pct);
     const misLeft = mistakes.get().length;
-    const isWeekly = id.startsWith('weekly-'), wkKey = isWeekly ? 'weekly:'+id.slice(7) : null;
-    const firstWeekly = isWeekly && store.get(wkKey)==null; if(firstWeekly) store.set(wkKey,pct);
-    const msg = pct>=90?'മാഷാ അല്ലാഹ്, മികച്ച പ്രകടനം':pct>=70?'ബാറകല്ലാഹു ഫീക, നല്ല പ്രകടനം':pct>=50?'നന്നായി, ഒന്നുകൂടി ശ്രമിക്കൂ':'ക്ലാസ് ഒന്നുകൂടി കേട്ട് വീണ്ടും ശ്രമിക്കൂ';
+    const isWeekly = id.startsWith('weekly-'), wkKey = isWeekly ? 'weekly:'+id.slice(7).split(':')[0] : null;
+    const firstWeekly = !!wkp && store.get(wkKey)==null;
+    if(firstWeekly){ store.set(wkKey,pct); store.set('wkr:'+id.slice(7),{pct,correct,total:qs.length,score,bestStreak,log:log.map(l=>({id:l.q.id,k:l.k}))}); }
+    if(wkp) store.set(wkp,null);
+    const msg = msgFor(pct);
     const wrong = log.filter(l=>l.k!==l.q.answer);
     const C = 2*Math.PI*62;
     app.innerHTML = `${bar(title,'ഫലം')}
@@ -862,7 +912,7 @@ function quiz(qs, id, title){
         <span class="y">${l.k>=0?'നിങ്ങളുടെ ഉത്തരം: '+esc(l.q.options[l.k]):'സമയം കഴിഞ്ഞു'}</span><br>
         <span class="a">ശരിയുത്തരം: ${esc(l.q.options[l.q.answer])}</span></div>`).join('')}</details>`:''}`;
     $('#quit').onclick=goHome;
-    $('#ag').onclick=()=>quiz(shuffle(qs),id,title);
+    $('#ag').onclick=()=>quiz(shuffle(qs), wkp?id+':practice':id, title);
     if(wrong.length) $('#rw').onclick=()=>quiz(shuffle(wrong.map(l=>l.q)),id+':retry',title);
     $('#hm').onclick=goHome;
     const cls = D.classes.find(c=>c.id===id.split(':')[0]);
