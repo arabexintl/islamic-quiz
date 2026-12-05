@@ -516,10 +516,11 @@ function weeklyDone(){
 }
 
 /* ---------- class notes (plain reading) ---------- */
+const noteB = t => esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');   // **bold** in notes
 function noteLine(t){
-  if(t.startsWith('> ')) return `<blockquote>${esc(t.slice(2))}</blockquote>`;
-  if(t.startsWith('• ')) return `<li>${esc(t.slice(2))}</li>`;
-  return `<p>${esc(t)}</p>`;
+  if(t.startsWith('> ')) return `<blockquote>${noteB(t.slice(2))}</blockquote>`;
+  if(t.startsWith('• ')) return `<li>${noteB(t.slice(2))}</li>`;
+  return `<p>${noteB(t)}</p>`;
 }
 function summary(i){
   clearPop(); top0(); enter();

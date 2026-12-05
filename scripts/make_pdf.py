@@ -8,7 +8,8 @@ ARFACE = "@font-face{font-family:'ArabicLocal';src:url(data:font/ttf;base64,%s) 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 meta = json.load(open(f'{ROOT}/data/meta.json'))
 os.makedirs(f'{ROOT}/notes', exist_ok=True)
-E = html.escape
+import re
+E = lambda t: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', html.escape(t))
 CSS = ARFACE + """
 @page{size:A4;margin:18mm 17mm 20mm}
 *{box-sizing:border-box}
