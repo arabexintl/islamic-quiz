@@ -77,7 +77,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9DB4DC;outline-
 .hero .hk{font-size:.8rem;color:#C9D4EA}
 .hero h2{font-family:var(--serif);font-size:1.2rem;font-weight:700;line-height:1.45;margin-top:2px;position:relative}
 .hero .hm{font-size:.82rem;color:#C9D4EA;margin-top:6px;display:flex;align-items:center;gap:8px}
-.hero .strs{color:var(--leaf)}
 .hero .go{z-index:1;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:12px;background:#fff;color:var(--accent);font-weight:700;position:relative}
 
 /* ---------- lists ---------- */
@@ -92,7 +91,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9DB4DC;outline-
 .rb{flex:1}
 .rt{font-weight:600;font-size:.98rem;line-height:1.45}
 .rs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:2px}
-.strs{display:inline-flex;gap:2px;color:var(--gold)}
 .chev{color:var(--faint)}
 .pill{flex:none;min-width:24px;height:24px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font-size:.78rem;font-weight:700;background:var(--bad-bg);color:var(--bad)}
 .pill.flame{background:var(--goldbg);color:var(--gold);display:flex;gap:3px;align-items:center}
@@ -177,7 +175,6 @@ footer{color:var(--faint);text-align:center;font-size:.78rem;margin-top:36px;lin
 .ring{width:150px;height:150px;margin:0 auto;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem;font-weight:700;color:var(--accent)}
-.bigstars{display:flex;justify-content:center;gap:6px;color:var(--gold);margin:12px 0 6px}
 .msg{font-family:var(--serif);font-size:1.1rem;font-weight:600;margin-top:4px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;background:var(--soft);border-radius:14px;padding:12px 0}
 .facts div+div{border-left:1px solid var(--line)}
@@ -314,7 +311,6 @@ const I = {
 };
 const ic = (n, s=20, fill=false) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const sceneHtml = q => q.ctx ? `<div class="scene">${ic('book',18)}<span><b>സന്ദർഭം:</b> ${esc(q.ctx)}</span></div>` : '';
-const starsHtml = (n, s=14) => `<span class="strs" aria-label="${n} / 3">${[0,1,2].map(i=>ic('star',s,i<n)).join('')}</span>`;
 
 /* ---------- data, progress, mistakes, daily ---------- */
 D.classes.forEach((c,ci)=>{
@@ -328,13 +324,6 @@ const HERO_TITLE = D.title.replace('رضي الله عنه','(റ)');
 const mistakes = { get(){ return (store.get('mistakes')||[]).filter(id=>QBYID[id]); },
   add(id){ const m=this.get(); if(!m.includes(id)){ m.push(id); store.set('mistakes',m); } },
   remove(id){ store.set('mistakes', this.get().filter(x=>x!==id)); } };
-const stars = p => p==null?0: p>=90?3: p>=70?2: p>=50?1:0;
-const starStr = n => '★'.repeat(n)+'☆'.repeat(3-n);
-const totalStars = () => D.classes.reduce((n,c)=>n+stars(store.get('best:'+c.id)),0);
-function level(){
-  const r = totalStars()/(D.classes.length*3);
-  return r>=1?'സിദ്ദീഖ്': r>=.6?'മികവ്': r>=.25?'പഠിതാവ്':'തുടക്കം';
-}
 const dayKey = (d=new Date()) => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const yesterdayKey = () => { const d=new Date(); d.setDate(d.getDate()-1); return dayKey(d); };
 function dailyQ(){ const s=store.get('daily'); if(s&&s.last===dayKey()&&s.qid&&QBYID[s.qid]) return QBYID[s.qid];
@@ -393,7 +382,6 @@ function help(){
     ['half','50:50 രണ്ട് തെറ്റായ ഉത്തരങ്ങൾ മാറ്റും. ഒഴിവാക്കുക ചോദ്യത്തെ അവസാനത്തേക്ക് മാറ്റും. ഓരോ Quiz-ലും ഒരിക്കൽ വീതം.'],
     ['cal','ദിവസവും ഒരു ചോദ്യം. എല്ലാ ദിവസവും ചെയ്താൽ Day streak കൂടും.'],
     ['alert','തെറ്റിയ ചോദ്യങ്ങൾ "എന്റെ തെറ്റുകൾ" എന്നതിൽ ശേഖരിക്കും. ശരിയാക്കിയാൽ List-ൽ നിന്ന് മാറും.'],
-    ['star','50% ഒരു നക്ഷത്രം, 70% രണ്ട്, 90% മൂന്ന്. എല്ലാ ദർസിലും മൂന്ന് നക്ഷത്രം നേടിയാൽ "സിദ്ദീഖ്" Level.'],
     ['clock','Challenge mode-ൽ (Settings) ഓരോ ചോദ്യത്തിനും 25 seconds; വേഗത്തിന് അധിക Points.'],
     ['chat','Quiz കഴിഞ്ഞ് Score card WhatsApp group-ൽ Share ചെയ്യാം.'],
     ['trophy','Weekly Challenge: ഓരോ ആഴ്ചയും എല്ലാവർക്കും ഒരേ 10 ചോദ്യങ്ങൾ. ആദ്യ ശ്രമത്തിലെ Score രേഖപ്പെടുത്തും; ഗ്രൂപ്പിൽ Share ചെയ്ത് താരതമ്യം ചെയ്യാം.'],
@@ -430,9 +418,9 @@ function settings(){
   });
 }
 function classSheet(i){
-  const c=D.classes[i], b=store.get('best:'+c.id), s=stars(b);
+  const c=D.classes[i], b=store.get('best:'+c.id);
   sheet(`<p class="kick">${esc(c.kicker)}</p><h2>${esc(c.name)}</h2>
-    <div class="meta">${starsHtml(s,16)}<span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>Best score ${b}%</span>`:''}</div>
+    <div class="meta"><span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>Best score ${b}%</span>`:''}</div>
     <div class="stack"><button class="btn primary" id="sq">${ic('quiz',18)}Quiz തുടങ്ങുക</button>
     <button class="btn secondary" id="sf">${ic('cards',18)}Flashcards</button>
     ${c.notes?`<button class="btn secondary" id="ss">${ic('list',18)}ക്ലാസ് നോട്ട്</button>`:''}</div>`, (m,close)=>{
@@ -634,9 +622,9 @@ function home(){
   clearInterval(window._t); clearPop(); guard=null; const md=$('#modal'); if(md) md.remove();
   if(!store.get('seenHelp')) return help();
   const ds = dayState(), doneToday = ds.last===dayKey();
-  const mis = mistakes.get(), ts = totalStars(), maxS = D.classes.length*3;
-  // the class to continue: first one without three stars, else the first
-  let ni = D.classes.findIndex(c=>stars(store.get('best:'+c.id))<3); if(ni<0) ni=0;
+  const mis = mistakes.get(), done = D.classes.filter(c=>store.get('best:'+c.id)!=null).length, nC = D.classes.length;
+  // the class to continue: first one not yet attempted, else the latest
+  let ni = D.classes.findIndex(c=>store.get('best:'+c.id)==null); if(ni<0) ni=nC-1;
   const nc = D.classes[ni], nb = store.get('best:'+nc.id);
   const wk = weekInfo(), wkScore = store.get('weekly:'+wk.key);
   app.innerHTML = `
@@ -649,7 +637,7 @@ function home(){
     <p class="kick">ക്ലാസ് പരമ്പര</p>
     <h1>${esc(HERO_TITLE)}</h1>
     <p class="ar" lang="ar">أبو بكر الصديق رضي الله عنه</p>
-    <div class="overall"><span>${D.classes.length} ദർസുകൾ</span><span class="track"><i style="width:${ts/maxS*100}%"></i></span><span>${ts}/${maxS} ${ic('star',13,true).replace('class="ic"','class="ic" style="display:inline;color:var(--gold);vertical-align:-1px"')}</span></div>
+    <div class="overall"><span>Quiz ചെയ്ത ദർസുകൾ</span><span class="track"><i style="width:${done/nC*100}%"></i></span><span>${done}/${nC}</span></div>
   </section>
 
   ${liveCard()}
@@ -657,7 +645,7 @@ function home(){
   <section class="hero">
     <p class="hk">${nb==null?'അടുത്തത്':'തുടരുക'} · ${esc(nc.kicker)}</p>
     <h2>${esc(nc.name)}</h2>
-    <p class="hm">${starsHtml(stars(nb),14)}<span>${nc.questions.length} ചോദ്യങ്ങൾ${nb!=null?', Best score '+nb+'%':''}</span></p>
+    <p class="hm"><span>${nc.questions.length} ചോദ്യങ്ങൾ${nb!=null?', Best score '+nb+'%':''}</span></p>
     <button class="go" id="cont">${nb==null?'Quiz തുടങ്ങുക':'വീണ്ടും ശ്രമിക്കുക'}</button>
   </section>
 
@@ -675,11 +663,11 @@ function home(){
 
   <section class="sec"><h3>ദർസുകൾ</h3>
   ${D.classes.map((c,i)=>{
-    const b = store.get('best:'+c.id), s = stars(b);
+    const b = store.get('best:'+c.id);
     return `<button class="row" data-c="${i}">
-      <span class="lead ${s===3?'done':''}">${s===3?ic('award',20):i+1}</span>
+      <span class="lead ${b!=null?'done':''}">${b!=null?ic('check',20):i+1}</span>
       <span class="rb"><span class="rt">${esc(c.name)}</span>
-        <span class="rs">${starsHtml(s)}<span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>${b}%</span>`:''}</span></span>${chev()}
+        <span class="rs"><span>${c.questions.length} ചോദ്യങ്ങൾ</span>${b!=null?`<span>${b}%</span>`:''}</span></span>${chev()}
     </button>`;}).join('')}
     <p class="soon">അടുത്ത ദർസുകൾ ക്ലാസുകൾക്കൊപ്പം ചേർക്കും, ഇൻ ശാ അല്ലാഹ്.</p>
   </section>
@@ -706,7 +694,7 @@ function home(){
     <button class="row" id="gls"><span class="lead">${ic('book',20)}</span>
       <span class="rb"><span class="rt">പേരുകളും പദങ്ങളും</span><span class="rs">വ്യക്തികൾ, ഗ്രന്ഥങ്ങൾ, പദങ്ങൾ</span></span>${chev()}</button>
   </section>
-  <footer>${esc(D.credit)}<br>Level: ${level()}
+  <footer>${esc(D.credit)}
     <div class="madeby">Designed by <a href="https://arabexinternational.com/techsolutions/" target="_blank" rel="noopener">Arabex Tech Solutions <span aria-hidden="true">↗</span></a></div></footer>`;
 
   $('#st').onclick=settings; $('#dq').onclick=daily; $('#wk').onclick=startWeekly; $('#gls').onclick=glossary;
@@ -837,7 +825,6 @@ function quiz(qs, id, title){
       <section class="panel result">
         <div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="10"/>
           <circle cx="75" cy="75" r="62" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/></svg><span>${pct}%</span></div>
-        <div class="bigstars">${starsHtml(stars(pct),26)}</div>
         <p class="msg">${msg}</p>
         ${isBest&&prev!=null?`<span class="record">${ic('award',16)}New record</span>`:''}
         <div class="facts"><div><b>${correct}/${qs.length}</b><small>ശരി</small></div><div><b>${score}</b><small>Points</small></div><div><b>${bestStreak}</b><small>മികച്ച തുടർച്ച</small></div></div>
@@ -897,11 +884,6 @@ function wrapLines(ctx, text, maxW, maxLines){
   return lines;
 }
 function rrect(x,X,Y,w,h,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); }
-function drawStar(x,cx,cy,r,filled){
-  x.beginPath();
-  for(let i=0;i<10;i++){ const a=Math.PI/5*i-Math.PI/2, rr=i%2?r*.46:r; x.lineTo(cx+rr*Math.cos(a), cy+rr*Math.sin(a)); }
-  x.closePath(); if(filled) x.fill(); else { x.lineWidth=3.5; x.stroke(); }
-}
 function drawMark(x,cx,cy,s,color){
   x.save(); x.translate(cx,cy); x.strokeStyle=color; x.lineWidth=s*.09;
   x.strokeRect(-s/2,-s/2,s,s); x.rotate(Math.PI/4); x.strokeRect(-s/2,-s/2,s,s); x.restore();
@@ -946,13 +928,11 @@ async function scoreCard(r){
   let fs=100; x.font='700 '+fs+'px '+SANS; while(x.measureText(r.pct+'%').width>2*R-70 && fs>60){ fs-=4; x.font='700 '+fs+'px '+SANS; }
   x.fillStyle=ACC; x.textBaseline='middle'; x.fillText(r.pct+'%',W/2,cy+4); x.textBaseline='alphabetic';
 
-  // stars + message
-  x.fillStyle=GOLD; x.strokeStyle=GOLD; const n=stars(r.pct);
-  [0,1,2].forEach(i=>drawStar(x,W/2+(i-1)*72,cy+R+62,26,i<n));
-  x.fillStyle=INK; x.font='600 34px '+SERIF; x.fillText(r.msg||'',W/2,cy+R+132);
+  // message
+  x.fillStyle=INK; x.font='600 34px '+SERIF; x.fillText(r.msg||'',W/2,cy+R+92);
 
   // facts
-  const fy=cy+R+168, fh=136, fx=80, fw=W-160;
+  const fy=cy+R+128, fh=136, fx=80, fw=W-160;
   x.fillStyle=SOFT; rrect(x,fx,fy,fw,fh,24); x.fill();
   const ds=dayState();
   const facts=[[`${r.correct}/${r.total}`,'ശരിയുത്തരങ്ങൾ'],[String(r.score),'Points'],[ds.streak>0?String(ds.streak):String(r.bestStreak||0), ds.streak>0?'Day streak':'മികച്ച തുടർച്ച']];
@@ -969,7 +949,7 @@ async function scoreCard(r){
 }
 async function shareScore(r){
   const link = r.weekly ? SITE+'#weekly' : SITE;
-  const text = `${HERO_TITLE} — Quiz\n${r.title}${r.weekly?' ('+weekInfo().label+')':''}\nഎന്റെ Score: ${r.total}-ൽ ${r.correct} (${r.pct}%) ${starStr(stars(r.pct))}\n\n${r.weekly?'ഈ ആഴ്ചയിലെ അതേ 10 ചോദ്യങ്ങൾ നിങ്ങളും ശ്രമിക്കൂ':'നിങ്ങളും ശ്രമിക്കൂ'}: ${link}`;
+  const text = `${HERO_TITLE} — Quiz\n${r.title}${r.weekly?' ('+weekInfo().label+')':''}\nഎന്റെ Score: ${r.total}-ൽ ${r.correct} (${r.pct}%)\n\n${r.weekly?'ഈ ആഴ്ചയിലെ അതേ 10 ചോദ്യങ്ങൾ നിങ്ങളും ശ്രമിക്കൂ':'നിങ്ങളും ശ്രമിക്കൂ'}: ${link}`;
   try{
     const canvas = await scoreCard(r);
     const blob = await new Promise(res=>canvas.toBlob(res,'image/png'));
