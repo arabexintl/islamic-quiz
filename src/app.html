@@ -109,7 +109,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9DB4DC;outline-
 @media (prefers-reduced-motion:reduce){.live .dot{animation:none}}
 .live h3{font-size:1.02rem;margin:4px 0 2px;color:var(--ink)}
 .live .lm{font-size:.82rem;color:var(--muted)}
-.live .join{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;background:#1F7A4D;color:#fff;font-weight:600;font-size:.9rem;text-decoration:none}
+.join.big{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:#1F7A4D;color:#fff;font-weight:600;font-size:1rem;text-decoration:none;width:100%}
+.live .join{border:0;width:100%;font:inherit;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;background:#1F7A4D;color:#fff;font-weight:600;font-size:.9rem;text-decoration:none}
 footer{color:var(--faint);text-align:center;font-size:.78rem;margin-top:36px;line-height:1.7}
 .madeby{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.8rem;color:var(--muted)}
 .madeby a{color:var(--gold);font-weight:600;text-decoration:none;margin-inline-start:4px}
@@ -675,8 +676,19 @@ function liveCard(){
     <p class="lk">${x.live?'<i class="dot"></i>Live · ':'അടുത്ത ക്ലാസ് · '}${esc(x.when)} (IST)</p>
     <h3>ദർസ് ${x.n} · ${esc(x.L.where)}</h3>
     <p class="lm">എല്ലാ വ്യാഴാഴ്ചയും · ${esc(x.L.note)}</p>
-    <a class="join" href="${esc(x.L.group)}" target="_blank" rel="noopener">${ic('chat',17)}കോഴ്‌സ് WhatsApp ഗ്രൂപ്പിൽ ചേരുക</a>
+    <button class="join" id="joinc">${ic('chat',17)}കോഴ്‌സിൽ ചേരുക</button>
   </section>`;
+}
+/* ---------- course details + join (separate WhatsApp groups) ---------- */
+function courseInfo(){
+  clearPop(); top0(); enter();
+  const L=D.live, x=liveInfo(), done=Math.max(0,(x?x.n:1)-1);
+  app.innerHTML = `${bar('കോഴ്‌സിൽ ചേരുക', HERO_TITLE)}
+    <article class="note"><h2>കോഴ്‌സിനെക്കുറിച്ച്</h2><p class="kick">താഴെയുള്ള വിവരങ്ങൾ പൂർണ്ണമായും വായിക്കുക.</p>
+      <section><ul>${(L.about||[]).map(t=>`<li>${esc(t.replace('{done}',done))}</li>`).join('')}</ul></section></article>
+    <div class="stack">${(L.groups||[]).map(g=>`<a class="join big" href="${esc(g.url)}" target="_blank" rel="noopener">${ic('chat',18)}${esc(g.label)}</a>`).join('')}</div>
+    ${L.dua?`<p class="artext" lang="ar" dir="rtl" style="text-align:center;font-size:1.15rem;margin:22px 0 8px">${esc(L.dua)}</p>`:''}`;
+  $('#quit').onclick=goHome;
 }
 function home(){
   clearInterval(window._t); clearPop(); guard=null; const md=$('#modal'); if(md) md.remove();
@@ -757,6 +769,7 @@ function home(){
   <footer>${esc(D.credit)}
     <div class="madeby">Designed by <a href="https://arabexinternational.com/techsolutions/" target="_blank" rel="noopener">Arabex Tech Solutions <span aria-hidden="true">↗</span></a></div></footer>`;
 
+  const jc=$('#joinc'); if(jc) jc.onclick=courseInfo;
   $('#st').onclick=settings; $('#dq').onclick=daily; $('#wk').onclick=openWeekly; $('#gls').onclick=glossary;
   app.querySelectorAll('[data-g]').forEach(el=>el.onclick=()=>{ const g=el.dataset.g;
     if(g==='ar') quiz(arabicQs(),'game-ar','അറബി → അർത്ഥം');
