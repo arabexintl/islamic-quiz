@@ -109,6 +109,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9DB4DC;outline-
 @media (prefers-reduced-motion:reduce){.live .dot{animation:none}}
 .live h3{font-size:1.02rem;margin:4px 0 2px;color:var(--ink)}
 .live .lm{font-size:.82rem;color:var(--muted)}
+.fh{font-size:.9rem;color:var(--accent);margin:14px 0 6px}
+.fr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.fr small{display:block;color:var(--muted);font-size:.75rem}.fr b{font-size:1rem;letter-spacing:.3px;word-break:break-all}
 .join.big{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:#1F7A4D;color:#fff;font-weight:600;font-size:1rem;text-decoration:none;width:100%}
 .live .join{border:0;width:100%;font:inherit;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;background:#1F7A4D;color:#fff;font-weight:600;font-size:.9rem;text-decoration:none}
 footer{color:var(--faint);text-align:center;font-size:.78rem;margin-top:36px;line-height:1.7}
@@ -560,6 +563,20 @@ function glossary(){
   render(''); $('#gs').oninput=e=>render(e.target.value);
   $('#quit').onclick=goHome;
 }
+function copyText(t){
+  const ok=()=>pop('Copy ചെയ്തു');
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,()=>fallback());
+  else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){} ta.remove(); }
+}
+function feeSheet(){
+  const F=D.live.fee, row=(k,v,cp)=>`<div class="fr"><span><small>${esc(k)}</small><b>${esc(v)}</b></span>${cp?`<button class="tool" data-cp="${esc(v)}">Copy</button>`:''}</div>`;
+  sheet(`<h2>ഫീ അടക്കാനുള്ള വിവരങ്ങൾ</h2>
+    <p class="sub">Registration fee ${esc(F.amount)}. പണം അയച്ച ശേഷം Screenshot നിങ്ങളുടെ ഗ്രൂപ്പിൽ അയക്കുക. ഫീ അടക്കാൻ കഴിയാത്തവർക്ക് സൗജന്യമായി ചേരാം.</p>
+    <h3 class="fh">${esc(F.upi.label)}</h3>${row(F.upi.name,F.upi.number,true)}
+    <h3 class="fh">Bank Transfer</h3>${F.bank.map(([k,v])=>row(k,v,/Number|IFSC/.test(k))).join('')}`,
+  (m)=>{ m.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copyText(b.dataset.cp)); });
+}
 
 /* ---------- game question builders ---------- */
 function pickOthers(pool, not, n){ return shuffle(pool.filter(x=>x!==not)).slice(0,n); }
@@ -686,9 +703,11 @@ function courseInfo(){
   app.innerHTML = `${bar('കോഴ്‌സിൽ ചേരുക', HERO_TITLE)}
     <article class="note"><h2>കോഴ്‌സിനെക്കുറിച്ച്</h2><p class="kick">താഴെയുള്ള വിവരങ്ങൾ പൂർണ്ണമായും വായിക്കുക.</p>
       <section><ul>${(L.about||[]).map(t=>`<li>${esc(t.replace('{done}',done))}</li>`).join('')}</ul></section></article>
+    ${L.fee?`<div class="stack" style="margin-bottom:12px"><button class="btn secondary" id="feeb">${ic('list',18)}ഫീ അടക്കാനുള്ള വിവരങ്ങൾ</button></div>`:''}
     <div class="stack">${(L.groups||[]).map(g=>`<a class="join big" href="${esc(g.url)}" target="_blank" rel="noopener">${ic('chat',18)}${esc(g.label)}</a>`).join('')}</div>
     ${L.dua?`<p class="artext" lang="ar" dir="rtl" style="text-align:center;font-size:1.15rem;margin:22px 0 8px">${esc(L.dua)}</p>`:''}`;
   $('#quit').onclick=goHome;
+  const fb=$('#feeb'); if(fb) fb.onclick=feeSheet;
 }
 function home(){
   clearInterval(window._t); clearPop(); guard=null; const md=$('#modal'); if(md) md.remove();
