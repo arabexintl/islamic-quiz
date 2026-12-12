@@ -410,6 +410,7 @@ function help(){
     ['half','50:50 രണ്ട് തെറ്റായ ഉത്തരങ്ങൾ മാറ്റും. ഒഴിവാക്കുക ചോദ്യത്തെ അവസാനത്തേക്ക് മാറ്റും. ഓരോ Quiz-ലും ഒരിക്കൽ വീതം.'],
     ['cal','ദിവസവും ഒരു ചോദ്യം. എല്ലാ ദിവസവും ചെയ്താൽ Day streak കൂടും.'],
     ['alert','തെറ്റിയ ചോദ്യങ്ങൾ "എന്റെ തെറ്റുകൾ" എന്നതിൽ ശേഖരിക്കും. ശരിയാക്കിയാൽ List-ൽ നിന്ന് മാറും.'],
+    ['skip','ശരിയുത്തരം നൽകിയാൽ 4 സെക്കൻഡിൽ അടുത്ത ചോദ്യം തനിയെ വരും; വിശദീകരണത്തിൽ തൊട്ടാൽ നിൽക്കും. Settings-ൽ ഓഫ് ചെയ്യാം.'],
     ['clock','Challenge mode-ൽ (Settings) ഓരോ ചോദ്യത്തിനും 25 seconds; വേഗത്തിന് അധിക Points.'],
     ['chat','Quiz കഴിഞ്ഞ് Score card WhatsApp group-ൽ Share ചെയ്യാം.'],
     ['trophy','Weekly Challenge: ഓരോ ആഴ്ചയും എല്ലാവർക്കും ഒരേ 10 ചോദ്യങ്ങൾ. ആദ്യ ശ്രമത്തിലെ Score രേഖപ്പെടുത്തും; ഗ്രൂപ്പിൽ Share ചെയ്ത് താരതമ്യം ചെയ്യാം.'],
@@ -445,6 +446,7 @@ function settings(){
   const render=()=>`<h2>Settings</h2>
     <button class="set ${challenge?'on':''}" id="ch" role="switch" aria-checked="${challenge}">${ic('clock')}
       <span><b>Challenge mode</b><small>${challenge?'ഓരോ ചോദ്യത്തിനും 25 seconds, വേഗത്തിന് bonus':'Off: സമയപരിധിയില്ലാതെ വായിക്കാം'}</small></span><span class="sw"></span></button>
+    <button class="set ${autoNext?'on':''}" id="an" role="switch" aria-checked="${autoNext}">${ic('skip')}<span><b>അടുത്ത ചോദ്യം തനിയെ</b><small>ശരിയുത്തരത്തിന് ശേഷം 4 സെക്കൻഡിൽ</small></span><span class="sw"></span></button>
     <button class="set ${dark?'on':''}" id="dk" role="switch" aria-checked="${dark}">${ic('moon')}<span><b>Dark mode</b><small>രാത്രി വായിക്കാൻ</small></span><span class="sw"></span></button>
     <button class="set" id="nmset">${ic('user')}<span><b>പേര്</b><small>Score card-ൽ വരും</small></span><span class="val">${esc(store.get('name')||'ചേർത്തിട്ടില്ല')}</span></button>
     <button class="set" id="fs">${ic('type')}<span><b>അക്ഷര വലിപ്പം</b></span><span class="val">${SIZE_NAMES[sizeIdx]}</span></button>
@@ -453,6 +455,7 @@ function settings(){
   sheet(render(), function mount(m, close){
     const wire=()=>{
       m.querySelector('#ch').onclick=()=>{ challenge=!challenge; store.set('challenge',challenge); m.firstElementChild.innerHTML=render(); wire(); };
+      m.querySelector('#an').onclick=()=>{ autoNext=!autoNext; store.set('autoNext',autoNext); m.firstElementChild.innerHTML=render(); wire(); };
       m.querySelector('#dk').onclick=()=>{ dark=!dark; store.set('dark',dark); applyTheme(); m.firstElementChild.innerHTML=render(); wire(); };
       m.querySelector('#fs').onclick=()=>{ sizeIdx=(sizeIdx+1)%SIZES.length; store.set('size',sizeIdx); applySize(); m.firstElementChild.innerHTML=render(); wire(); };
       const ib=m.querySelector('#inst'); if(ib) ib.onclick=()=>{ close(); install(); };
@@ -479,6 +482,7 @@ function classSheet(i){
 
 /* ---------- dark mode ---------- */
 let dark = store.get('dark') === true;
+let autoNext = store.get('autoNext')!==false;   // after a right answer, go to the next question in 4 s
 function applyTheme(){
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   const m=document.querySelector('meta[name=theme-color]'); if(m) m.content = dark ? '#0F1420' : '#FFFFFF';
@@ -921,8 +925,17 @@ function quiz(qs, id, title){
       $('#h50').disabled=$('#hsk').disabled=true;
       $('#after').innerHTML = `<div class="exp ${ok?'ok':'bad'}"><b>${ic(ok?'check':'x',18)}${ok?'ശരിയാണ്':(k===-1?'സമയം കഴിഞ്ഞു. ':'')+'ശരിയുത്തരം: '+esc(q.options[q.answer])}</b>${esc(q.explain||'')}</div>
         <div class="stack"><button class="btn primary" id="nx">${i+1<qs.length?'അടുത്ത ചോദ്യം':'ഫലം കാണുക'}</button></div>`;
-      $('#nx').onclick=()=>{ i++; i<qs.length?show():result(); };
-      $('#nx').scrollIntoView({block:'nearest',behavior:'smooth'});
+      const nx=$('#nx'), label=nx.textContent, go=()=>{ clearInterval(window._t); i++; i<qs.length?show():result(); };
+      nx.onclick=go;
+      nx.scrollIntoView({block:'nearest',behavior:'smooth'});
+      // right answer: move on by itself after 4 s; a tap on the explanation stops the countdown
+      if(ok && autoNext){
+        let n=4; nx.textContent=`${label} · ${n}`;
+        nx.insertAdjacentHTML('afterend','<p class="soon" id="anh" style="text-align:center">വായിക്കാൻ സമയം വേണമെങ്കിൽ വിശദീകരണത്തിൽ തൊടുക</p>');
+        const stop=()=>{ clearInterval(window._t); nx.textContent=label; const h=$('#anh'); if(h) h.remove(); };
+        $('#after .exp').addEventListener('click',stop,{once:true});
+        window._t=setInterval(()=>{ n--; if(!$('#nx')) return clearInterval(window._t); if(n<=0) go(); else nx.textContent=`${label} · ${n}`; },1000);
+      }
     }
     app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
     $('#h50').onclick=()=>{
