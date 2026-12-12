@@ -9,7 +9,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 meta = json.load(open(f'{ROOT}/data/meta.json'))
 os.makedirs(f'{ROOT}/notes', exist_ok=True)
 import re
-E = lambda t: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', html.escape(t))
+AR_RUN = re.compile(r'[\u0621-\u064A][\u0600-\u06FF\u0750-\u077F\uFDF0-\uFDFF\uFE70-\uFEFF ،؛.…:!]*[\u0600-\u06FF\uFDFA؟!]')
+AR_L = re.compile(r'[\u0621-\u064A]')
+def E(t):
+    t = re.sub(r'\*\*(.+?)\*\*', '\x01\\1\x02', t)
+    t = html.escape(t)
+    t = AR_RUN.sub(lambda m: f'<bdi class="ar" lang="ar" dir="rtl">{m.group(0)}</bdi>', t)
+    return re.sub('\x01(.+?)\x02', r'<b>\1</b>', t)
+def BQ(body):
+    i = body.find(' — '); head = body if i < 0 else body[:i]; rest = '' if i < 0 else body[i+3:]
+    if not AR_L.search(head): return f'<blockquote>{E(body)}</blockquote>'
+    m = re.match(r'^(.*?)\s*\(([^()]*)\)\s*$', head); ar, ref = (m.group(1), m.group(2)) if m and not AR_L.search(m.group(2)) else (head, '')
+    return (f'<blockquote><p class="arq" lang="ar" dir="rtl">{html.escape(ar)}</p>' + (f'<small>{html.escape(ref)}</small>' if ref else '') + (f'<p>{E(rest)}</p>' if rest else '') + '</blockquote>')
 CSS = ARFACE + """
 @page{size:A4;margin:18mm 17mm 20mm}
 *{box-sizing:border-box}
@@ -23,6 +34,9 @@ h2{font-family:'Noto Serif Malayalam','ArabicLocal',serif;font-size:13.5pt;line-
 p{margin:0 0 7pt}
 ul{margin:0 0 7pt;padding-left:16pt}
 li{margin-bottom:3pt}
+.ar{font-family:'ArabicLocal',serif;font-size:1.15em}
+.arq{font-family:'ArabicLocal',serif;font-size:15pt;line-height:1.9;text-align:right;margin:0 0 3pt}
+blockquote small{display:block;color:#667085;font-size:8.5pt;margin-bottom:3pt}
 blockquote{margin:4pt 0 9pt;padding:6pt 11pt;border-left:3pt solid #B08A3A;background:#FBF3E2;break-inside:avoid}
 """
 def note_html(c):
@@ -34,7 +48,7 @@ def note_html(c):
             li = t.startswith('• ')
             if li and not inl: h += '<ul>'; inl = True
             if not li and inl: h += '</ul>'; inl = False
-            if t.startswith('> '): h += f'<blockquote>{E(t[2:])}</blockquote>'
+            if t.startswith('> '): h += BQ(t[2:])
             elif li: h += f'<li>{E(t[2:])}</li>'
             else: h += f'<p>{E(t)}</p>'
         if inl: h += '</ul>'

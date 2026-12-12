@@ -211,6 +211,9 @@ details.panel[open] summary .chev{transform:rotate(90deg)}
 .note p{font-size:.95rem;line-height:1.9;margin:0 0 10px}
 .note ul{margin:0 0 10px;padding-inline-start:20px}
 .note li{font-size:.95rem;line-height:1.85;margin-bottom:4px}
+.ar{font-family:'Amiri',serif;font-size:1.18em;line-height:1.6}
+.note blockquote.aq .arq{font-family:'Amiri',serif;font-size:1.3rem;line-height:2;text-align:right;margin:0 0 4px;color:var(--ink)}
+.note blockquote.aq small{display:block;color:var(--muted);font-size:.78rem;margin-bottom:4px}
 .note blockquote{margin:6px 0 12px;padding:10px 14px;border-inline-start:3px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0;font-size:.93rem;line-height:1.85}
 .hl{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.93rem;line-height:1.65}
 .hl .ic{color:var(--accent);margin-top:2px}
@@ -245,6 +248,22 @@ details.panel[open] summary .chev{transform:rotate(90deg)}
 const D = window.QUIZ_DATA;
 const $ = s => document.querySelector(s);
 const app = $('#app');
+/* Arabic quoted inside Malayalam text: show it in Arabic type, right-to-left, isolated from the Malayalam around it */
+const AR_RUN=/[\u0621-\u064A][\u0600-\u06FF\u0750-\u077F\uFDF0-\uFDFF\uFE70-\uFEFF ،؛.…:!]*[\u0600-\u06FF\uFDFA؟!]/g;
+function wrapArabic(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    if(!/[\u0621-\u064A]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+    const p=n.parentElement; if(!p || p.closest('[lang=ar],.ar,script,style,textarea,input,svg,canvas')) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT; }});
+  const list=[]; while(w.nextNode()) list.push(w.currentNode);
+  list.forEach(n=>{
+    const t=n.nodeValue, f=document.createDocumentFragment(); let last=0; AR_RUN.lastIndex=0; let m;
+    while((m=AR_RUN.exec(t))){ if(m[0].length<2) continue;
+      f.append(t.slice(last,m.index)); const b=document.createElement('bdi'); b.className='ar'; b.lang='ar'; b.dir='rtl'; b.textContent=m[0]; f.append(b); last=m.index+m[0].length; }
+    if(last){ f.append(t.slice(last)); n.replaceWith(f); }
+  });
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1) wrapArabic(n); else if(n.nodeType===3&&n.parentElement) wrapArabic(n.parentElement); }))).observe(document.body,{childList:true,subtree:true});
 const store = {
   get(k){ try{ return JSON.parse(localStorage.getItem('abq:'+k)); }catch(e){ return null; } },
   set(k,v){ try{ localStorage.setItem('abq:'+k, JSON.stringify(v)); }catch(e){} }
@@ -521,8 +540,16 @@ function weeklyDone(){
 
 /* ---------- class notes (plain reading) ---------- */
 const noteB = t => esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');   // **bold** in notes
+const AR_L=/[\u0621-\u064A]/;
 function noteLine(t){
-  if(t.startsWith('> ')) return `<blockquote>${noteB(t.slice(2))}</blockquote>`;
+  if(t.startsWith('> ')){
+    const body=t.slice(2), i=body.indexOf(' — '), head=i<0?body:body.slice(0,i), rest=i<0?'':body.slice(i+3);
+    if(AR_L.test(head)){                       // Arabic original on its own line, meaning below
+      const m=head.match(/^(.*?)\s*\(([^()]*)\)\s*$/), ar=m&&!AR_L.test(m[2])?m[1]:head, ref=m&&!AR_L.test(m[2])?m[2]:'';
+      return `<blockquote class="aq"><p class="arq" lang="ar" dir="rtl">${esc(ar)}</p>${ref?`<small>${esc(ref)}</small>`:''}${rest?`<p>${noteB(rest)}</p>`:''}</blockquote>`;
+    }
+    return `<blockquote>${noteB(body)}</blockquote>`;
+  }
   if(t.startsWith('• ')) return `<li>${noteB(t.slice(2))}</li>`;
   return `<p>${noteB(t)}</p>`;
 }

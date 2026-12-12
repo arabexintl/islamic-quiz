@@ -49,3 +49,5 @@ Link straight to it with `#weekly`. The first attempt's score is the one recorde
 `data/meta.json` → `live`: weekday (4 = Thursday), time (IST, 24h), `anchor` (a known class date and its number; later class numbers are counted by week), where, note, WhatsApp group link (`groups`: Gents and Ladies), course details (`about`) and fee details (`fee`, shown only behind the "ഫീ അടക്കാനുള്ള വിവരങ്ങൾ" button). The home screen shows "അടുത്ത ക്ലാസ്" with the day/time, "Live · ഇപ്പോൾ നടക്കുന്നു" during the class (90 min), and a "join the WhatsApp group" button. Times are computed in IST whatever the phone's time zone. If a week is skipped, update `anchor`.
 
 Link preview image: `python3 scripts/make_og.py` renders `og-v3.png`. WhatsApp caches previews per image URL, so give a changed image a new file name and update `og:image`.
+
+Arabic: sayings quoted in class are stored in Arabic script (`scripts/arabic_map.py` maps the transcript transliterations). In notes, a line `> ARABIC (ref) — meaning` shows the Arabic on its own line; Arabic inside Malayalam text is wrapped automatically for right-to-left display.
