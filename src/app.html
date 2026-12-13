@@ -241,6 +241,23 @@ details.panel[open] summary .chev{transform:rotate(90deg)}
 <body>
 <div class="wrap" id="app"></div>
 <div class="toast" id="pop" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">ഈ സൈറ്റ് പ്രവർത്തിക്കാൻ JavaScript വേണം. Chrome-ലോ Safari-യിലോ തുറക്കുക.</p></noscript>
+<script>
+/* Older phones and in-app browsers: small fill-ins for a few newer functions, and a readable message
+   instead of a blank page if the app still cannot start. */
+(function(){
+  if(!Array.prototype.flatMap) Array.prototype.flatMap=function(f,t){ return this.reduce(function(a,x,i,arr){ return a.concat(f.call(t,x,i,arr)); },[]); };
+  if(!Object.fromEntries) Object.fromEntries=function(it){ var o={}; Array.from(it).forEach(function(p){ o[p[0]]=p[1]; }); return o; };
+  if(!String.prototype.padStart) String.prototype.padStart=function(n,c){ var s=String(this); c=c||' '; while(s.length<n) s=c+s; return s.slice(-Math.max(n,String(this).length)); };
+  if(window.Promise && !Promise.prototype.finally) Promise.prototype.finally=function(f){ return this.then(function(v){ f(); return v; },function(e){ f(); throw e; }); };
+  window.__bootFail=function(){
+    var a=document.getElementById('app');
+    if(a && !a.children.length) a.innerHTML='<div style="padding:28px 20px;font-family:sans-serif;line-height:1.8"><h2 style="font-size:1.2rem">പേജ് തുറക്കാനായില്ല</h2><p>നിങ്ങളുടെ ബ്രൗസർ പഴയതാകാം. ലിങ്ക് Chrome-ൽ (Android) അല്ലെങ്കിൽ Safari-യിൽ (iPhone) തുറക്കുക, അല്ലെങ്കിൽ ബ്രൗസർ Update ചെയ്യുക.</p><p><a href="'+location.href.split('#')[0]+'">വീണ്ടും ശ്രമിക്കുക</a></p></div>';
+  };
+  window.addEventListener('error',function(){ setTimeout(window.__bootFail,0); });
+  setTimeout(window.__bootFail,8000);
+})();
+</script>
 <script>
 /*__DATA__*/
 </script>
