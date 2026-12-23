@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&display=swap" rel="stylesheet">
+<title>قصص أبي بكر الصديق رضي الله عنه</title>
+<style>
+/* Unlisted companion to the quiz: same tokens as src/app.html. Arabic content, Malayalam controls. */
+:root{
+  --bg:#FFFFFF; --soft:#F5F6F8; --ink:#1A2030; --muted:#5D677A; --line:#E3E6EC;
+  --accent:#1E3A6E; --tint:#EEF2F8; --gold:#8A6A22; --goldbg:#FBF3E2; --barbg:rgba(255,255,255,.96);
+  --serif:"Noto Serif Malayalam","Noto Sans Malayalam",serif;
+  --sans:"Noto Sans Malayalam","Nirmala UI",system-ui,sans-serif;
+  --ar:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+}
+html[data-theme=dark]{
+  --bg:#0F1420; --soft:#1A2131; --ink:#E7EBF2; --muted:#A5AEBE; --line:#2B364B;
+  --accent:#9DB9F0; --tint:#1C2740; --gold:#D4AE5C; --goldbg:#2E2614; --barbg:rgba(15,20,32,.94); color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;min-height:100vh}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid #7E9CD6;outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 56px}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+[hidden]{display:none!important}
+
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;height:56px;margin:0 -20px;padding:0 12px 0 20px;background:var(--barbg);border-bottom:1px solid var(--line)}
+.bar .t{flex:1;font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{min-width:44px;height:44px;padding:0 10px;border-radius:10px;font-size:.9rem;font-weight:600;color:var(--muted)}
+.bar .back{color:var(--accent);margin-left:-10px;flex:1;text-align:start}
+
+.head{padding:26px 0 18px}
+.head h1{font-size:2rem;line-height:1.5;font-weight:700}
+.head p{color:var(--muted);font-size:.92rem;margin-top:4px}
+.find{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.find input,.find select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 14px;font-size:16px}
+.find input{grid-column:1/-1}
+.find select{font-family:var(--sans);appearance:auto}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin-top:6px;font-size:.88rem;color:var(--muted)}
+.tools button{min-height:44px;font-weight:600;color:var(--accent);font-size:.88rem}
+.tools button[aria-pressed=true]{color:var(--gold)}
+
+.grp{font-size:1.2rem;font-weight:700;color:var(--gold);padding:22px 0 6px}
+.row{display:flex;direction:rtl;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.row:active{background:var(--soft)}
+.row .n{flex:none;min-width:40px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--tint);color:var(--accent);font-family:var(--ar);font-weight:700;font-size:1.1rem}
+.row .x{flex:1;font-family:var(--ar);font-size:1.22rem;line-height:1.6}
+.row .x small{display:block;font-size:1rem;color:var(--muted);line-height:1.6}
+.row .s{flex:none;color:var(--gold)}
+.none{padding:36px 0;text-align:center;color:var(--muted)}
+mark{background:var(--goldbg);color:inherit;border-radius:3px}
+.foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px 22px}
+.foot a{padding:8px 0}
+
+.read{font-size:calc(1.36rem*var(--f,1));line-height:1.95;padding-top:22px}
+.read h1{font-size:1.32em;line-height:1.6;font-weight:700}
+.read .sec{font-size:.8em;color:var(--gold)}
+.read h2{font-size:1em;color:var(--gold);font-weight:700;margin-top:1em}
+.read p{text-wrap:pretty}
+.read .story{margin-top:.5em}
+.les{list-style:none}
+.les li{padding:.45em 0;border-bottom:1px solid var(--line)}
+.les li:last-child{border:0}
+.les b{color:var(--accent)}
+.les .src,.srcs{font-size:.82em;color:var(--muted)}
+.les .src{display:block}
+.warn{margin-top:1em;padding:12px 16px;border-radius:12px;background:var(--goldbg);font-family:var(--sans);font-size:.88rem;line-height:1.75;direction:ltr;text-align:left}
+.act{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px}
+.act button{min-height:48px;border-radius:12px;background:var(--tint);color:var(--accent);font-weight:600;font-size:.84rem;padding:4px}
+.act button[aria-pressed=true]{background:var(--goldbg);color:var(--gold)}
+.pn{display:flex;direction:rtl;justify-content:space-between;gap:10px;margin-top:14px}
+.pn a{flex:1;min-height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:600;font-size:.9rem}
+.about{font-size:1.2rem;line-height:1.9;padding-top:16px}
+.about h2{color:var(--gold);font-size:1.25rem;margin-top:22px}
+.about ul{padding-right:22px}
+.about dt{font-weight:700;margin-top:12px}
+.about dd{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media print{.bar,.act,.pn,.toast{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main id="home">
+    <div class="bar"><span class="t">അബൂബക്ർ (റ) ചരിത്രശേഖരം</span><button data-theme-btn></button></div>
+    <header class="head"><h1 class="ar" lang="ar">قصص أبي بكر الصديق رضي الله عنه</h1><p id="count"></p></header>
+    <div class="find">
+      <input id="q" type="search" placeholder="അറബി വാക്ക്, പേര്, നമ്പർ" aria-label="തിരയുക" autocomplete="off" enterkeyhint="search">
+      <select id="sec" aria-label="ഭാഗം"></select>
+      <select id="top" aria-label="വിഷയം"></select>
+    </div>
+    <div class="tools"><span id="found" role="status"></span><button id="saved" aria-pressed="false">സേവ് ചെയ്തവ</button></div>
+    <div id="list"></div>
+    <footer class="foot"><a href="#warnings">ശ്രദ്ധിക്കേണ്ട റിപ്പോർട്ടുകൾ</a><a href="#about">കിതാബുകളും രീതിയും</a><a href="../">ക്വിസിലേക്ക്</a></footer>
+  </main>
+  <main id="page" hidden>
+    <div class="bar"><button class="back" id="back">← ലിസ്റ്റ്</button><button id="fm" aria-label="അക്ഷരം ചെറുതാക്കുക">A−</button><button id="fp" aria-label="അക്ഷരം വലുതാക്കുക">A+</button><button data-theme-btn></button></div>
+    <article id="art"></article>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/*__DATA__*/
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const arN = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const store = {get(k){try{return JSON.parse(localStorage.getItem('abq:'+k))}catch(e){return null}}, set(k,v){try{localStorage.setItem('abq:'+k,JSON.stringify(v))}catch(e){}}};
+const S = D.stories, NOGRADE = 'لم أقف فيه على حكم';
+const plain = r => typeof r === 'string' ? r : (r.t || r.b);
+const text = rs => (rs||[]).map(plain).join('').trim();
+const html = rs => (rs||[]).map(r => typeof r === 'string' ? esc(r) : r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${esc(r.t)}</a>` : `<b>${esc(r.b)}</b>`).join('');
+/* Search ignores harakat, hamza forms, ta marbuta and alif maqsura; Malayalam/Latin digits match Arabic ones. */
+const norm = s => s.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase();
+S.forEach(s => { s.key = norm([s.title, text(s.story), text(s.source), text(s.note), ...s.lessons.map(l => l.by+' '+text(l.x))].join(' ')); });
+
+let saved = new Set(store.get('qisas:saved') || []), onlySaved = false, scroll = 0, shown = S.map(s => s.n);
+
+/* theme and text size, shared with the quiz where it has the same setting */
+let dark = store.get('dark') === true, size = store.get('qisas:size') || 1;
+function theme(){ document.documentElement.dataset.theme = dark ? 'dark' : 'light'; $('meta[name=theme-color]').content = dark ? '#0F1420' : '#FFFFFF';
+  document.querySelectorAll('[data-theme-btn]').forEach(b => { b.textContent = dark ? '☀' : '☾'; b.setAttribute('aria-label', dark ? 'ലൈറ്റ് മോഡ്' : 'ഡാർക്ക് മോഡ്'); }); }
+document.querySelectorAll('[data-theme-btn]').forEach(b => b.onclick = () => { dark = !dark; store.set('dark', dark); theme(); });
+const setSize = v => { size = Math.min(1.6, Math.max(.8, v)); store.set('qisas:size', size); document.documentElement.style.setProperty('--f', size); };
+$('#fp').onclick = () => setSize(size + .1); $('#fm').onclick = () => setSize(size - .1);
+theme(); setSize(size);
+
+let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+async function copy(s, m){ try { await navigator.clipboard.writeText(s); } catch(e){ const a = document.createElement('textarea'); a.value = s; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } toast(m); }
+
+/* ---- list ---- */
+$('#count').textContent = `${S.length} ചരിത്രങ്ങൾ · ഉറവിടവും പാഠവും അത് പറഞ്ഞവരും സഹിതം`;
+$('#sec').innerHTML = '<option value="">എല്ലാ ഭാഗങ്ങളും</option>' + D.sections.map((t,i) => `<option value="${i}">${esc(t)}</option>`).join('');
+$('#top').innerHTML = '<option value="">എല്ലാ വിഷയങ്ങളും</option>' + D.topics.map((t,i) => `<option value="${i}">${esc(t.t)}</option>`).join('');
+function snippet(s, w){ // the sentence where the word was found, when it is not in the title
+  if (!w || /^\d+$/.test(w) || norm(s.title).includes(w)) return '';
+  const parts = [text(s.story), ...s.lessons.map(l => l.by+': '+text(l.x)), text(s.source)].flatMap(p => p.split(/(?<=[.؟!])\s+/));
+  const hit = parts.find(p => norm(p).includes(w)); if (!hit) return '';
+  const ws = hit.split(' '), k = Math.max(0, ws.findIndex(x => norm(x).includes(w.split(' ')[0])));
+  const a = Math.max(0, k-5), b = k+9;
+  return `<small>${a?'… ':''}${ws.slice(a,b).map(x => w.split(' ').some(y => norm(x).includes(y)) ? `<mark>${esc(x)}</mark>` : esc(x)).join(' ')}${b<ws.length?' …':''}</small>`;
+}
+function list(){
+  const w = norm($('#q').value).trim().replace(/\s+/g,' '), sec = $('#sec').value, top = $('#top').value;
+  const words = w.split(' ').filter(Boolean), isNum = /^\d+$/.test(w);
+  const r = S.filter(s => (!onlySaved || saved.has(s.n)) && (sec === '' || s.sec == sec) && (top === '' || D.topics[top].n.includes(s.n)) && (isNum ? s.n == w : words.every(x => s.key.includes(x))));
+  shown = r.map(s => s.n);
+  $('#found').textContent = r.length === S.length ? '' : `${r.length} എണ്ണം`;
+  $('#saved').textContent = onlySaved ? 'എല്ലാം കാണിക്കുക' : `സേവ് ചെയ്തവ (${saved.size})`; $('#saved').setAttribute('aria-pressed', onlySaved);
+  let last = -1, h = '';
+  for (const s of r){ if (s.sec !== last){ last = s.sec; h += `<h2 class="grp ar" lang="ar">${esc(D.sections[last])}</h2>`; }
+    h += `<a class="row" lang="ar" href="#${s.n}"><span class="n">${arN(s.n)}</span><span class="x">${esc(s.title)}${snippet(s,w)}</span>${saved.has(s.n)?'<span class="s" aria-label="സേവ് ചെയ്തത്">★</span>':''}</a>`; }
+  $('#list').innerHTML = h || `<p class="none">${onlySaved && !saved.size ? 'ഒന്നും സേവ് ചെയ്തിട്ടില്ല. ചരിത്രം തുറന്ന് "സേവ്" അമർത്തുക.' : 'ഒന്നും കിട്ടിയില്ല. അറബിയിൽ മറ്റൊരു വാക്ക് നോക്കുക.'}</p>`;
+}
+['#q','#sec','#top'].forEach(i => $(i).addEventListener('input', list));
+$('#saved').onclick = () => { onlySaved = !onlySaved; list(); };
+
+/* ---- reading page ---- */
+function shareText(s){
+  return [`*${s.title}*`, text(s.story), `*المصدر:* ${text(s.source)}`, s.lessons.length ? '*الدروس:*\n' + s.lessons.map(l => `• ${l.by}: ${text(l.x)}`).join('\n') : ''].filter(Boolean).join('\n\n');
+}
+function lesson(l){ // links at the end of a lesson go on their own line
+  let i = l.x.findIndex(r => r.u);
+  const tail = i > 0 && l.x.slice(i).every(r => r.u || /^[\s،.]*$/.test(r));
+  return `<li><b>${esc(l.by)}:</b> ${tail ? html(l.x.slice(0,i)) + `<span class="src">${html(l.x.slice(i))}</span>` : html(l.x)}</li>`;
+}
+function story(s){
+  const i = shown.indexOf(s.n), seq = i < 0 ? S.map(x => x.n) : shown, j = seq.indexOf(s.n), p = seq[j-1], n = seq[j+1];
+  $('#art').innerHTML = `<div class="read ar" lang="ar"><p class="sec">${esc(D.sections[s.sec])}</p><h1>${arN(s.n)}. ${esc(s.title)}</h1>
+    <p class="story">${html(s.story)}</p>
+    <h2>الدروس</h2>${s.lessons.length ? `<ul class="les">${s.lessons.map(lesson).join('')}</ul>` : ''}${s.note ? `<p>${html(s.note)}</p>` : s.lessons.length ? '' : '<p>لم أقف فيما قرأت على من نص على فائدة لهذا الخبر.</p>'}
+    <h2>المصدر</h2><p class="srcs">${html(s.source)}</p>
+    ${text(s.source).includes(NOGRADE) ? '<p class="warn" lang="ml">ഈ റിപ്പോർട്ടിന്റെ ഹുക്മ് കണ്ടെത്തിയിട്ടില്ല. ദർസിലോ ഖുതുബയിലോ പറയുന്നതിന് മുമ്പ് പരിശോധിക്കുക.</p>' : ''}</div>
+    <div class="act"><button id="c1">കോപ്പി</button><button id="c2">WhatsApp</button><button id="c3">ലിങ്ക്</button><button id="c4" aria-pressed="${saved.has(s.n)}"></button></div>
+    <nav class="pn">${p?`<a href="#${p}" data-r>മുമ്പത്തേത്</a>`:''}${n?`<a href="#${n}" data-r>അടുത്തത്</a>`:''}</nav>`;
+  $('#c1').onclick = () => copy(shareText(s), 'കോപ്പി ചെയ്തു');
+  $('#c2').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(shareText(s)), '_blank', 'noopener');
+  $('#c3').onclick = () => copy(location.href, 'ലിങ്ക് കോപ്പി ചെയ്തു');
+  const sv = $('#c4'), lab = () => { sv.textContent = saved.has(s.n) ? '★ സേവ്ഡ്' : '☆ സേവ്'; sv.setAttribute('aria-pressed', saved.has(s.n)); };
+  sv.onclick = () => { saved.has(s.n) ? saved.delete(s.n) : saved.add(s.n); store.set('qisas:saved', [...saved]); lab(); }; lab();
+  // previous/next replace the history entry, so the phone's back button returns to the list
+  document.querySelectorAll('[data-r]').forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(history.state, '', a.getAttribute('href')); route(); });
+  document.title = `${arN(s.n)}. ${s.title}`;
+}
+function warnings(){ $('#art').innerHTML = `<div class="read ar" lang="ar"><h1>أخبار مشتهرة تحتاج إلى تنبيه</h1><ul class="les">${D.warnings.map(w => lesson({by:w.t, x:w.x})).join('')}</ul></div>`; }
+function about(){
+  $('#art').innerHTML = '<div class="about ar" lang="ar">' + D.about.map(a => { let h = `<h2>${esc(a.h)}</h2>`;
+    const li = a.items.filter(x => x.li), row = a.items.filter(x => x.row).slice(1);
+    a.items.filter(x => x.p).forEach(x => h += `<p>${html(x.p)}</p>`);
+    if (li.length) h += `<ul>${li.map(x => `<li>${html(x.li)}</li>`).join('')}</ul>`;
+    if (row.length) h += `<dl>${row.map(({row:r}) => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])} (${esc(r[2])})</dd>`).join('')}</dl>`;
+    return h; }).join('') + '</div>';
+}
+let inApp = false, onList = true;
+function route(){
+  const h = location.hash.slice(1), s = S[+h - 1], pg = s || h === 'about' || h === 'warnings';
+  if (pg && onList) scroll = scrollY;
+  $('#home').hidden = !!pg; $('#page').hidden = !pg;
+  if (pg){ s ? story(s) : h === 'about' ? about() : warnings(); scrollTo(0,0); }
+  else { document.title = 'قصص أبي بكر الصديق رضي الله عنه'; list(); scrollTo(0, scroll); }
+  onList = !pg;
+}
+$('#list').addEventListener('click', () => { inApp = true; }); document.querySelector('.foot').addEventListener('click', () => { inApp = true; });
+$('#back').onclick = () => { if (inApp) history.back(); else { history.replaceState(null, '', location.pathname); route(); } };
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
