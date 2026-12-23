@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,15 +10,14 @@
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>قصص أبي بكر الصديق رضي الله عنه</title>
 <style>
-/* Unlisted companion to the quiz: same tokens as src/app.html. Arabic content, Malayalam controls. */
+/* Unlisted companion to the quiz: same tokens as src/app.html. Everything on this page is in Arabic, right to left. */
 :root{
   --bg:#FFFFFF; --soft:#F5F6F8; --ink:#1A2030; --muted:#5D677A; --line:#E3E6EC;
   --accent:#1E3A6E; --tint:#EEF2F8; --gold:#8A6A22; --goldbg:#FBF3E2; --barbg:rgba(255,255,255,.96);
-  --serif:"Noto Serif Malayalam","Noto Sans Malayalam",serif;
-  --sans:"Noto Sans Malayalam","Nirmala UI",system-ui,sans-serif;
+  --sans:"Noto Sans Arabic",system-ui,sans-serif;
   --ar:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
 }
 html[data-theme=dark]{
@@ -36,10 +35,10 @@ a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
 .ar{font-family:var(--ar);direction:rtl;text-align:right}
 [hidden]{display:none!important}
 
-.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;height:56px;margin:0 -20px;padding:0 12px 0 20px;background:var(--barbg);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;height:56px;margin:0 -20px;padding:0 20px 0 12px;background:var(--barbg);border-bottom:1px solid var(--line)}
 .bar .t{flex:1;font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar button{min-width:44px;height:44px;padding:0 10px;border-radius:10px;font-size:.9rem;font-weight:600;color:var(--muted)}
-.bar .back{color:var(--accent);margin-left:-10px;flex:1;text-align:start}
+.bar .back{color:var(--accent);margin-right:-10px;flex:1;text-align:start}
 
 .head{padding:26px 0 18px}
 .head h1{font-size:2rem;line-height:1.5;font-weight:700}
@@ -76,7 +75,7 @@ mark{background:var(--goldbg);color:inherit;border-radius:3px}
 .les b{color:var(--accent)}
 .les .src,.srcs{font-size:.82em;color:var(--muted)}
 .les .src{display:block}
-.warn{margin-top:1em;padding:12px 16px;border-radius:12px;background:var(--goldbg);font-family:var(--sans);font-size:.88rem;line-height:1.75;direction:ltr;text-align:left}
+.warn{margin-top:1em;padding:12px 16px;border-radius:12px;background:var(--goldbg);font-family:var(--sans);font-size:.88rem;line-height:1.85}
 .act{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px}
 .act button{min-height:48px;border-radius:12px;background:var(--tint);color:var(--accent);font-weight:600;font-size:.84rem;padding:4px}
 .act button[aria-pressed=true]{background:var(--goldbg);color:var(--gold)}
@@ -96,19 +95,19 @@ mark{background:var(--goldbg);color:inherit;border-radius:3px}
 <body>
 <div class="wrap">
   <main id="home">
-    <div class="bar"><span class="t">അബൂബക്ർ (റ) ചരിത്രശേഖരം</span><button data-theme-btn></button></div>
+    <div class="bar"><span class="t">قصص أبي بكر رضي الله عنه</span><button data-theme-btn></button></div>
     <header class="head"><h1 class="ar" lang="ar">قصص أبي بكر الصديق رضي الله عنه</h1><p id="count"></p></header>
     <div class="find">
-      <input id="q" type="search" placeholder="അറബി വാക്ക്, പേര്, നമ്പർ" aria-label="തിരയുക" autocomplete="off" enterkeyhint="search">
-      <select id="sec" aria-label="ഭാഗം"></select>
-      <select id="top" aria-label="വിഷയം"></select>
+      <input id="q" type="search" placeholder="كلمة أو اسم أو رقم القصة" aria-label="بحث" autocomplete="off" enterkeyhint="search">
+      <select id="sec" aria-label="الباب"></select>
+      <select id="top" aria-label="الموضوع"></select>
     </div>
-    <div class="tools"><span id="found" role="status"></span><button id="saved" aria-pressed="false">സേവ് ചെയ്തവ</button></div>
+    <div class="tools"><span id="found" role="status"></span><button id="saved" aria-pressed="false">المحفوظة</button></div>
     <div id="list"></div>
-    <footer class="foot"><a href="#warnings">ശ്രദ്ധിക്കേണ്ട റിപ്പോർട്ടുകൾ</a><a href="#about">കിതാബുകളും രീതിയും</a><a href="../">ക്വിസിലേക്ക്</a></footer>
+    <footer class="foot"><a href="#warnings">أخبار تحتاج إلى تنبيه</a><a href="#about">الكتب وطريقة الجمع</a><a href="../">صفحة الاختبار</a></footer>
   </main>
   <main id="page" hidden>
-    <div class="bar"><button class="back" id="back">← ലിസ്റ്റ്</button><button id="fm" aria-label="അക്ഷരം ചെറുതാക്കുക">A−</button><button id="fp" aria-label="അക്ഷരം വലുതാക്കുക">A+</button><button data-theme-btn></button></div>
+    <div class="bar"><button class="back" id="back">→ القائمة</button><button id="fm" aria-label="تصغير الخط">أ−</button><button id="fp" aria-label="تكبير الخط">أ+</button><button data-theme-btn></button></div>
     <article id="art"></article>
   </main>
 </div>
@@ -123,7 +122,7 @@ const S = D.stories, NOGRADE = 'لم أقف فيه على حكم';
 const plain = r => typeof r === 'string' ? r : (r.t || r.b);
 const text = rs => (rs||[]).map(plain).join('').trim();
 const html = rs => (rs||[]).map(r => typeof r === 'string' ? esc(r) : r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${esc(r.t)}</a>` : `<b>${esc(r.b)}</b>`).join('');
-/* Search ignores harakat, hamza forms, ta marbuta and alif maqsura; Malayalam/Latin digits match Arabic ones. */
+/* Search ignores harakat, hamza forms, ta marbuta and alif maqsura; Latin digits match Arabic ones. */
 const norm = s => s.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase();
 S.forEach(s => { s.key = norm([s.title, text(s.story), text(s.source), text(s.note), ...s.lessons.map(l => l.by+' '+text(l.x))].join(' ')); });
 
@@ -132,7 +131,7 @@ let saved = new Set(store.get('qisas:saved') || []), onlySaved = false, scroll =
 /* theme and text size, shared with the quiz where it has the same setting */
 let dark = store.get('dark') === true, size = store.get('qisas:size') || 1;
 function theme(){ document.documentElement.dataset.theme = dark ? 'dark' : 'light'; $('meta[name=theme-color]').content = dark ? '#0F1420' : '#FFFFFF';
-  document.querySelectorAll('[data-theme-btn]').forEach(b => { b.textContent = dark ? '☀' : '☾'; b.setAttribute('aria-label', dark ? 'ലൈറ്റ് മോഡ്' : 'ഡാർക്ക് മോഡ്'); }); }
+  document.querySelectorAll('[data-theme-btn]').forEach(b => { b.textContent = dark ? '☀' : '☾'; b.setAttribute('aria-label', dark ? 'الوضع الفاتح' : 'الوضع الداكن'); }); }
 document.querySelectorAll('[data-theme-btn]').forEach(b => b.onclick = () => { dark = !dark; store.set('dark', dark); theme(); });
 const setSize = v => { size = Math.min(1.6, Math.max(.8, v)); store.set('qisas:size', size); document.documentElement.style.setProperty('--f', size); };
 $('#fp').onclick = () => setSize(size + .1); $('#fm').onclick = () => setSize(size - .1);
@@ -142,9 +141,9 @@ let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList
 async function copy(s, m){ try { await navigator.clipboard.writeText(s); } catch(e){ const a = document.createElement('textarea'); a.value = s; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } toast(m); }
 
 /* ---- list ---- */
-$('#count').textContent = `${S.length} ചരിത്രങ്ങൾ · ഉറവിടവും പാഠവും അത് പറഞ്ഞവരും സഹിതം`;
-$('#sec').innerHTML = '<option value="">എല്ലാ ഭാഗങ്ങളും</option>' + D.sections.map((t,i) => `<option value="${i}">${esc(t)}</option>`).join('');
-$('#top').innerHTML = '<option value="">എല്ലാ വിഷയങ്ങളും</option>' + D.topics.map((t,i) => `<option value="${i}">${esc(t.t)}</option>`).join('');
+$('#count').textContent = `عدد القصص: ${arN(S.length)}، مع مصادرها ودروسها وأسماء قائليها`;
+$('#sec').innerHTML = '<option value="">كل الأبواب</option>' + D.sections.map((t,i) => `<option value="${i}">${esc(t)}</option>`).join('');
+$('#top').innerHTML = '<option value="">كل الموضوعات</option>' + D.topics.map((t,i) => `<option value="${i}">${esc(t.t)}</option>`).join('');
 function snippet(s, w){ // the sentence where the word was found, when it is not in the title
   if (!w || /^\d+$/.test(w) || norm(s.title).includes(w)) return '';
   const parts = [text(s.story), ...s.lessons.map(l => l.by+': '+text(l.x)), text(s.source)].flatMap(p => p.split(/(?<=[.؟!])\s+/));
@@ -158,12 +157,12 @@ function list(){
   const words = w.split(' ').filter(Boolean), isNum = /^\d+$/.test(w);
   const r = S.filter(s => (!onlySaved || saved.has(s.n)) && (sec === '' || s.sec == sec) && (top === '' || D.topics[top].n.includes(s.n)) && (isNum ? s.n == w : words.every(x => s.key.includes(x))));
   shown = r.map(s => s.n);
-  $('#found').textContent = r.length === S.length ? '' : `${r.length} എണ്ണം`;
-  $('#saved').textContent = onlySaved ? 'എല്ലാം കാണിക്കുക' : `സേവ് ചെയ്തവ (${saved.size})`; $('#saved').setAttribute('aria-pressed', onlySaved);
+  $('#found').textContent = r.length === S.length ? '' : `عدد النتائج: ${arN(r.length)}`;
+  $('#saved').textContent = onlySaved ? 'عرض الكل' : `المحفوظة (${arN(saved.size)})`; $('#saved').setAttribute('aria-pressed', onlySaved);
   let last = -1, h = '';
   for (const s of r){ if (s.sec !== last){ last = s.sec; h += `<h2 class="grp ar" lang="ar">${esc(D.sections[last])}</h2>`; }
-    h += `<a class="row" lang="ar" href="#${s.n}"><span class="n">${arN(s.n)}</span><span class="x">${esc(s.title)}${snippet(s,w)}</span>${saved.has(s.n)?'<span class="s" aria-label="സേവ് ചെയ്തത്">★</span>':''}</a>`; }
-  $('#list').innerHTML = h || `<p class="none">${onlySaved && !saved.size ? 'ഒന്നും സേവ് ചെയ്തിട്ടില്ല. ചരിത്രം തുറന്ന് "സേവ്" അമർത്തുക.' : 'ഒന്നും കിട്ടിയില്ല. അറബിയിൽ മറ്റൊരു വാക്ക് നോക്കുക.'}</p>`;
+    h += `<a class="row" lang="ar" href="#${s.n}"><span class="n">${arN(s.n)}</span><span class="x">${esc(s.title)}${snippet(s,w)}</span>${saved.has(s.n)?'<span class="s" aria-label="محفوظة">★</span>':''}</a>`; }
+  $('#list').innerHTML = h || `<p class="none">${onlySaved && !saved.size ? 'لا توجد قصص محفوظة. افتح القصة ثم اضغط «حفظ».' : 'لا توجد نتائج. جرّب كلمة أخرى.'}</p>`;
 }
 ['#q','#sec','#top'].forEach(i => $(i).addEventListener('input', list));
 $('#saved').onclick = () => { onlySaved = !onlySaved; list(); };
@@ -183,13 +182,13 @@ function story(s){
     <p class="story">${html(s.story)}</p>
     <h2>الدروس</h2>${s.lessons.length ? `<ul class="les">${s.lessons.map(lesson).join('')}</ul>` : ''}${s.note ? `<p>${html(s.note)}</p>` : s.lessons.length ? '' : '<p>لم أقف فيما قرأت على من نص على فائدة لهذا الخبر.</p>'}
     <h2>المصدر</h2><p class="srcs">${html(s.source)}</p>
-    ${text(s.source).includes(NOGRADE) ? '<p class="warn" lang="ml">ഈ റിപ്പോർട്ടിന്റെ ഹുക്മ് കണ്ടെത്തിയിട്ടില്ല. ദർസിലോ ഖുതുബയിലോ പറയുന്നതിന് മുമ്പ് പരിശോധിക്കുക.</p>' : ''}</div>
-    <div class="act"><button id="c1">കോപ്പി</button><button id="c2">WhatsApp</button><button id="c3">ലിങ്ക്</button><button id="c4" aria-pressed="${saved.has(s.n)}"></button></div>
-    <nav class="pn">${p?`<a href="#${p}" data-r>മുമ്പത്തേത്</a>`:''}${n?`<a href="#${n}" data-r>അടുത്തത്</a>`:''}</nav>`;
-  $('#c1').onclick = () => copy(shareText(s), 'കോപ്പി ചെയ്തു');
+    ${text(s.source).includes(NOGRADE) ? '<p class="warn">لم يوقف على حكم لهذا الخبر، فليُراجع قبل ذكره في درس أو خطبة.</p>' : ''}</div>
+    <div class="act"><button id="c1">نسخ</button><button id="c2">واتساب</button><button id="c3">الرابط</button><button id="c4" aria-pressed="${saved.has(s.n)}"></button></div>
+    <nav class="pn">${p?`<a href="#${p}" data-r>السابقة</a>`:''}${n?`<a href="#${n}" data-r>التالية</a>`:''}</nav>`;
+  $('#c1').onclick = () => copy(shareText(s), 'تم النسخ');
   $('#c2').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(shareText(s)), '_blank', 'noopener');
-  $('#c3').onclick = () => copy(location.href, 'ലിങ്ക് കോപ്പി ചെയ്തു');
-  const sv = $('#c4'), lab = () => { sv.textContent = saved.has(s.n) ? '★ സേവ്ഡ്' : '☆ സേവ്'; sv.setAttribute('aria-pressed', saved.has(s.n)); };
+  $('#c3').onclick = () => copy(location.href, 'تم نسخ الرابط');
+  const sv = $('#c4'), lab = () => { sv.textContent = saved.has(s.n) ? '★ محفوظة' : '☆ حفظ'; sv.setAttribute('aria-pressed', saved.has(s.n)); };
   sv.onclick = () => { saved.has(s.n) ? saved.delete(s.n) : saved.add(s.n); store.set('qisas:saved', [...saved]); lab(); }; lab();
   // previous/next replace the history entry, so the phone's back button returns to the list
   document.querySelectorAll('[data-r]').forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(history.state, '', a.getAttribute('href')); route(); });

@@ -53,7 +53,7 @@ Link preview image: `python3 scripts/make_og.py` renders `og-v3.png`. WhatsApp c
 Arabic: sayings quoted in class are stored in Arabic script (`scripts/arabic_map.py` maps the transcript transliterations). In notes, a line `> ARABIC (ref) — meaning` shows the Arabic on its own line; Arabic inside Malayalam text is wrapped automatically for right-to-left display.
 
 ## Unlisted page: `/qisas/`
-«قصص أبي بكر الصديق» – searchable collection of reports about Abu Bakr رضي الله عنه with source, lesson and who stated it. Arabic text, Malayalam controls.
+«قصص أبي بكر الصديق» – searchable collection of reports about Abu Bakr رضي الله عنه with source, lesson and who stated it. The whole page, controls included, is in Arabic.
 It is **not linked from the quiz on purpose** (and is `noindex`); it opens only by its address. Do not add a link to it in `src/app.html`.
 Source of the text is a Claude Doc. To update: save full reads of the doc, then
 `python3 scripts/import_qisas.py READ1 READ2 && python3 scripts/build_qisas.py`, commit and push.
