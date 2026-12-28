@@ -1,7 +1,7 @@
 """Turn saved Claude Docs reads of «قصص أبي بكر الصديق» into qisas/stories.json.
 
 The doc is longer than one read, so pass every saved read, in order (they may overlap):
-    python3 scripts/import_qisas.py FULL_READ TAIL_READ
+    python3 scripts/import_qisas.py FULL_READ TAIL_READ LAST_READ ...
 """
 import html, json, pathlib, re, sys
 
@@ -24,7 +24,11 @@ def runs(x):
         link = re.search(r"<link href='([^']+)'", body)
         t = html.unescape(re.sub(r"<[^>]+>", "", body))
         if link:
-            out.append({"t": t, "u": html.unescape(link.group(1))})
+            u = html.unescape(link.group(1))
+            if out and isinstance(out[-1], dict) and out[-1].get("u") == u:
+                out[-1]["t"] += t
+            else:
+                out.append({"t": t, "u": u})
         elif "<bold>" in body:
             out.append({"b": t})
         elif out and isinstance(out[-1], str):
