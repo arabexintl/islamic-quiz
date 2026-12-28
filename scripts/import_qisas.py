@@ -30,7 +30,10 @@ def runs(x):
             else:
                 out.append({"t": t, "u": u})
         elif "<bold>" in body:
-            out.append({"b": t})
+            if out and isinstance(out[-1], dict) and "b" in out[-1]:
+                out[-1]["b"] += t
+            else:
+                out.append({"b": t})
         elif out and isinstance(out[-1], str):
             out[-1] += t
         else:
