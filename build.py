@@ -21,3 +21,9 @@ data_js = "window.QUIZ_DATA = " + json.dumps(meta, ensure_ascii=False) + ";"
 html = (root / "src" / "app.html").read_text(encoding="utf-8").replace("/*__DATA__*/", data_js)
 (root / "index.html").write_text(html, encoding="utf-8")
 print(f"Built index.html: {len(classes)} classes, {sum(len(c['questions']) for c in classes)} questions")
+
+# Stand-alone course page (for people outside the course): no link into the portal.
+join = (root / "src" / "join.html").read_text(encoding="utf-8").replace("/*__LIVE__*/", json.dumps(meta["live"], ensure_ascii=False))
+(root / "join").mkdir(exist_ok=True)
+(root / "join" / "index.html").write_text(join, encoding="utf-8")
+print("Built join/index.html")

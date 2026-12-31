@@ -58,3 +58,6 @@ It is **not linked from the quiz on purpose** (and is `noindex`); it opens only 
 Source of the text is a Claude Doc. To update: save full reads of the doc, then
 `python3 scripts/import_qisas.py READ1 READ2 && python3 scripts/build_qisas.py`, commit and push.
 - `qisas/stories.json` – the data; `src/qisas.html` – the page; `qisas/index.html` – built file
+
+## Stand-alone course page
+`join/index.html` (built from `src/join.html` and `data/meta.json` → `live`) is for people outside the course: course details, fee details behind a button, Gents/Ladies group buttons. It has no link into the portal. Live: https://arabexinternational.com/islamic-quiz/join/
